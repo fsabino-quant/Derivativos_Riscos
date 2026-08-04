@@ -1,0 +1,34 @@
+# Arquivos do R
+.Rhistory
+.RData
+.Ruserdata
+
+# Configurações locais do RStudio
+.Rproj.user/
+
+# Logs
+*.log
+
+# Arquivos temporários do Quarto
+*_files/
+*_cache/
+
+# Arquivos temporários do LaTeX
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.fdb_latexmk
+*.fls
+*.lof
+*.lot
+*.nav
+*.out
+*.run.xml
+*.snm
+*.synctex.gz
+*.toc
+
+# Sistema operacional
+.DS_Store
+Thumbs.db
