@@ -1,0 +1,195 @@
+---
+title: "Bem-vindo"
+author: "Fernando A. Boeira Sabino"
+date: last-modified
+
+format:
+  html:
+    toc: true
+    toc-depth: 2
+    number-sections: false
+    theme: cosmo
+    code-copy: true
+    smooth-scroll: true
+    embed-resources: true
+---
+
+# Derivativos e Riscos
+
+## Teoria, Aplicações e Programação em R
+
+Imagine que você seja o diretor financeiro de uma empresa exportadora brasileira.
+
+Em apenas uma semana, o dólar cai 8%.
+
+O lucro esperado desaparece.
+
+Como proteger a empresa contra esse tipo de risco?
+
+Essa é uma das perguntas que responderemos ao longo deste semestre.
+
+Esta disciplina foi concebida para ir além do ensino tradicional de derivativos. Nosso objetivo não é apenas aprender contratos ou fórmulas, mas compreender **por que os derivativos existem**, quais problemas econômicos eles resolvem e como são utilizados por empresas, bancos, investidores e governos para administrar riscos.
+
+Ao longo do semestre utilizaremos exemplos reais do mercado financeiro brasileiro, dados da B3, programação em R, estudos de caso e aplicações modernas em Finanças.
+
+Esperamos que, ao final da disciplina, você seja capaz de compreender os fundamentos econômicos dos derivativos, implementar aplicações computacionais e interpretar criticamente o funcionamento dos mercados financeiros.
+
+::: callout-important
+## O que torna esta disciplina diferente?
+
+Nesta disciplina não estudaremos apenas contratos financeiros.
+
+Nosso foco será compreender **os problemas econômicos que deram origem aos derivativos**, como esses instrumentos são utilizados para administrar riscos e como podem ser analisados utilizando dados reais, programação em R e estudos de caso.
+
+Ao longo do semestre veremos aplicações em empresas, bancos, política monetária, mercados financeiros e pesquisas recentes.
+:::
+
+------------------------------------------------------------------------
+
+# Objetivos da disciplina
+
+Ao final do semestre você deverá ser capaz de:
+
+- compreender o papel econômico dos derivativos;
+- identificar oportunidades de hedge, especulação e arbitragem;
+- precificar contratos a termo, futuros e opções;
+- compreender os modelos Binomial e Black-Scholes;
+- medir risco utilizando VaR, Expected Shortfall e simulações;
+- utilizar dados reais da B3 em aplicações computacionais;
+- desenvolver análises financeiras em R;
+- interpretar aplicações modernas dos derivativos em Economia e Finanças.
+
+------------------------------------------------------------------------
+
+# Como estudar esta disciplina
+
+Cada módulo possui materiais complementares.
+
+Recomendamos seguir a seguinte sequência:
+
+1.  Leia as notas de aula.
+2.  Assista às videoaulas sugeridas.
+3.  Participe das aulas presenciais.
+4.  Resolva a lista de exercícios.
+5.  Realize o laboratório em R.
+6.  Responda ao quiz do Moodle.
+
+Os materiais foram planejados para serem complementares.
+
+------------------------------------------------------------------------
+
+# Organização da disciplina
+
+O Moodle está organizado em oito módulos.
+
+| Módulo | Conteúdo              |
+|--------|-----------------------|
+| 00     | Bem-vindo             |
+| 01     | Fundamentos           |
+| 02     | Contratos a Termo     |
+| 03     | Mercados Futuros      |
+| 04     | Mercado de Opções     |
+| 05     | Precificação          |
+| 06     | Gestão de Risco       |
+| 07     | Pesquisa e Aplicações |
+| 08     | Projeto Final         |
+
+Cada módulo possui uma organização semelhante.
+
+Em geral, você encontrará:
+
+- Slides;
+- Notas de aula;
+- Laboratório em R;
+- Planilha Excel;
+- Lista de exercícios;
+- Videoaulas;
+- Leituras complementares;
+- Quiz.
+
+------------------------------------------------------------------------
+
+# Softwares utilizados
+
+Durante o semestre utilizaremos principalmente:
+
+- R
+- RStudio
+- Quarto
+- Excel
+- Moodle
+
+Alguns materiais complementares poderão utilizar Python, mas não é necessário conhecimento prévio dessa linguagem.
+
+------------------------------------------------------------------------
+
+# Dados financeiros
+
+Grande parte das aplicações utilizará dados públicos provenientes da:
+
+- B3;
+- Banco Central do Brasil;
+- CVM.
+
+Ao longo do semestre aprenderemos também a obter dados automaticamente utilizando APIs e pacotes do R, permitindo reproduzir análises utilizadas na prática por pesquisadores e profissionais do mercado financeiro.
+
+------------------------------------------------------------------------
+
+# Avaliação
+
+A avaliação será composta por:
+
+- quizzes;
+- listas de exercícios;
+- laboratórios;
+- provas;
+- projeto final.
+
+O objetivo é incentivar o estudo contínuo e a aplicação prática dos conceitos.
+
+Os detalhes serão apresentados na página **Avaliação**.
+
+------------------------------------------------------------------------
+
+# Inteligência Artificial
+
+O uso responsável de ferramentas de Inteligência Artificial é incentivado ao longo da disciplina.
+
+Essas ferramentas podem auxiliar na interpretação de textos, organização de ideias, implementação de códigos e exploração de conceitos.
+
+Entretanto, espera-se que todas as respostas entregues reflitam a compreensão do estudante. Durante apresentações, provas e discussões em sala, o aluno deverá ser capaz de explicar os métodos utilizados, interpretar os resultados obtidos e justificar as suas conclusões.
+
+------------------------------------------------------------------------
+
+::: callout-tip
+## Antes da primeira aula
+
+1.  Instale o R e o RStudio.
+
+2.  Explore o site da B3 e escolha um contrato derivativo.
+
+3.  Responda ao diagnóstico inicial disponível no Moodle.
+
+4.  Traga um notebook para as aulas sempre que possível.
+:::
+
+::: callout-note
+## Diagnóstico Inicial
+
+Durante a primeira semana você responderá a um breve questionário no Moodle.
+
+Ele não vale nota.
+
+O objetivo é apenas conhecer a turma e acompanhar como a compreensão sobre derivativos evolui ao longo do semestre.
+:::
+
+------------------------------------------------------------------------
+
+# Mensagem final
+
+> **"Derivativos não são apenas contratos financeiros. Eles são instrumentos para administrar riscos, formar expectativas e tomar decisões sob incerteza."**
+
+Bom semestre!
+
+**Fernando A. Boeira Sabino**\
+FCE/UFRGS
