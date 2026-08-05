@@ -11,6 +11,10 @@ format:
     theme: cosmo
     code-copy: true
     smooth-scroll: true
+    
+  pdf:
+    toc: true
+    number-sections: false
 ---
 
 # Projeto Final

@@ -12,6 +12,10 @@ format:
     code-copy: true
     smooth-scroll: true
     embed-resources: true
+    
+  pdf:
+    toc: true
+    number-sections: false
 ---
 
 # Plano de Ensino
