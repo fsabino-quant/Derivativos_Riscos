@@ -1,4 +1,0 @@
-[1,"==> quarto preview BemVindo.qmd --to html --no-watch-inputs --no-browse\n\n"]
-[1,"pandoc \n  to: html\n  output-file: BemVindo.html\n  standalone: true\n  embed-resources: true\n  section-divs: true\n  html-math-method: mathjax\n  wrap: none\n  default-image-extension: png\n  toc: true\n  toc-depth: 2\n  number-sections: false\n  variables: {}\n  \nmetadata\n  document-css: false\n  link-citations: true\n  date-format: long\n  lang: en\n  title: Bem-vindo\n  author: Fernando A. Boeira Sabino\n  date: last-modified\n  theme: cosmo\n  code-copy: true\n  smooth-scroll: true\n  \n"]
-[1,"Output created: BemVindo.html\n\nWatching files for changes\n"]
-[1,"Browse at http://localhost:7895/\nListening on http://127.0.0.1:7895/\n"]

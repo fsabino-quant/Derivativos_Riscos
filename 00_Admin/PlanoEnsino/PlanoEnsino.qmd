@@ -1,0 +1,240 @@
+---
+title: "Plano de Ensino"
+author: "Fernando A. Boeira Sabino"
+date: last-modified
+
+format:
+  html:
+    toc: true
+    toc-depth: 2
+    number-sections: false
+    theme: cosmo
+    code-copy: true
+    smooth-scroll: true
+    embed-resources: true
+---
+
+# Plano de Ensino
+
+## DERIVATIVOS E RISCOS
+
+FCE/UFRGS
+
+------------------------------------------------------------------------
+
+# Dados da disciplina
+
+**Disciplina:** Derivativos e Riscos
+
+**Código:** ECO02090
+
+**Carga horária:** 60 horas
+
+**Créditos:** 4
+
+**Professor:** Fernando A. Boeira Sabino
+
+------------------------------------------------------------------------
+
+# Apresentação
+
+Os derivativos desempenham papel central nos mercados financeiros modernos ao permitirem a transferência, a precificação e a gestão de riscos associados a taxas de juros, câmbio, ações, commodities e outros ativos.
+
+Esta disciplina apresenta os principais instrumentos derivativos utilizados nos mercados financeiros, enfatizando a sua fundamentação econômica, aplicações práticas e métodos quantitativos de precificação e gestão de riscos.
+
+Ao longo do semestre, conceitos tradicionais serão constantemente conectados a problemas econômicos reais, dados do mercado brasileiro e aplicações computacionais desenvolvidas em R.
+
+------------------------------------------------------------------------
+
+# Súmula
+
+Mercados futuros, a termo e swaps. Mercado de opções. Ativos de renda fixa. Estrutura a termo da taxa de juros. Estratégias com derivativos. Modelo binomial. Modelo de Black-Scholes, extensões e alternativas. Derivativos de taxas de juros.
+
+------------------------------------------------------------------------
+
+# Objetivo Geral
+
+Desenvolver a capacidade de compreender, precificar e utilizar instrumentos derivativos para análise econômica, gestão de riscos e tomada de decisão em mercados financeiros.
+
+------------------------------------------------------------------------
+
+# Objetivos Específicos
+
+Ao final da disciplina o estudante deverá ser capaz de:
+
+- compreender o papel econômico dos derivativos;
+- distinguir operações de hedge, especulação e arbitragem;
+- precificar contratos a termo, futuros e opções;
+- compreender os fundamentos dos modelos Binomial e Black-Scholes;
+- aplicar técnicas modernas de gestão de risco;
+- utilizar dados reais da B3 em análises financeiras;
+- implementar aplicações em R;
+- interpretar criticamente resultados empíricos.
+
+------------------------------------------------------------------------
+
+# Competências Desenvolvidas
+
+A disciplina busca desenvolver competências relacionadas a:
+
+- raciocínio quantitativo;
+- análise econômica de mercados financeiros;
+- interpretação de dados;
+- resolução de problemas;
+- programação aplicada em Finanças;
+- comunicação de resultados técnicos.
+
+------------------------------------------------------------------------
+
+# Metodologia
+
+A disciplina combina diferentes estratégias de ensino.
+
+Entre elas:
+
+- aulas expositivas;
+- resolução de problemas econômicos;
+- estudos de caso;
+- laboratórios computacionais em R;
+- aplicações em Excel;
+- utilização de dados reais da B3;
+- listas de exercícios;
+- quizzes;
+- projeto aplicado.
+
+A disciplina adota uma abordagem orientada por problemas. Sempre que possível, cada tópico será introduzido por uma situação econômica ou financeira real, seguida da construção da intuição econômica, da formalização matemática do modelo e de sua implementação computacional.
+
+------------------------------------------------------------------------
+
+# Organização da disciplina
+
+O conteúdo será organizado em oito módulos.
+
+| Módulo | Conteúdo              |
+|--------|-----------------------|
+| 00     | Bem-vindo             |
+| 01     | Fundamentos           |
+| 02     | Contratos a Termo     |
+| 03     | Mercados Futuros      |
+| 04     | Mercado de Opções     |
+| 05     | Precificação          |
+| 06     | Gestão de Risco       |
+| 07     | Pesquisa e Aplicações |
+| 08     | Projeto Final         |
+
+Cada módulo será composto por materiais complementares:
+
+- notas de aula;
+- slides;
+- laboratório em R;
+- planilhas Excel;
+- listas de exercícios;
+- videoaulas;
+- leituras complementares;
+- quizzes.
+
+------------------------------------------------------------------------
+
+# Recursos Computacionais
+
+Durante o semestre serão utilizados:
+
+- Moodle;
+- R;
+- RStudio;
+- Quarto;
+- Excel;
+- dados públicos da B3;
+- dados do Banco Central do Brasil.
+
+Não é necessário conhecimento prévio em programação.
+
+# Critérios de Avaliação
+
+A avaliação da disciplina será composta pelos seguintes instrumentos.
+
+| Instrumento      | Peso |
+|------------------|-----:|
+| Quizzes          |  10% |
+| Laboratórios     |  20% |
+| Projeto Final    |  30% |
+| Prova Individual |  40% |
+
+A descrição detalhada dos critérios, cronograma, formas de entrega, critérios de avaliação e de correção encontra-se no documento **Avaliação da Disciplina**, disponível no Moodle.
+
+## 
+
+## Recuperação {.callout-note}
+
+O estudante que não atingir a média mínima para aprovação poderá realizar uma prova de recuperação, conforme previsto pelas normas da Universidade Federal do Rio Grande do Sul.
+
+A média final após a recuperação será calculada por:
+
+Média Final = 0,6 × Nota da Recuperação + 0,4 × Média Semestral
+
+A aprovação ocorrerá somente se a média final após a recuperação for igual ou superior a 6,0.
+
+Os estudantes aprovados por meio da recuperação receberão conceito **C**, independentemente da média final obtida após a recuperação.
+
+:::
+
+------------------------------------------------------------------------
+
+# Projeto Final
+
+Ao final da disciplina, os estudantes desenvolverão um projeto aplicado utilizando dados reais.
+
+O projeto deverá envolver a análise de um problema econômico ou financeiro relacionado aos conteúdos estudados na disciplina.
+
+Exemplos:
+
+- hedge cambial;
+- contratos futuros;
+- opções;
+- gestão de risco;
+- pairs trading;
+- mercados de previsão;
+- estrutura a termo;
+- aplicações em Finanças.
+
+------------------------------------------------------------------------
+
+# 
+
+# Bibliografia Básica
+
+- FIGUEIREDO, Antonio Carlos. *Introdução aos Derivativos*.
+- HULL, John C. *Opções, Futuros e Outros Derivativos*.
+- JORION, Philippe. *Value at Risk*.
+
+------------------------------------------------------------------------
+
+# Bibliografia Complementar
+
+Além da bibliografia básica, serão utilizados:
+
+- materiais da B3;
+- documentos da Comissão de Valores Mobiliários (CVM);
+- notas técnicas do Banco Central do Brasil;
+- artigos científicos selecionados;
+- notas de aula disponibilizadas no Moodle.
+
+------------------------------------------------------------------------
+
+# Observações
+
+O cronograma detalhado, o sistema de avaliação, os laboratórios, os quizzes e o projeto final encontram-se em documentos específicos disponíveis no Moodle.
+
+------------------------------------------------------------------------
+
+> "Mais importante do que decorar contratos é compreender os problemas econômicos que eles procuram resolver."
+
+# Filosofia da disciplina
+
+::: callout-important
+Esta disciplina parte da premissa de que derivativos devem ser compreendidos como instrumentos para administrar riscos e precificar incertezas, e não apenas como contratos financeiros.
+
+Ao longo do semestre os conceitos tradicionais serão constantemente conectados a aplicações práticas, dados reais, programação em R, estudos de caso e pesquisas contemporâneas.
+:::
+
+# 
