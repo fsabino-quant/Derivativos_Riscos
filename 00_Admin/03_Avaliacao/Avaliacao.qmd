@@ -1,0 +1,253 @@
+---
+title: "Critérios de Avaliação da Disciplina"
+author: "Fernando A. Boeira Sabino"
+date: last-modified
+
+format:
+  html:
+    toc: true
+    toc-depth: 2
+    number-sections: false
+    theme: cosmo
+    code-copy: true
+    smooth-scroll: true
+---
+
+# Critérios de Avaliação
+
+## Derivativos e Riscos
+
+------------------------------------------------------------------------
+
+# Filosofia da Avaliação
+
+A avaliação da disciplina foi planejada para incentivar o estudo contínuo ao longo do semestre.
+
+Cada instrumento possui um objetivo específico e busca desenvolver diferentes competências, como compreensão conceitual, aplicação prática, resolução de problemas, programação e capacidade de comunicação.
+
+A proposta da disciplina não é concentrar toda a avaliação em uma única prova, mas acompanhar e ajudar no desenvolvimento do estudante durante todo o semestre.
+
+------------------------------------------------------------------------
+
+# Instrumentos de Avaliação
+
+A nota final será composta pelos seguintes instrumentos.
+
+| Instrumento      | Peso |
+|------------------|-----:|
+| Quizzes          |  10% |
+| Laboratórios     |  15% |
+| Projeto Final    |  25% |
+| Prova Individual |  50% |
+
+------------------------------------------------------------------------
+
+# Quizzes
+
+Ao longo do semestre serão realizados aproximadamente cinco quizzes utilizando o Moodle.
+
+Características gerais:
+
+- aproximadamente 10 questões objetivas;
+- tempo máximo de 15 minutos;
+- uma única tentativa;
+- correção automática pelo Moodle;
+- questões sorteadas aleatoriamente a partir de um banco de questões.
+
+Os quizzes possuem caráter predominantemente formativo e têm como objetivo incentivar o estudo contínuo dos conteúdos desenvolvidos em aula.
+
+------------------------------------------------------------------------
+
+# Laboratórios
+
+Ao longo do semestre serão propostos aproximadamente quatro laboratórios computacionais.
+
+Os laboratórios terão um caráter guiado.
+
+Os estudantes receberão um roteiro contendo instruções, códigos parcialmente desenvolvidos e questões de interpretação.
+
+Serão utilizados principalmente:
+
+- R;
+- RStudio;
+- Quarto;
+- dados reais do mercado financeiro;
+- eventualmente planilhas Excel.
+
+Os laboratórios deverão ser entregues eletronicamente por meio do Moodle.
+
+O objetivo principal é desenvolver habilidades práticas de implementação e interpretação dos conceitos estudados na disciplina.
+
+------------------------------------------------------------------------
+
+# 
+
+# Projeto Final
+
+O Projeto Final será desenvolvido em grupos de dois ou três estudantes.
+
+Cada grupo deverá analisar um problema econômico ou financeiro concreto relacionado aos conteúdos estudados na disciplina, integrando conceitos desenvolvidos ao longo do semestre e utilizando, sempre que possível, dados reais e ferramentas computacionais.
+
+## Exemplos de problemas de pesquisa ou aplicação
+
+### Mercados de Derivativos
+
+- Hedge cambial;
+- Contratos a termo;
+- Contratos futuros;
+- Mercado de opções;
+- Swaps;
+- Estrutura a termo da taxa de juros.
+
+### Gestão de Risco
+
+- Value at Risk (VaR);
+- Expected Shortfall (ES);
+- Stress testing;
+- Hedge de carteiras.
+
+### Estratégias e Aplicações; 
+
+-  Pairs Trading;
+
+<!-- -->
+
+-  Precificação de derivativos;
+
+<!-- -->
+
+-  Derivativos de commodities;
+
+<!-- -->
+
+-  Derivativos de taxas de juros;
+
+<!-- -->
+
+-  Outros temas aprovados pelo professor.
+
+O projeto deverá conter, no mínimo:
+
+- definição do problema;
+- fundamentação teórica;
+- obtenção e descrição dos dados;
+- implementação computacional;
+- análise e interpretação dos resultados;
+- conclusões.
+
+Os estudantes são incentivados a desenvolver projetos relacionados a problemas econômicos e financeiros reais. Sempre que adequado, os trabalhos poderão utilizar dados públicos, informações de mercado e ferramentas computacionais estudadas ao longo da disciplina. Projetos que apresentem elevada qualidade poderão ser posteriormente aperfeiçoados para divulgação científica ou outras atividades de ensino, pesquisa e extensão, mediante interesse dos autores.
+
+As orientações detalhadas sobre o formato, cronograma, critérios de avaliação e entrega do Projeto Final encontram-se no documento *Projeto Final*, disponível no Moodle.
+
+------------------------------------------------------------------------
+
+# Prova Individual
+
+Será realizada uma prova presencial individual.
+
+A prova poderá conter questões conceituais, de interpretação e análise de informações econômicas e financeiras, de aplicação e quantitativas.
+
+Seu objetivo é verificar a compreensão individual dos principais conceitos desenvolvidos ao longo da disciplina.
+
+------------------------------------------------------------------------
+
+# Recuperação
+
+O estudante que não atingir a média mínima para aprovação poderá realizar uma prova de recuperação, conforme previsto pelas normas da Universidade Federal do Rio Grande do Sul.
+
+A média final será calculada atribuindo peso de 60% à nota da prova de recuperação e peso de 40% à média obtida durante o semestre.
+
+Os estudantes aprovados por meio da recuperação receberão conceito **C**, conforme as normas da disciplina.
+
+------------------------------------------------------------------------
+
+# Uso de Inteligência Artificial
+
+O uso responsável de ferramentas de Inteligência Artificial é permitido como ferramenta de apoio à aprendizagem, especialmente nos laboratórios e no desenvolvimento do Projeto Final.
+
+Essas ferramentas podem auxiliar na interpretação de textos, implementação de códigos, organização das análises e exploração de diferentes abordagens para um problema.
+
+Entretanto, espera-se que todas as análises, interpretações e conclusões reflitam a compreensão efetiva do estudante.
+
+Sempre que solicitado pelo professor, o estudante deverá ser capaz de explicar os métodos utilizados, interpretar os resultados obtidos e justificar as suas conclusões.
+
+------------------------------------------------------------------------
+
+# Integridade Acadêmica
+
+Todos os trabalhos deverão respeitar os princípios da honestidade acadêmica.
+
+O uso de Inteligência Artificial, livros, artigos científicos e outras fontes de consulta não dispensa a correta identificação das referências utilizadas nem substitui a compreensão dos conceitos apresentados.
+
+Casos de plágio, fraude acadêmica ou utilização indevida de materiais serão tratados de acordo com as normas da Universidade Federal do Rio Grande do Sul.
+
+------------------------------------------------------------------------
+
+# Critérios Gerais de Correção
+
+Cada atividade será avaliada segundo critérios previamente divulgados.
+
+Sempre que aplicável, serão considerados aspectos como:
+
+- compreensão dos conceitos;
+- correção técnica;
+- qualidade da implementação;
+- interpretação econômica dos resultados;
+- clareza da apresentação;
+- organização do trabalho.
+
+As rubricas específicas serão disponibilizadas juntamente com cada atividade.
+
+------------------------------------------------------------------------
+
+# Cronograma das Avaliações
+
+As datas dos quizzes, laboratórios, prova e entrega do Projeto Final serão divulgadas no cronograma oficial da disciplina disponível no Moodle.
+
+Pequenos ajustes poderão ser realizados ao longo do semestre, sendo previamente comunicados aos estudantes.
+
+------------------------------------------------------------------------
+
+# Perguntas Frequentes
+
+## Posso utilizar Inteligência Artificial?
+
+Sim.
+
+O uso responsável de ferramentas de Inteligência Artificial é permitido em atividades de aprendizagem, como laboratórios e Projeto Final.
+
+Entretanto, a Inteligência Artificial pode cometer erros, apresentar respostas incompletas ou sugerir soluções inadequadas para um determinado problema. Por esse motivo, recomenda-se que ela seja utilizada como uma ferramenta de apoio ao estudo, e não como substituta do processo de aprendizagem.
+
+A melhor forma de aprender é desenvolver os cálculos passo a passo, implementar os códigos, interpretar os resultados e utilizar a IA para esclarecer dúvidas, comparar abordagens, identificar erros e aprofundar a compreensão dos conceitos.
+
+Sempre que solicitado pelo professor, o estudante deverá ser capaz de explicar os métodos utilizados, interpretar os resultados obtidos e justificar as suas conclusões.
+
+------------------------------------------------------------------------
+
+## Posso utilizar Python?
+
+Sim.
+
+Embora a disciplina utilize prioritariamente R, outras linguagens poderão ser utilizadas quando autorizadas pelo professor.
+
+------------------------------------------------------------------------
+
+## Os laboratórios podem ser feitos em dupla?
+
+As orientações específicas de cada laboratório serão divulgadas juntamente com a atividade.
+
+------------------------------------------------------------------------
+
+## Onde acompanho minhas notas?
+
+Todas as notas estarão disponíveis no Moodle.
+
+------------------------------------------------------------------------
+
+::: callout-tip
+## Dica
+
+Não deixe o estudo para a semana da prova.
+
+Os estudantes que acompanham regularmente as aulas, realizam os laboratórios e participam dos quizzes costumam chegar muito melhor preparados para a avaliação final.
+:::

@@ -1,0 +1,246 @@
+---
+title: "Projeto Final"
+author: "Fernando A. Boeira Sabino"
+date: last-modified
+
+format:
+  html:
+    toc: true
+    toc-depth: 2
+    number-sections: false
+    theme: cosmo
+    code-copy: true
+    smooth-scroll: true
+---
+
+# Projeto Final
+
+## Derivativos e Riscos
+
+------------------------------------------------------------------------
+
+# Objetivos
+
+O Projeto Final constitui a principal atividade integradora da disciplina.
+
+O seu objetivo é permitir que os estudantes apliquem os conceitos desenvolvidos ao longo do semestre na análise de um problema econômico ou financeiro relacionado aos derivativos, à gestão de risco ou aos mercados financeiros.
+
+Além do domínio técnico, espera-se que os estudantes desenvolvam habilidades de pesquisa, análise de dados, programação, comunicação e trabalho em equipe.
+
+------------------------------------------------------------------------
+
+# Formação dos grupos
+
+O projeto deverá ser desenvolvido em grupos de dois ou três estudantes.
+
+Em situações excepcionais, o professor poderá autorizar uma composição diferente.
+
+------------------------------------------------------------------------
+
+# Escolha do tema
+
+Cada grupo deverá escolher um problema econômico ou financeiro relacionado aos conteúdos estudados na disciplina.
+
+O tema deverá ser aprovado previamente pelo professor.
+
+## Exemplos de problemas de pesquisa ou aplicação
+
+### Mercados de Derivativos
+
+- Hedge cambial;
+- Contratos a termo;
+- Contratos futuros;
+- Mercado de opções;
+- Swaps;
+- Estrutura a termo da taxa de juros.
+
+### Gestão de Risco
+
+- Value at Risk (VaR);
+- Expected Shortfall (ES);
+- Stress testing;
+- Hedge de carteiras.
+
+### Estratégias e Aplicações
+
+- Arbitragem;
+- Pairs Trading;
+- Precificação de derivativos;
+- Derivativos de commodities;
+- Derivativos de taxas de juros;
+- Outros temas aprovados pelo professor.
+
+Os estudantes são incentivados a desenvolver projetos relacionados a problemas econômicos e financeiros reais. Sempre que pertinente, os trabalhos poderão utilizar dados públicos, informações de mercado e ferramentas computacionais estudadas ao longo da disciplina.
+
+Projetos que apresentem elevada qualidade poderão, mediante interesse dos autores, ser posteriormente aperfeiçoados para participação em eventos acadêmicos, atividades de ensino, pesquisa e extensão ou divulgação científica.
+
+------------------------------------------------------------------------
+
+# Estrutura do trabalho
+
+O relatório deverá conter, sempre que pertinente, os seguintes elementos:
+
+1.  Introdução;
+
+2.  Definição do problema;
+
+3.  Fundamentação teórica;
+
+4.  Dados utilizados;
+
+5.  Metodologia e implementação computacional;
+
+6.  Resultados e discussão;
+
+7.  Conclusões;
+
+8.  Referências.
+
+------------------------------------------------------------------------
+
+# Dados
+
+Sempre que possível, recomenda-se utilizar dados públicos e reprodutíveis.
+
+Exemplos:
+
+- B3;
+- Banco Central do Brasil;
+- CVM;
+- Tesouro Nacional;
+- IBGE;
+- Yahoo Finance;
+- FRED;
+- outras bases aprovadas pelo professor.
+
+------------------------------------------------------------------------
+
+# Programação
+
+Os projetos poderão utilizar:
+
+- R;
+- Quarto;
+- Excel;
+- Python (quando pertinente).
+
+Espera-se que os códigos utilizados sejam organizados, reproduzíveis e devidamente comentados. Recomenda-se organizar os arquivos do projeto em uma estrutura clara de diretórios, facilitando a sua reprodução e avaliação.
+
+------------------------------------------------------------------------
+
+# Uso de Inteligência Artificial
+
+O uso responsável de ferramentas de Inteligência Artificial é permitido durante o desenvolvimento do Projeto Final.
+
+Essas ferramentas podem auxiliar na organização do texto, implementação de códigos, interpretação de resultados e revisão da redação.
+
+Entretanto, a Inteligência Artificial pode cometer erros ou apresentar respostas erradas ou incompletas.
+
+Os estudantes continuam sendo responsáveis pela correção técnica, interpretação econômica e conclusões apresentadas no trabalho.
+
+Sempre que solicitado pelo professor, os integrantes do grupo deverão ser capazes de explicar os métodos utilizados, interpretar os resultados obtidos e justificar as suas conclusões.
+
+------------------------------------------------------------------------
+
+# 
+
+# Entrega
+
+O Projeto Final deverá ser entregue por meio do Moodle, até a data estabelecida no cronograma da disciplina.
+
+A entrega deverá conter, no mínimo:
+
+- relatório do projeto em formato PDF;
+- códigos-fonte utilizados nas análises;
+- conjunto de dados utilizado (quando permitido);
+- arquivo README contendo as instruções necessárias para reproduzir os resultados.
+
+Sempre que possível, recomenda-se que o projeto seja desenvolvido utilizando um repositório Git, facilitando a organização dos arquivos, o controle de versões e a reprodutibilidade do trabalho.
+
+As orientações detalhadas sobre o formato da entrega serão divulgadas ao longo do semestre.
+
+------------------------------------------------------------------------
+
+# Apresentação
+
+Os projetos serão apresentados durante as últimas semanas do semestre, conforme cronograma da disciplina.
+
+Cada grupo terá aproximadamente **10 a 15 minutos** para apresentar seu trabalho, seguidos de alguns minutos para perguntas e comentários.
+
+Espera-se que todos os integrantes participem ativamente da apresentação e sejam capazes de responder às perguntas formuladas pelo professor sobre qualquer parte do trabalho.
+
+Durante a apresentação, qualquer integrante poderá ser convidado pelo professor a explicar aspectos metodológicos, interpretar resultados ou justificar as escolhas realizadas pelo grupo.
+
+# Critérios de Avaliação
+
+O Projeto Final será avaliado considerando os seguintes critérios:
+
+| Critério                                             | Peso |
+|------------------------------------------------------|-----:|
+| Definição do problema e objetivos                    |  20% |
+| Fundamentação teórica                                |  20% |
+| Implementação computacional e análise dos resultados |  40% |
+| Clareza, organização e qualidade da apresentação     |  20% |
+
+Espera-se que o trabalho demonstre domínio dos conceitos estudados na disciplina, utilização adequada dos métodos empregados e capacidade de interpretar criticamente os resultados obtidos.
+
+As rubricas detalhadas poderão ser divulgadas juntamente com as orientações específicas do Projeto Final.
+
+------------------------------------------------------------------------
+
+# Cronograma
+
+O cronograma detalhado será divulgado no Moodle.
+
+De forma geral, serão previstas as seguintes etapas:
+
+- definição dos grupos;
+- escolha do tema;
+- aprovação do projeto;
+- desenvolvimento;
+- entrega;
+- apresentação.
+
+------------------------------------------------------------------------
+
+# Perguntas Frequentes
+
+## Posso escolher outro tema?
+
+Sim.
+
+Desde que esteja relacionado aos conteúdos da disciplina e seja previamente aprovado pelo professor.
+
+------------------------------------------------------------------------
+
+## Podemos utilizar Excel?
+
+Sim.
+
+Embora a disciplina utilize prioritariamente R, outras ferramentas poderão ser utilizadas quando fizerem sentido para o problema analisado.
+
+------------------------------------------------------------------------
+
+## Podemos utilizar Inteligência Artificial?
+
+Sim.
+
+Entretanto, todos os integrantes deverão compreender plenamente o trabalho desenvolvido e ser capazes de explicar as suas escolhas metodológicas.
+
+------------------------------------------------------------------------
+
+## Podemos utilizar dados internacionais?
+
+Sim.
+
+Bases nacionais e internacionais poderão ser utilizadas, desde que adequadas ao problema estudado.
+
+------------------------------------------------------------------------
+
+::: callout-tip
+## Sugestão
+
+Escolha um problema que desperte o interesse do grupo.
+
+Projetos bem-sucedidos normalmente surgem da curiosidade dos estudantes e da utilização de dados reais para responder perguntas relevantes.
+:::
