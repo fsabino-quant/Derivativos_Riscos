@@ -1,0 +1,69 @@
+
+```{r data_generation, echo = FALSE, results = "hide"}
+library(exams)
+
+# Parâmetros aleatórios
+V <- sample(c(20, 25, 30, 40, 50, 60), 1) * 1e6
+mu <- sample(c(-0.001, -0.0005, 0, 0.0005, 0.001), 1)
+sigma <- sample(c(0.010, 0.0125, 0.014, 0.015, 0.0175), 1)
+
+# Valores formatados para o enunciado
+V_milhoes <- V / 1e6
+mu_pct <- sprintf("%.3f", mu * 100)
+sigma_pct <- sprintf("%.3f", sigma * 100)
+
+# Quantil normal para confiança de 95%
+z <- 1.645
+
+# VaR paramétrico
+resposta <- -V * (mu - z * sigma)
+
+# Tolerância em reais
+tolerancia <- 1
+```
+
+Question
+========
+
+Uma carteira vale R$ `r V_milhoes` milhões, tem retorno médio diário
+
+$$
+\mu = `r mu_pct`\%
+$$
+
+e desvio-padrão diário
+
+$$
+\sigma = `r sigma_pct`\%.
+$$
+
+Utilize $z_{0,95}=1,645$ e a expressão:
+
+$$
+VaR_{95\%}=-V(\mu-z\sigma).
+$$
+
+Calcule o VaR de um dia, com nível de confiança de 95%, em reais.
+
+Solution
+========
+
+O VaR paramétrico é calculado a partir do quantil da distribuição normal dos retornos.
+
+Substituindo os parâmetros:
+
+$$
+VaR_{95\%}=-V(\mu-1,645\sigma).
+$$
+
+O resultado representa o quantil de perda para um dia e nível de confiança de 95%.
+
+O VaR não representa a perda máxima possível. Em aproximadamente 5% dos casos, a perda poderá superar esse valor, sob as hipóteses do modelo.
+
+Meta-information
+================
+exname: L4_07_VaR_Parametrico
+extype: num
+exsolution: `r sprintf("%.6f", resposta)`
+expoints: 1
+extol: 1

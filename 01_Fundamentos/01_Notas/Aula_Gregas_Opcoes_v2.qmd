@@ -1,0 +1,691 @@
+---
+title: "Gregas das Opções"
+subtitle: "Delta, Gamma, Delta-Hedge e Delta-Gamma-Hedge"
+author: "Tópicos Especiais em Finanças"
+date: ""
+lang: pt-BR
+format:
+  html:
+    toc: true
+    toc-depth: 2
+    number-sections: true
+    code-fold: false
+  pdf:
+    toc: true
+    number-sections: true
+    colorlinks: true
+execute:
+  echo: false
+  warning: false
+  message: false
+---
+
+# Objetivos da aula
+
+- Interpretar as principais Gregas como medidas de sensibilidade do prêmio das opções.
+- Compreender a diferença entre Delta e Gamma.
+- Aproximar variações no prêmio utilizando Delta e Gamma.
+- Calcular a exposição ao Delta de uma carteira de opções.
+- Construir um Delta-Hedge e compreender a necessidade de rebalanceamento.
+- Formular um Delta-Gamma-Hedge com o auxílio de uma segunda opção.
+- Identificar os riscos que permanecem mesmo após a neutralização de Delta e Gamma.
+
+# Motivação: vender opções é assumir riscos
+
+Imagine que um investidor vende opções de compra (*calls*) para receber o prêmio. Ele recebe esse valor inicialmente, mas assume uma obrigação contratual que pode gerar perdas se o preço do ativo-objeto subir.
+
+Como avaliar a exposição dessa posição?
+
+1. Quanto o prêmio da opção varia quando o preço do ativo muda?
+2. Essa sensibilidade permanece constante?
+3. Como a passagem do tempo e as mudanças na volatilidade afetam o prêmio?
+4. É possível combinar opções e ativos para reduzir a exposição da carteira?
+
+As Gregas permitem responder a essas perguntas e construir estratégias de proteção (*hedge*).
+
+# As Gregas como derivadas do modelo de apreçamento
+
+Partimos do modelo de Black–Scholes estudado nas aulas anteriores:
+
+$$
+C=C(S_t,t,\sigma,r,...),
+$$
+
+em que $C$ representa o prêmio da opção, $S$ o preço do ativo-objeto, $t$ o tempo até o vencimento, $\sigma$ a volatilidade e $r$ a taxa de juros.
+
+As Gregas medem como o prêmio reage a mudanças nessas variáveis.
+
+## Delta: sensibilidade ao preço do ativo
+
+$$
+\Delta=\frac{\partial C}{\partial S}.
+$$
+
+O Delta mede a variação aproximada do prêmio diante de uma pequena variação no preço do ativo-objeto. Para uma call comprada, o Delta normalmente está entre 0 e 1. Para uma put comprada, entre $-1$ e 0.
+
+
+$$
+\Delta_C=\frac{\partial C}{\partial S}=N(d_1),
+$$
+
+$$
+\Delta_P=\frac{\partial P}{\partial S}=N(d_1)-1.
+$$
+
+
+**Exemplo.** Uma call tem prêmio de 2,00 e Delta igual a 0,60. Se o ativo subir  1,00, a variação aproximada do prêmio será:
+
+$$
+\Delta C\approx 0,60\times1= 0,60.
+$$
+
+O prêmio estimado passa de  2,00 para  2,60. Essa estimativa é local: não podemos pressupor que o Delta permanecerá constante para qualquer variação do ativo.
+
+::: {.callout-tip title="Para discutir"}
+Se o ativo subir  10,00, a estimativa de aumento de  6,00 para o prêmio continuará sendo confiável? Por quê?
+:::
+
+## Gamma: como o Delta muda
+
+$$
+\Gamma=\frac{\partial^2 C}{\partial S^2}
+=\frac{\partial\Delta}{\partial S}.
+$$
+
+O Gamma mede a sensibilidade do Delta ao preço do ativo. Ele permite incorporar a curvatura do prêmio à aproximação linear.
+
+Uma aproximação de segunda ordem (expansão de Taylor: $C(S+\Delta S)$) é:
+
+$$
+\Delta C\approx \Delta\,\Delta S+\frac12\Gamma(\Delta S)^2.
+$$
+
+$$
+\Gamma_C=\frac{\partial^2 C}{\partial S^2}
+=\frac{\phi(d_1)}{S\sigma\sqrt{T}},
+$$
+
+$$
+\Gamma_P=\frac{\partial^2 P}{\partial S^2}
+=\frac{\phi(d_1)}{S\sigma\sqrt{T}}.
+$$
+Por quê? Pela paridade put-call europeia, sem dividendos:
+
+$$
+C_0-P_0=S_0-Xe^{-rT}
+$$
+
+Derivando em relação a $S_0$:
+$$
+\Delta_C-\Delta_P=1
+$$
+
+Derivando novamente:
+$$
+\boxed{\Gamma_C-\Gamma_P=0}
+$$
+
+Ou seja, a diferença entre os Deltas é constante e igual a 1. Por isso, as suas derivadas em relação ao preço do ativo são iguais.
+
+
+**Exemplo.** Considere uma call com Delta igual a 0,60 e Gamma igual a 0,08. Para uma alta de  2,00 no ativo:
+
+- Aproximação pelo Delta: $0{,}60\times2=1{,}20$.
+- Correção pelo Gamma: $\frac12\times0{,}08\times2^2=0{,}16$.
+- Aproximação Delta-Gamma:1,36.
+
+O Gamma melhora a aproximação ao incorporar a curvatura da função de apreçamento.
+
+## Theta: efeito da passagem do tempo
+
+Adotando $t$ como o tempo restante até o vencimento:
+
+$$
+\Theta=\frac{\partial C}{\partial t}.
+$$
+
+$$
+\Theta_C=
+-\frac{S_0\phi(d_1)\sigma}{2\sqrt{T}}
+-rXe^{-rT}N(d_2),
+$$
+
+$$
+\Theta_P=
+-\frac{S\phi(d_1)\sigma}{2\sqrt{T}}
++rXe^{-rT}N(-d_2).
+$$
+
+
+
+O Theta mede a sensibilidade do prêmio à redução do prazo. O theta é negativo, o que significa que o valor da opção diminui à medida que nos
+aproximamos do vencimento. Pense nele como um lembrete de que o tempo está passando
+e, com isso, o valor do tempo vai diminuindo conforme se aproxima do vencimento (há menos tempo para que o ativo subjacente apresente uma variação favorável).
+
+::: {.callout-tip title="Para discutir"}
+Por que uma opção pode perder valor mesmo quando o preço do ativo permanece praticamente constante?
+:::
+
+## Vega: sensibilidade à volatilidade
+
+$$
+\text{Vega}=\frac{\partial C}{\partial\sigma}.
+$$
+
+O Vega mede a variação do prêmio associada a uma mudança na volatilidade implícita. Em condições usuais, o Vega de uma opção comprada é positivo: maior volatilidade tende a aumentar o seu valor, ppois cresce a possibilidade de eventos extremos.
+
+Comprar uma opção, portanto, não significa apenas assumir uma posição direcional no ativo. Também significa assumir exposição à volatilidade.
+
+- Call comprada: o titular pode comprar o ativo pelo preço de exercício $X$. Se o preço subir muito, pode lucrar; se cair, pode simplesmente não exercer a opção. A sua perda fica limitada ao prêmio pago.
+
+- Put comprada: o titular pode vender o ativo pelo preço de exercício $X$. Se o preço cair muito, pode lucrar; se subir, pode deixar de exercer a opção. A sua perda também fica limitada ao prêmio pago.
+
+Portanto, maior volatilidade amplia as oportunidades de ganho sem impor ao comprador uma perda além do prêmio.
+
+$$
+\text{Vega}=\frac{\partial C}{\partial \sigma}
+=\frac{\partial P}{\partial \sigma}
+=S\phi(d_1)\sqrt{T}>0
+$$
+
+## Rho: sensibilidade à taxa de juros
+
+$$
+\rho=\frac{\partial C}{\partial r}.
+$$
+
+O Rho mede a sensibilidade do prêmio à taxa de juros. Para calls europeias sobre ações sem dividendos, o Rho normalmente é positivo; para puts equivalentes, negativo.
+
+- Call: o titular tem o direito de pagar $X$ no vencimento para comprar o ativo. Se esse pagamento futuro vale menos hoje, a call fica mais valiosa.
+
+- Put: o titular tem o direito de receber $X$ no vencimento. Se esse recebimento futuro vale menos hoje, a put fica menos valiosa.
+
+Isso também fica claro pelas fórmulas de Black-Scholes:
+
+$$
+C=SN(d_1)-Xe^{-rT}N(d_2),
+$$
+
+$$
+P=Xe^{-rT}N(-d_2)-SN(-d_1).
+$$
+
+
+
+# Leitura gráfica: Delta, Gamma e Theta
+
+A planilha **`Delta e Gamma`** do arquivo `GregasOpcoes.xlsx` permite comparar o valor da call no vencimento com o valor teórico antes do vencimento e com aproximações construídas a partir das Gregas.
+
+## As quatro linhas do gráfico
+
+- **Linha verde - exercício no vencimento.** Representa o valor intrínseco da call no vencimento, isto é, $\max(S_T-X,0)$. No exemplo, o preço de exercício é $X=50$. Se $S_T\leq 50$, a opção não é exercida e o payoff é zero; acima de 50, o payoff cresce na mesma proporção que o preço do ativo.
+- **Linha azul - valor teórico antes do vencimento.** Valor de uma opção de compra (call) no meio do caminho, antes do momento do exercício. Quando compramos uma opção antes de seu vencimento, ela tem um valor extra (chamado de "valor
+do tempo"). O prêmio da opção é positivo porque existe uma probabilidade, devido à volatilidade do
+preço, de que ele possa passar de um valor abaixo de 50 para um valor acima de 50. Quanto mais
+longe esse valor estiver, menor será o prêmio, porque a probabilidade de ultrapassar o preço de
+exercício (X) será menor. Isso já foi observado quando fizemos mudanças na planilha paridade
+put_call.É o prêmio calculado pelo modelo Black–Scholes. Antes do vencimento, a opção pode ter valor mesmo quando $S<X$, pois ainda existe a possibilidade de o ativo superar o strike. Esse componente adicional é o **valor temporal**. No exemplo, a linha azul fica acima do payoff no vencimento.
+- **Linha amarela - aproximação usando Delta.** Usa a sensibilidade de primeira ordem para estimar o novo prêmio a partir de um ponto inicial:
+
+  $$
+  C(S+\Delta S)\approx C(S)+\Delta\,\Delta S.
+  $$
+
+  É uma aproximação linear e local. Funciona melhor para variações pequenas do preço do ativo e perto do ponto em que o Delta foi calculado.
+- **Linha vermelha - aproximação Delta-Gamma.** Acrescenta a curvatura da função de preço à estimativa:
+
+  $$
+  C(S+\Delta S)\approx C(S)+\Delta\,\Delta S+
+  \frac12\Gamma(\Delta S)^2.
+  $$
+
+  Ao incorporar o Gamma, a aproximação pode acompanhar melhor a curva do preço teórico quando o ativo se afasta do ponto inicial.
+
+A mensagem central do gráfico é que o Delta fornece uma tangente local à curva do prêmio; o Gamma informa como essa inclinação muda. Nenhuma das aproximações deve ser tratada como exata para qualquer tamanho de variação.
+
+::: {.callout-tip title="Experimento na planilha"}
+Na aba `Delta e Gamma`, varie o preço do ativo em passos pequenos e depois em passos maiores. Compare o prêmio BSM com as colunas de aproximação pelo Delta e por Delta-Gamma. Em que região a diferença entre as aproximações fica mais evidente?
+:::
+
+## Theta: o efeito da aproximação do vencimento
+
+A aba `Theta` mantém os demais parâmetros do exemplo e reduz o prazo até o vencimento. O Theta mede a sensibilidade do prêmio à passagem do tempo; na planilha, o prazo é representado em dias úteis e convertido em anos usando 252 dias úteis por ano.
+
+Para uma opção comprada, o valor temporal normalmente diminui à medida que o vencimento se aproxima, mantendo-se constantes o preço do ativo, a volatilidade e os demais parâmetros. A figura da planilha Theta ilustra essa redução do valor temporal: as curvas associadas a prazos maiores ficam acima das curvas para prazos menores, enquanto o payoff no vencimento permanece como referência.
+
+# Leitura da planilha `GregasOpcoes`
+
+A aba `Opcoes_e_Gregas` do arquivo `GregasOpcoes.xlsx` reúne contratos de opções e calcula o prêmio pelo modelo Black–Scholes, além das principais Gregas. O material de aula se refere a ela como a planilha `GregasOpcoes`. O exemplo usa opções de PETR preferencial (PETRF), com preço do ativo (*spot*) de R\$ 28,57 e dados de mercado observados em 11 de junho, para vencimento em 18 de junho.
+
+## Identificar as regiões ITM, ATM e OTM
+
+| Situação | Strike do exemplo | Interpretação para uma call |
+|---|---:|---|
+| ITM (*in the money*) | R\$ 27,46 | O spot está acima do strike; exercer a call tem valor intrínseco positivo. |
+| ATM (*at the money*) | R\$ 28,46 | Spot e strike estão próximos; pequenas mudanças no ativo podem alterar a situação da opção. |
+| OTM (*out of the money*) | R\$ 29,46 | O spot está abaixo do strike; exercer imediatamente não tem valor intrínseco positivo. |
+
+A classificação é relativa ao preço do ativo e ao strike. Ela não informa, por si só, o lucro líquido do comprador, pois esse cálculo também precisa considerar o prêmio pago.
+
+## Prêmio de mercado e prêmio calculado por Black–Scholes
+
+Na coluna `P` da aba `Opcoes_e_Gregas`temos o prêmio calculado pelo modelo Black–Scholes. A volatilidade implícita é escolhida para que o prêmio teórico corresponda ao prêmio observado no mercado.
+
+A distinção importante é:
+
+- **Prêmio de mercado:** preço observado na negociação.
+- **Prêmio BSM:** valor produzido pelo modelo para os parâmetros inseridos.
+- **Volatilidade implícita:** volatilidade que faz o modelo reproduzir o prêmio de mercado, dadas as demais hipóteses.
+
+O resultado depende das hipóteses e dos parâmetros do modelo; a igualdade entre o prêmio teórico e o de mercado é obtida calibrando a volatilidade implícita.
+
+## Delta e a aproximação do prêmio - exemplo da célula Q4
+
+Na célula `Q2` o Delta é `0,8059`: para uma variação de aproximadamente R\$ 1,00 no preço do ativo, a variação estimada do prêmio é de cerca de R\$ 0,8059, mantendo os demais fatores constantes.
+
+A planilha ilustra a conta:
+
+$$
+1{,}28+0{,}8059\times1=2{,}085.
+$$
+
+O valor de R\$ 1,28 é o prêmio anterior usado no exemplo. O resultado de R\$ 2,085 é uma **aproximação pelo Delta**, comparada ao prêmio BSM de R\$ 2,148. A diferença ocorre porque o Delta é uma aproximação linear e a função de preço da opção é convexa.
+
+## Gamma: corrigir a aproximação linear
+
+O Gamma mede quanto o Delta muda com uma variação no preço do ativo. Atenção para a segunda derivada: incluir o termo de Gamma permite considerar a curvatura do prêmio.
+
+$$
+\Delta C\approx\Delta\,\Delta S+
+\frac12\Gamma(\Delta S)^2.
+$$
+
+A correção é especialmente relevante quando a variação do ativo é maior ou quando a opção está em uma região em que o Delta muda rapidamente. Próximo de ATM, o Gamma pode ser elevado: a sensibilidade da opção ao preço do ativo muda mais rapidamente nessa região.
+
+## Theta e Vega na planilha
+
+- **Theta - coluna S:** o prazo até o vencimento é reduzido de cinco para quatro dias úteis. O Theta de uma opção comprada costuma ser negativo, refletindo a redução do valor temporal com a passagem do tempo.
+- **Vega - coluna T:** acrescenta-se 1 ponto percentual à volatilidade implícita. O Vega mede quanto o prêmio muda em resposta a essa alteração da volatilidade.
+
+O Vega de uma opção comprada é normalmente positivo no modelo Black–Scholes: maior volatilidade tende a aumentar o prêmio, pois amplia a possibilidade de movimentos favoráveis ao titular. O Theta e o Vega devem ser lidos conforme a unidade e a variação efetivamente usadas nas colunas da planilha.
+
+## Como as Gregas variam entre ITM, ATM e OTM
+
+- **ITM:** para uma call, o Delta tende a ficar mais próximo de 1; o prêmio reage de maneira mais parecida com o próprio ativo.
+- **ATM:** o Delta de uma call europeia costuma ficar próximo de 0,5 em condições usuais. O Gamma tende a ser maior perto do strike, fazendo o Delta mudar mais rapidamente.
+- **OTM:** o Delta da call tende a ficar mais próximo de 0; pequenas mudanças no preço do ativo têm impacto inicial menor sobre o prêmio.
+
+Essas são tendências, não identidades universais para qualquer conjunto de parâmetros. O prazo e a volatilidade também afetam os valores das Gregas. Para puts, o Delta tem sinal negativo; as interpretações de ITM/ATM/OTM devem ser ajustadas ao direito de vender o ativo.
+
+## Comportamento do Delta e Efeito do Tempo sobre o Prêmio das Opções
+
+A figura abaixo reúne três ideias: a mudança do Delta conforme a opção passa de OTM para ITM (e o comportamento oposto do Delta de uma put), a relação entre o preço da opção e o preço do ativo, e a redução do valor temporal à medida que o vencimento se aproxima.
+
+![Comportamento do Delta e efeito do tempo sobre o prêmio das opções](imagens/Option_Prices.png)
+
+::: {.callout-tip title="Para discutir"}
+Por que uma call ATM pode ter Delta próximo de 0,5 e, ao mesmo tempo, apresentar Gamma elevado? Como isso ajuda a explicar a diferença entre a aproximação pelo Delta e a aproximação Delta-Gamma?
+:::
+
+
+# Da opção individual à carteira
+
+Para avaliar o risco de uma carteira, precisamos agregar as Gregas de suas posições. Se $q_i$ representa a quantidade assinada da posição $i$, positiva para posições compradas e negativa para posições vendidas, o Delta agregado é:
+
+$$
+\Delta_P=\sum_{i=1}^{n}q_i\Delta_i.
+$$
+
+Analogamente, o Gamma agregado é:
+
+$$
+\Gamma_P=\sum_{i=1}^{n}q_i\Gamma_i.
+$$
+
+O mesmo princípio se aplica às demais Gregas.
+
+
+# Delta-Hedge: neutralizando a exposição de primeira ordem
+
+O *Delta-Hedge* consiste em ajustar a posição no ativo-objeto para neutralizar a sensibilidade da carteira às pequenas variações de seu preço.
+
+## Delta do ativo-objeto
+
+Seja $S$ o preço de uma ação e $n_S$ a quantidade de ações mantidas na carteira. O valor da posição é:
+
+$$
+V_S=n_S S.
+$$
+
+Por definição, o Delta mede a variação do valor da posição em relação ao preço do ativo-objeto:
+
+$$
+\Delta_S=\frac{\partial V_S}{\partial S}.
+$$
+
+Como $n_S$ é constante em relação a $S$, temos:
+
+$$
+\Delta_S=\frac{\partial(n_S S)}{\partial S}=n_S.
+$$
+
+Portanto, **uma ação comprada tem Delta igual a $+1$**, e uma posição comprada em $n_S$ ações tem Delta igual a $+n_S$. Analogamente, uma posição vendida em ações tem Delta negativo.
+
+Intuitivamente, se uma ação sobe R\$ 1,00, o valor de uma ação comprada aumenta R\$ 1,00. Se o investidor possui 60 ações, o valor da posição aumenta aproximadamente R\$ 60,00.
+
+## Neutralizando o Delta de calls vendidas
+
+Considere um investidor que vendeu $n_c$ calls, cada uma com Delta $\Delta_c$. Como a posição é vendida, a exposição ao Delta das opções é:
+
+$$
+\Delta_{\text{opções}}=-n_c\Delta_c.
+$$
+
+Se o investidor comprar $n_S$ unidades do ativo-objeto, a exposição total da carteira será:
+
+$$
+\Delta_P=-n_c\Delta_c+n_S.
+$$
+
+Para neutralizar o Delta, impomos $\Delta_P=0$:
+
+$$
+-n_c\Delta_c+n_S=0.
+$$
+
+Logo, a quantidade de unidades do ativo-objeto que deve ser comprada é:
+
+$$
+\boxed{n_S=n_c\Delta_c}.
+$$
+
+## Exemplo 1 - Hedge de uma posição vendida em calls
+
+Suponha que um investidor tenha vendido 100 calls, cada uma com Delta igual a $0{,}60$. Desconsiderando multiplicadores contratuais, a exposição das opções é:
+
+$$
+\Delta_{\text{opções}}=-100(0{,}60)=-60.
+$$
+
+Para neutralizar essa exposição, o investidor compra 60 ações:
+
+$$
+\Delta_P=-60+60=0.
+$$
+
+Considere agora uma pequena alta de R\$ 1,00 no preço da ação, mantendo os demais fatores constantes.
+
+- **Calls vendidas:** a perda aproximada é de R\$ 60,00, pois cada call tende a valorizar R\$ 0,60.
+- **Ações compradas:** o ganho é de R\$ 60,00, pois o investidor possui 60 ações.
+
+A variação aproximada do valor da carteira é:
+
+$$
+\Delta V_P\approx -60+60=0.
+$$
+
+O mesmo raciocínio vale para uma pequena queda do preço da ação: o ganho aproximado nas calls vendidas compensa a perda nas ações compradas.
+
+## Exemplo 2 - Por que o hedge precisa ser rebalanceado?
+
+O Delta de uma opção não permanece necessariamente constante. Suponha que, após uma alta no preço da ação, o Delta de cada call passe de $0{,}60$ para $0{,}70$.
+
+A exposição das 100 calls vendidas passa a ser:
+
+$$
+\Delta_{\text{opções}}=-100(0{,}70)=-70.
+$$
+
+Como o investidor ainda possui apenas 60 ações, o Delta total passa a ser:
+
+$$
+\Delta_P=-70+60=-10.
+$$
+
+A carteira deixou de ser neutra. Para restabelecer a neutralidade, o investidor precisa comprar mais 10 ações:
+
+$$
+n_S=100(0{,}70)=70.
+$$
+
+Esse ajuste é chamado de **rebalanceamento do Delta-Hedge**. Na prática, os ajustes podem gerar custos de transação e a neutralidade pode não ser mantida continuamente.
+
+## Limitações do Delta-Hedge
+
+O Delta-Hedge neutraliza a exposição de primeira ordem ao preço do ativo-objeto, mas não elimina todos os riscos da carteira.
+
+- **Gama ($\Gamma$):** mede como o Delta muda quando o preço do ativo-objeto varia.
+- **Vega:** mede a sensibilidade à volatilidade implícita.
+- **Theta:** mede a sensibilidade à passagem do tempo.
+- **Custos de transação:** podem surgir a cada rebalanceamento.
+
+Em uma aproximação de segunda ordem, a variação do valor da carteira pode ser expressa como:
+
+$$
+dV_P\approx
+\Delta_P\,dS+
+\frac{1}{2}\Gamma_P(dS)^2.
+$$
+
+Quando $\Delta_P=0$, o termo de primeira ordem desaparece, mas o efeito da Gama pode continuar presente.
+
+**Para discutir:** se uma carteira tem Delta igual a zero, por que ela ainda pode apresentar lucro ou prejuízo quando o preço da ação varia?
+
+A neutralidade é local: vale para pequenas variações em torno das condições atuais. Como o Delta muda com o preço do ativo e com outros fatores, o hedge pode precisar ser reajustado.
+
+
+# Delta-Gamma-Hedge: neutralizando também a curvatura
+
+O Delta-Hedge neutraliza a exposição de primeira ordem, mas não elimina a exposição associada à curvatura do prêmio. Podemos acrescentar uma segunda opção à carteira para neutralizar o Gamma.
+
+## Por que o Delta-Hedge não é suficiente?
+
+Imagine que um investidor vendeu calls e comprou ações para deixar o Delta da carteira igual a zero.
+
+Inicialmente, uma pequena alta de R\$ 1,00 na ação pode provocar uma perda aproximada de R\$ 60 nas opções e um ganho de R\$ 60 nas ações. A variação líquida aproximada é zero.
+
+O problema é que o Delta das opções muda quando o preço da ação varia. Se as calls vendidas ficarem mais sensíveis à ação, as ações compradas poderão deixar de compensar integralmente essa exposição.
+
+Essa mudança na sensibilidade é medida pelo **Gamma ($\Gamma$)**:
+
+$$
+\Gamma=\frac{\partial\Delta}{\partial S}
+=\frac{\partial^2 V}{\partial S^2}.
+$$
+
+O Gamma mede como o Delta muda quando o preço do ativo-objeto varia. Por isso, também pode ser interpretado como uma medida da curvatura do valor da opção em relação ao preço da ação.
+
+Em geral, uma opção comprada tem Gamma positivo, enquanto uma opção vendida tem Gamma negativo. Já uma posição em ações tem Gamma igual a zero, pois o seu Delta permanece constante e igual a $1$ por ação.
+
+## Neutralizando o Gamma
+
+Considere uma carteira inicial com Delta $\Delta_0$ e Gamma $\Gamma_0$. Podemos acrescentar uma segunda opção, escolhida por apresentar Gamma diferente de zero.
+
+Definimos:
+
+- $\Delta_0$: Delta da carteira inicial;
+- $\Gamma_0$: Gamma da carteira inicial;
+- $\Delta_A$: Delta da segunda opção;
+- $\Gamma_A$: Gamma da segunda opção;
+- $n_A$: quantidade assinada da segunda opção - positiva se comprada e negativa se vendida.
+
+O Gamma da carteira após incluir a segunda opção será:
+
+$$
+\Gamma_P=\Gamma_0+n_A\Gamma_A.
+$$
+
+Para neutralizar o Gamma, impomos $\Gamma_P=0$:
+
+$$
+\Gamma_0+n_A\Gamma_A=0.
+$$
+
+Isolando $n_A$, obtemos:
+
+$$
+\boxed{n_A=-\frac{\Gamma_0}{\Gamma_A}}.
+$$
+
+A segunda opção deve fornecer um Gamma que compense o Gamma da carteira inicial.
+
+## Exemplo 1 - Neutralizando o Gamma
+
+Suponha que a carteira inicial tenha as seguintes exposições:
+
+$$
+\Delta_0=-60,\qquad \Gamma_0=-20.
+$$
+
+O Delta negativo indica que a carteira perde valor, aproximadamente, quando a ação sobe. O Gamma negativo indica que sua exposição ao Delta tende a ficar mais negativa à medida que a ação sobe, mantidas as demais condições constantes.
+
+O investidor encontra uma opção A com:
+
+$$
+\Delta_A=0{,}50,\qquad \Gamma_A=0{,}10.
+$$
+
+Quantas opções A ele precisa comprar para neutralizar o Gamma?
+
+Aplicando a fórmula:
+
+$$
+n_A=-\frac{-20}{0{,}10}=200.
+$$
+
+Portanto, o investidor precisa **comprar 200 opções A**, desconsiderando multiplicadores contratuais.
+
+O Gamma da nova carteira será:
+
+$$
+\Gamma_P=-20+200(0{,}10)=0.
+$$
+
+O Gamma foi neutralizado. Entretanto, precisamos verificar o Delta da carteira, pois as opções adicionadas também alteram essa exposição.
+
+## Neutralizando o Delta após o ajuste do Gamma
+
+As 200 opções compradas têm Delta de $0{,}50$ cada. Portanto, acrescentam à carteira:
+
+$$
+\Delta_A^{\text{posição}}=200(0{,}50)=100.
+$$
+
+Somando esse valor ao Delta inicial:
+
+$$
+\Delta_P=-60+100=40.
+$$
+
+A carteira ficou com Delta positivo igual a $40$. Para neutralizá-lo, precisamos vender 40 ações.
+
+Como uma ação vendida tem Delta igual a $-1$, a posição vendida em 40 ações contribui com Delta $-40$.
+
+Assim:
+
+$$
+\Delta_P=-60+200(0{,}50)-40=0.
+$$
+
+A fórmula geral para determinar a posição no ativo-objeto é:
+
+$$
+\boxed{n_S=-(\Delta_0+n_A\Delta_A)}.
+$$
+
+No exemplo:
+
+$$
+n_S=-(-60+100)=-40.
+$$
+
+O sinal negativo indica uma posição vendida em 40 ações.
+
+## As duas etapas do Delta-Gamma-Hedge
+
+O procedimento consiste em duas etapas:
+
+1. **Neutralizar o Gamma:** comprar ou vender a segunda opção na quantidade necessária para que o Gamma total seja zero.
+
+   $$
+   n_A=-\frac{\Gamma_0}{\Gamma_A}
+   $$
+
+2. **Neutralizar o Delta:** comprar ou vender o ativo-objeto para compensar o Delta da carteira após a inclusão da segunda opção.
+
+   $$
+   n_S=-(\Delta_0+n_A\Delta_A)
+   $$
+
+A ordem das etapas é importante. Primeiro neutralizamos o Gamma com a opção e depois neutralizamos o Delta com o ativo-objeto. Como o ativo-objeto tem Gamma igual a zero no modelo usual, o segundo ajuste não desfaz a neutralização do Gamma.
+
+As quantidades podem ser positivas ou negativas, dependendo das exposições iniciais e das Gregas dos instrumentos escolhidos.
+
+## Limitações do Delta-Gamma-Hedge
+
+O Delta-Gamma-Hedge neutraliza duas exposições locais, mas não torna a carteira livre de risco.
+
+- **Vega:** a carteira pode ganhar ou perder com mudanças na volatilidade implícita.
+- **Theta:** o valor da carteira pode mudar com a passagem do tempo.
+- **Termos de ordem superior:** movimentos grandes do ativo podem tornar relevantes efeitos não capturados pela aproximação de segunda ordem.
+- **Rebalanceamento:** o Delta e o Gamma mudam com o preço da ação, o tempo e a volatilidade. Por isso, o hedge pode precisar ser refeito, gerando custos de transação.
+
+A aproximação de segunda ordem para a variação do valor da carteira é:
+
+$$
+dV_P\approx
+\Delta_P\,dS+
+\frac12\Gamma_P(dS)^2.
+$$
+
+Se tanto o Delta quanto o Gamma forem iguais a zero, os dois termos desaparecem nessa aproximação. Isso não significa que a variação real do valor da carteira será necessariamente zero: outros fatores e termos de ordem superior podem produzir ganhos ou perdas.
+
+::: {.callout-tip title="Para discutir"}
+Por que, no Delta-Gamma-Hedge, usamos uma opção para neutralizar o Gamma e o ativo-objeto para neutralizar o Delta, em vez de tentar fazer os dois ajustes apenas com ações?
+:::
+
+
+
+# Exercício de fixação
+
+Uma carteira apresenta Delta igual a $-120$ e Gamma igual a $-15$. O gestor dispõe de uma segunda opção com Delta de 0,50 e Gamma de 0,25, além do ativo-objeto.
+
+1. Quantas unidades da segunda opção devem ser compradas ou vendidas para neutralizar o Gamma?
+2. Depois desse ajuste, qual deve ser a posição no ativo-objeto para neutralizar o Delta?
+3. O hedge elimina todos os riscos da carteira? Justifique.
+4. Por que o resultado pode mudar se o preço do ativo variar significativamente antes do próximo rebalanceamento?
+
+## Gabarito
+
+Neutralização do Gamma:
+
+$$
+-15+0{,}25n_A=0\quad\Rightarrow\quad n_A=60.
+$$
+
+Devem ser compradas 60 unidades da segunda opção.
+
+Após esse ajuste, o Delta da carteira será:
+
+$$
+-120+60(0{,}50)=-90.
+$$
+
+Para neutralizar o Delta, devem ser compradas 90 unidades do ativo-objeto.
+
+As posições neutralizam Delta e Gamma no instante do ajuste, sob as hipóteses simplificadas do exercício. Outros riscos permanecem.
+
+# Resumo
+
+As Gregas oferecem uma linguagem para medir e administrar os riscos das opções:
+
+- **Delta:** sensibilidade de primeira ordem ao preço do ativo.
+- **Gamma:** sensibilidade do Delta e curvatura do prêmio.
+- **Theta:** efeito da passagem do tempo.
+- **Vega:** exposição à volatilidade.
+- **Rho:** exposição à taxa de juros.
+
+O Delta-Hedge reduz a exposição de primeira ordem. O Delta-Gamma-Hedge acrescenta uma segunda opção para neutralizar também a curvatura. A proteção é dinâmica: as Gregas mudam, os mercados se movimentam e o hedge precisa ser reavaliado.
+
+**Questão final:** se conseguimos neutralizar Delta e Gamma, por que ainda podemos perder dinheiro com uma carteira de opções?
+

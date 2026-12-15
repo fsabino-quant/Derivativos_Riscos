@@ -1,0 +1,410 @@
+---
+title: "Cronograma e Avaliação - Derivativos e Riscos"
+subtitle: "Versão preliminar - 2026/2"
+format:
+  html:
+    toc: true
+    toc-depth: 2
+    number-sections: true
+    theme: cosmo
+    code-copy: true
+    smooth-scroll: true
+
+  pdf:
+    toc: true
+    number-sections: false
+---
+
+# Objetivo deste documento
+
+Este documento organiza, de forma **aproximada**, o cronograma da disciplina *Derivativos e Riscos* para o período de 19/08 a 16/12/2026.
+
+O cronograma é uma previsão e poderá ser ajustado de acordo com o andamento das aulas e o desenvolvimento dos conteúdos.
+
+# Estrutura de avaliação
+
+| Instrumento | Quantidade | Peso |
+|---|---:|---:|
+| Quizzes | 5 | 10% |
+| Laboratórios | 4 | 15% |
+| Projeto Final | 1 | 25% |
+| Provas individuais | 2 | 50% |
+| **Total** | | **100%** |
+
+## Quizzes
+
+Os quizzes têm função principalmente **formativa**. Devem ser curtos e testar se os conceitos fundamentais estão sendo acompanhados.
+
+- 5 quizzes;
+- 2% cada;
+- aproximadamente um a cada 5–7 aulas;
+- preferencialmente realizados no início ou no final da aula;
+- questões conceituais e/ou pequenos cálculos;
+- não devem exigir uma preparação desproporcional.
+
+
+A divulgação do conteúdo e a data do quiz devem acontecer com **pelo menos uma semana de antecedência**.
+
+Se o cronograma mudar, a data poderá ser deslocada sem alterar a estrutura da disciplina.
+
+# Laboratórios
+
+Eles devem colocar o aluno diante de um problema financeiro e exigir alguma combinação de:
+
+- dados reais;
+- Excel;
+- R/RStudio;
+- Quarto;
+- cálculos financeiros;
+- interpretação econômica;
+- gráficos e/ou tabelas;
+- análise dos resultados.
+
+Os quatro laboratórios propostos são:
+
+| Laboratório | Tema principal | Peso |
+|---|---|---:|
+| Lab 1 | Futuros e hedge - DI1 / futuros de juros | 3,75% |
+| Lab 2 | Opções e estratégias | 3,75% |
+| Lab 3 | Precificação e Greeks | 3,75% |
+| Lab 4 | VaR e Expected Shortfall | 3,75% |
+
+<div style="margin-top: 40px;"></div>
+
+Cada laboratório será disponibilizado com **10–14 dias de antecedência**.
+
+As instruções e os materiais necessários estarão disponíveis no Moodle.
+
+# Projeto Final
+
+O projeto vale **25% da nota** e será desenvolvido em grupos de 2–3 alunos.
+
+A ideia é que o projeto seja iniciado relativamente cedo, mesmo que a entrega ocorra apenas no final do semestre.
+
+## Etapas previstas
+
+1. apresentação da proposta;
+2. escolha do problema;
+3. definição dos dados;
+4. fundamentação financeira;
+5. implementação;
+6. análise dos resultados;
+7. relatório final;
+8. apresentação.
+
+O projeto será apresentado com antecedência suficiente para que os grupos possam definir o tema, os dados e a estratégia de análise antes de iniciar o desenvolvimento.
+
+
+A data definitiva deverá ser definida quando tivermos maior clareza sobre a velocidade de desenvolvimento da disciplina.
+
+# Provas individuais
+
+Duas avaliações:
+
+| Prova | Peso | Data |
+|---|---:|:---:|
+| Prova 1 | 25% | metade do semestre |
+| Prova 2 | 25% | final do semestre |
+
+A primeira prova deverá cobrir os conteúdos efetivamente concluídos até aquele momento.
+
+A segunda prova deverá cobrir os conteúdos desenvolvidos na segunda metade do curso, conforme o andamento real da disciplina.
+
+
+
+# Política de antecedência das avaliações
+
+Como o cronograma de conteúdo ainda é provisório, é importante separar a **janela prevista** da **data definitiva**.
+
+| Atividade | Antecedência recomendada |
+|---|---:|
+| Quiz | ≥ 7 dias |
+| Laboratório | 10–14 dias |
+| Prova | ≥ 2 semanas |
+| Projeto - lançamento | 3–4 semanas antes da definição/entrega intermediária |
+| Projeto - entrega final | ≥ 3 semanas |
+
+# Cronograma preliminar
+
+## Visão geral
+
+1. Futuros e DI1, com aplicações de hedge;
+2. Opções e primeira prova;
+3. Precificação e Greeks;
+4. Swaps, CDS, gestão de risco, projeto e segunda prova.
+
+A sequência exata poderá ser ajustada.
+
+# Futuros
+
+## DI1 - taxa, PU e hedge
+
+- Taxa DI;
+- taxa pré;
+- PU;
+- relação inversa entre taxa e PU;
+- comprar taxa = vender PU;
+- vender taxa = comprar PU;
+- dívida pós-fixada em DI;
+- exposição à alta da taxa DI;
+- compra de taxa como estratégia de hedge;
+- venda de PU;
+- transformação de uma exposição pós-fixada em uma exposição equivalente prefixada;
+- preço de ajuste;
+- fator de correção;
+- PU atualizado;
+- ajuste diário;
+- resultado acumulado;
+- quantidade de contratos;
+- resultado do derivativo;
+- resultado da dívida;
+- resultado do hedge;
+- encerramento da posição antes do vencimento.
+
+## Exemplo aplicado - hedge de uma dívida em DI
+
+- Reprodução da planilha `Futuro_DI1.xlsx`;
+- cálculo do número de contratos;
+- acompanhamento dos ajustes diários;
+- resultado do derivativo;
+- resultado da dívida;
+- resultado final do hedge.
+
+## Futuros de câmbio
+
+- dólar futuro;
+- PU;
+- cotação;
+- hedge cambial;
+- relação com cupom cambial.
+
+## Cupom cambial e DDI
+
+- lógica econômica;
+- taxa doméstica;
+- variação cambial;
+- cupom cambial;
+- futuro de cupom cambial.
+
+## Futuro de Ibovespa e Hedge de carteiras
+
+- contrato futuro de Ibovespa;
+- cotação e valor financeiro do contrato;
+- exposição de uma carteira de ações;
+- beta;
+- quantidade de contratos;
+- hedge de uma carteira com futuros de Ibovespa;
+- introdução à ideia de hedge de mínima variância.
+
+## Hedge de mínima variância
+
+- razão de hedge;
+- covariância;
+- variância;
+- interpretação econômica.
+
+**Quiz 1 - Futuros**
+
+**Laboratório 1**
+
+Problema aplicado envolvendo futuros e hedge.
+
+
+# Opções
+
+## Introdução às opções
+
+- call;
+- put;
+- comprador;
+- vendedor;
+- ativo objeto;
+- strike;
+- prêmio;
+- vencimento.
+
+## Payoffs e resultados
+
+- posição comprada;
+- posição vendida;
+- payoff;
+- lucro/prejuízo;
+- opções dentro e fora do dinheiro.
+
+## Opções europeias e americanas
+
+- exercício;
+- vencimento;
+- diferenças entre os tipos de opção.
+
+## Paridade put-call
+
+- não arbitragem;
+- construção de posições equivalentes;
+- arbitragem.
+
+**Quiz 2 - Opções: conceitos e payoffs**
+
+**Laboratório 2 - opções**
+
+Aplicação com dados de mercado.
+
+## Estratégias com opções
+
+- protective put;
+- covered call;
+- spreads;
+- combinações.
+
+
+
+## Prova 1 - 25% (07/10)
+
+> Data provisória. Deve ser confirmada com antecedência mínima de duas semanas.
+
+# Precificação e Greeks
+
+## Precificação de opções
+
+- árvore binomial;
+- risco-neutro;
+- replicação.
+
+## Black-Scholes
+
+- hipóteses;
+- interpretação;
+- preço da call e da put.
+
+## Greeks
+
+- delta;
+- gamma;
+- vega;
+- theta;
+- rho.
+
+## Hedge com opções
+
+- delta hedge;
+- delta-gamma;
+- exposição e ajuste da posição.
+
+**Quiz 3 - Precificação e Greeks**
+
+**Laboratório 3 - Blach-Scholes, binomial e Greeks**
+
+## Volatilidade implícita
+
+- preço observado;
+- volatilidade implícita;
+- interpretação econômica.
+
+## Renda fixa e derivativos de juros
+
+- estrutura a termo;
+- taxas spot e forward;
+- exposição a juros.
+
+# Swaps, risco e projeto
+
+## Swaps
+
+- conceito;
+- swap de juros;
+- troca de fluxos;
+- aplicações de hedge.
+
+**Quiz 4 - Swaps e derivativos de juros**
+
+## CDS e risco de crédito
+
+- proteção contra default;
+- comprador e vendedor de proteção;
+- spread de crédito;
+- interpretação econômica.
+
+## VaR e Expected Shortfall
+
+- VaR histórico;
+- VaR paramétrico;
+- Monte Carlo;
+- Expected Shortfall;
+- comparação das medidas.
+
+**Quiz 5 - Gestão de risco**
+
+**Laboratório 4**
+
+- VaR;
+- Expected Shortfall;
+- aplicação computacional;
+- integração com o projeto.
+
+## Encerramento / apresentações / Prova 2  (09, 14 e 16/12)
+
+## Recuperação (21/12)
+
+# O princípio por trás do cronograma
+
+O cronograma deve funcionar como uma **estrutura de referência**, e não como uma obrigação de terminar um capítulo em determinada data.
+
+A prioridade é:
+
+1. construir os conceitos fundamentais;
+2. verificar a compreensão por meio dos quizzes;
+3. aplicar os conceitos nos laboratórios;
+4. avaliar individualmente em dois momentos;
+5. integrar os conhecimentos no projeto final.
+
+Assim, se um bloco levar uma aula a mais ou a menos, deslocamos a atividade seguinte mantendo a antecedência mínima para os alunos.
+
+# Resumo do semestre
+
+```text
+FUNDAMENTOS
+    ↓
+CONTRATOS A TERMO
+    ↓
+FUTUROS
+   │
+   ├── DI1
+   │
+   ├── Futuros de câmbio
+   │
+   ├── Cupom cambial / DDI
+   │
+   ├── Hedge de carteiras
+   │
+   └── Hedge de mínima variância
+          │
+          ▼
+      QUIZ 1
+          │
+          ▼
+    LABORATÓRIO 1
+    ↓
+OPÇÕES
+    │
+    ├── Quiz 2
+    └── Laboratório 2
+    └── Prova 1
+    ↓
+PRECIFICAÇÃO / BLACK-SCHOLES / GREEKS
+    │
+    ├── Quiz 3
+    └── Laboratório 3
+    ↓
+RENDA FIXA / SWAPS / CDS
+    │
+    └── Quiz 4
+    ↓
+VaR / EXPECTED SHORTFALL
+    │
+    ├── Quiz 5
+    └── Laboratório 4
+    ↓
+PROJETO FINAL
+    ↓
+PROVA 2
+```

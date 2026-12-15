@@ -1,0 +1,69 @@
+```{r data_generation, echo = FALSE, results = "hide"}
+library(exams)
+
+K <- sample(c(5.10, 5.15, 5.20, 5.25), 1)
+ST <- K - sample(c(0.05, 0.10, 0.15, 0.20), 1)
+N <- sample(c(500000, 750000, 1000000, 1250000), 1)
+premio <- sample(c(0.08, 0.10, 0.12, 0.14), 1)
+
+res <- N * (max(K - ST, 0) - premio)
+opts <- round(c(res, res + N*0.02, res - N*0.02, res + N*0.04), 2)
+
+fmt <- function(z, d = 2) {
+  format(round(z, d), big.mark = ".", decimal.mark = ",",
+         nsmall = d, scientific = FALSE, trim = TRUE)
+}
+```
+
+Question
+========
+
+Uma empresa compra uma opção de venda (*put*) europeia sobre dólar,
+com nocional de R$ `r fmt(N, 0)`, preço de exercício
+R$ `r fmt(K, 2)`, prêmio de R$ `r fmt(premio, 2)`
+e taxa de câmbio no vencimento $S_T=$ R$ `r fmt(ST, 2)`.
+
+Qual é o resultado líquido total da operação, considerando o prêmio
+pago e sem capitalização desse prêmio?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(paste0("R$ ", fmt(opts, 2)), markup = "markdown")
+```
+
+Solution
+========
+
+O payoff por dólar da put comprada é:
+
+$$
+\max(K-S_T,0)=\max(\texttt{`r fmt(K,2)`}-\texttt{`r fmt(ST,2)`},0)
+=\texttt{`r fmt(max(K-ST,0),2)`}.
+$$
+
+Subtraindo o prêmio pago, o resultado líquido por dólar é:
+
+$$
+\max(K-S_T,0)-p
+=\texttt{`r fmt(max(K-ST,0)-premio,2)`}.
+$$
+
+Multiplicando pelo nocional:
+
+$$
+\text{Resultado}
+=
+N\left[\max\{K-S_T,0\}-p\right]
+=
+\text{R\$ }\texttt{`r fmt(res,2)`}.
+$$
+
+A resposta correta é **R$ `r fmt(res, 2)`**.
+
+Meta-information
+================
+
+exname: P2_02_Opcoes_Dolar
+extype: schoice
+exsolution: 1
+expoints: 1
+exshuffle: TRUE

@@ -1,0 +1,71 @@
+```{r data_generation, echo = FALSE, results = "hide"}
+library(exams)
+
+N <- sample(c(10000000, 15000000, 20000000, 25000000), 1)
+bps <- sample(c(125, 150, 160, 175, 200), 1)
+RR <- sample(c(0.30, 0.35, 0.40, 0.45, 0.50), 1)
+
+spread <- bps / 10000
+LGD <- 1 - RR
+PD <- spread / LGD
+opts <- round(100*c(PD, PD + 0.005, PD - 0.005, PD + 0.01), 4)
+
+fmt <- function(z, d = 2) {
+  format(round(z, d), big.mark = ".", decimal.mark = ",",
+         nsmall = d, scientific = FALSE, trim = TRUE)
+}
+```
+
+Question
+========
+
+Um CDS apresenta spread anual de `r bps` pontos-base e taxa de
+recuperação $RR=$ `r fmt(100*RR, 2)`%.
+
+Sob a aproximação didática
+
+$$
+\text{spread}\approx PD\times LGD,
+$$
+
+sem prêmio de risco, qual é a probabilidade anual implícita de default
+($PD$), em percentual?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(paste0(fmt(opts, 4), "%"), markup = "markdown")
+```
+
+Solution
+========
+
+A perda dado o default é:
+
+$$
+LGD=1-RR=1-\texttt{`r fmt(RR,4)`}=\texttt{`r fmt(LGD,4)`}.
+$$
+
+Convertendo o spread de pontos-base para taxa decimal:
+
+$$
+s=\frac{\texttt{`r bps`}}{10.000}
+=\texttt{`r fmt(spread,5)`}.
+$$
+
+Logo:
+
+$$
+PD\approx\frac{s}{LGD}
+=\texttt{`r fmt(PD,6)`}
+=\texttt{`r fmt(100*PD,4)`}\%.
+$$
+
+A resposta correta é **`r fmt(100*PD, 4)`%**.
+
+Meta-information
+================
+
+exname: P2_04_CDS
+extype: schoice
+exsolution: 1
+expoints: 1
+exshuffle: TRUE

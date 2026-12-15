@@ -1,0 +1,40 @@
+DERIVATIVOS E RISCOS — CÓDIGO R/exams PARA OS LABORATÓRIOS 3 E 4
+
+ESCOPO
+- Laboratório 3: Opções, Gregas e Hedge (arquivo enviado nesta conversa).
+- Laboratório 4: Swap Cambial, CDS, VaR e ES (arquivo enviado nesta conversa).
+- A prova anterior NÃO foi alterada. Ela fica fora deste trabalho até ser revisada.
+
+ESTRUTURA
+- exercicios/: arquivos RMarkdown (.Rmd) do banco de questões.
+- gerar_laboratorios.R: script que gera os bancos Moodle.
+- moodle/Lab3 e moodle/Lab4: diretórios de saída criados quando o script for executado.
+
+ALEATORIZAÇÃO
+O script gera três instâncias de cada exercício. Os parâmetros numéricos são sorteados dentro de cada arquivo Rmd. As alternativas de múltipla seleção são embaralhadas pelo Moodle.
+
+PONTUAÇÃO MÚLTIPLA SELEÇÃO
+`rule = "true"`: cada alternativa correta selecionada soma 1/n_corretas; cada incorreta selecionada desconta 1/n_corretas. Assim, uma errada anula uma certa. Deixar em branco resulta em zero; o Moodle limita a nota do item a zero. O comportamento deve ser testado no Moodle de homologação.
+
+COMO EXECUTAR
+1. Descompacte a pasta.
+2. Abra `gerar_laboratorios.R` no RStudio.
+3. Instale os pacotes necessários quando solicitado.
+4. Execute o script com o diretório de trabalho na raiz do projeto.
+5. Importe os XMLs gerados em `moodle/Lab1` e `moodle/Lab2` no Banco de questões do Moodle.
+
+IMPORTANTE
+- Os blocos mchoice foram estruturados com proporções de crédito fracionário simples (20% ou 25%) para facilitar a compatibilidade do Moodle. O pacote contém o código-fonte, não XMLs já testados. O ambiente de geração desta resposta não tem R/RStudio para executar o pacote.
+- Antes de aplicar, rode `exams::exams2html()` nos bancos para inspecionar fórmulas e valores e importe os XMLs em um curso Moodle de teste.
+- A correção automática de questões numéricas depende da tolerância definida. A pontuação por múltipla seleção deve ser testada com casos: só corretas, uma correta + uma errada, todas em branco.
+- A aleatorização de exercícios é paramétrica; não altera o conteúdo pedagógico nem a prova.
+
+
+ATUALIZAÇÃO PARA REVISÃO
+- Os itens de múltipla seleção foram corrigidos para usar extype = "mchoice" e exsolution explícito.
+- O pacote ainda precisa ser executado e testado no R/RStudio e em um curso Moodle de homologação.
+- A quantidade de afirmações verdadeiras nos blocos atuais ainda não foi aleatorizada entre zero e todas; isso será implementado na revisão final do banco.
+- O script pode gerar também versões PDF para aplicação em papel, usando exams2pdf(), a partir dos mesmos arquivos Rmd.
+
+
+ATUALIZAÇÃO V/F: os seis blocos de múltipla seleção foram ampliados para bancos balanceados de 6 afirmações verdadeiras e 6 falsas. Cada instância sorteia 6 sem reposição; portanto, a quantidade de verdadeiras pode variar de 0 a 6. A ordem das alternativas também é embaralhada. Confirmar o comportamento do embaralhamento e da regra de pontuação no Moodle de homologação.

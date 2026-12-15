@@ -1,0 +1,237 @@
+---
+title: "Gabarito - Prova 1 de Derivativos e Riscos"
+format:
+  pdf:
+    documentclass: article
+    geometry: margin=1.8cm
+    fontsize: 10pt
+    number-sections: false
+  html:
+    toc: false
+---
+
+## Questão 1 - Contratos futuros, ajuste diário e margem ( pontos)
+
+Posição comprada: resultado diário = número de contratos × valor por ponto × variação do preço de ajuste.
+
+**a) (5 pontos)**
+
+- Dia 1: $12\times 10\times(127.600-128.400)=-R\$96.000$.
+- Dia 2: $12\times 10\times(127.100-127.600)=-R\$60.000$.
+- Dia 3: $12\times 10\times(126.900-127.100)=-R\$24.000$.
+
+Resultado acumulado: $-96.000-60.000-24.000=-R\$180.000$. Confere com $12\times10\times(126.900-128.400)=-R\$180.000$.
+
+Pontuação: Ajuste diário corretamente calculado; acumulado; sinais e consistência.
+
+**b) (3 pontos)**
+
+Os ajustes diários liquidam os ganhos e as perdas decorrentes das variações do preço futuro ao longo da vida do contrato. Isso evita o acúmulo de perdas não liquidadas até o vencimento, reduzindo o risco de inadimplência. Além disso, permite que a bolsa e os participantes acompanhem diariamente a exposição financeira decorrente das posições assumidas.
+
+- explicar que os ajustes liquidam diariamente os ganhos e as perdas, evitando o acúmulo de perdas não liquidadas e reduzindo o risco de inadimplência.
+
+- explicar que os ajustes permitem acompanhar diariamente a exposição financeira dos participantes.
+
+**c) (2 pontos)**
+
+A chamada de margem exige o depósito de recursos adicionais para manter a garantia requerida pela bolsa ou corretora. Esse depósito não representa, por si só, uma perda adicional, pois os recursos continuam pertencendo ao investidor, embora fiquem comprometidos como garantia. Ao encerrar a posição, a garantia deixa de ser necessária para aquela posição e pode ser liberada, depois de consideradas as obrigações pendentes. Se houver valores devidos, eles precisam ser liquidados. A perda econômica decorre da variação desfavorável do preço do contrato, e não do simples depósito de margem.
+
+**d) (3 pontos)**
+
+A afirmação é falsa. A margem de garantia não limita a perda máxima. É uma garantia para cobrir obrigações; perdas podem superar o depósito inicial, exigir aportes adicionais e continuar enquanto a posição estiver aberta. A perda depende da variação adversa do preço e do tamanho da posição.
+
+\newpage
+
+## Questão 2 - Hedge de dívida pós-fixada com DI1 (25 pontos)
+
+**a) (2 pontos)**
+
+A empresa deve **vender DI1** para se proteger contra uma alta da taxa DI. No DI1, taxa implícita maior corresponde a PU menor; uma posição vendida em PU tende a ganhar quando o PU cai.
+
+**b) (3 pontos)**
+
+Número teórico:
+
+$$
+N=\frac{5.000.000}{98.500}\approx 50{,}7614.
+$$
+
+Posição inteira mais próxima: **51 contratos vendidos**. 
+
+**c) (2 pontos)**
+
+Para a posição vendida, queda do PU gera ganho aproximado:
+
+$$
+51\times(98.500-98.100)=51\times400=\boxed{R\$20.400}.
+$$
+
+**d) (6 pontos)**
+
+A dívida é pós-fixada, de modo que uma elevação da taxa DI tende a aumentar o seu custo financeiro. Por outro lado, a alta dos juros tende a reduzir o PU do contrato futuro de DI1. Como a empresa está vendida em DI1, essa queda gera um ganho na posição futura, que pode compensar parte do aumento do custo da dívida.
+
+Entretanto, a compensação pode não ser integral por diferentes motivos:
+
+- **Diferenças de prazo:** o período de exposição da dívida pode não coincidir exatamente com o período coberto pelo contrato futuro. Assim, as variações do custo da dívida e do resultado no futuro podem não se compensar integralmente.
+
+- **Aproximação do número de contratos:** como a posição deve ser expressa em um número inteiro de contratos, ela pode ser ligeiramente maior ou menor que a exposição teórica da empresa.
+
+- **Diferenças na variação das taxas de juros:** a taxa DI que determina o custo da dívida pode variar de maneira diferente da taxa negociada para o vencimento do contrato futuro. Por exemplo, a taxa de curto prazo pode subir mais do que a taxa associada ao vencimento do DI1, fazendo com que o aumento do custo da dívida seja proporcionalmente maior que o ganho no futuro.
+
+- **Mudanças na dívida:** se o saldo devedor ou as condições da dívida mudarem durante o período, a posição inicialmente dimensionada poderá deixar de oferecer a proteção desejada.
+
+Portanto, o hedge reduz a exposição ao risco de alta dos juros, mas não garante uma compensação financeira exata entre o aumento do custo da dívida e o resultado dos contratos futuros.
+
+| Critério | Pontos |
+|---|---:|
+| Explicar por que a alta da taxa DI aumenta o custo da dívida e tende a reduzir o PU do DI1 | 2 |
+| Explicar por que a posição vendida gera um ganho que compensa parte do aumento do custo da dívida | 2 |
+| Apresentar e explicar dois motivos pelos quais a compensação pode não ser integral | 2 |
+| **Total** | **6** |
+
+## Questão 3 - Payoffs, resultados e paridade put-call ( pontos)
+
+**a) (3 pontos)**
+
+Call comprada: payoff $=\max(S_T-K,0)$; resultado líquido = payoff menos prêmio $c_0=9$.
+
+- Se $S_T=120$: payoff $=20$; resultado $=20-9=\boxed{11}$.
+- Se $S_T=80$: payoff $=0$; resultado $=0-9=\boxed{-9}$.
+
+**b) (6 pontos)**
+
+Paridade put-call europeia sem dividendos:
+
+$$
+c_0+Xe^{-rT}=p_0+S_0.
+$$
+
+Valor presente do strike:
+
+$$
+Xe^{-rT}=100e^{-0{,}05}\approx95{,}1229.
+$$
+
+Lado esquerdo: $9+95{,}1229=104{,}1229$.
+
+Lado direito: $6+100=106$.
+
+A discrepância é aproximadamente $106-104{,}1229=\boxed{1{,}8771}$.
+
+**c) (6 pontos)**
+
+A paridade não é satisfeita: o lado esquerdo (call + título livre de risco que paga $X$) custa aproximadamente 104,1229, enquanto o lado direito (put + ação) custa 106. No modelo sem fricções, o lado esquerdo está relativamente barato.
+
+Estratégia: comprar call e aplicar $Xe^{-rT}$ no ativo livre de risco; vender a descoberto a ação e vender a put. Fluxo inicial líquido recebido: $106-104{,}1229\approx R\$1{,}8771$. No vencimento, as duas carteiras têm payoff igual em cada estado, cancelando-se os fluxos futuros.
+
+**d) (2 pontos)**
+
+Em mercados reais, spreads bid-ask, custos, impostos, restrições a venda a descoberto, margens, liquidez, risco de execução e diferenças contratuais podem eliminar a margem aparente. É preciso que as cotações sejam simultaneamente negociáveis e que os payoffs/regras sejam idênticos.
+
+\newpage
+
+## Questão 4 - Árvore binomial e contrato digital (25 pontos)
+
+**a) (2 pontos)**
+
+$$
+u=\frac{S_u}{S_0}=\frac{120}{100}=1{,}2,\qquad
+d=\frac{S_d}{S_0}=\frac{80}{100}=0{,}8.
+$$
+
+**b) (6 pontos)**
+
+Escolhemos $q$ de modo que o retorno esperado do ativo, usando esses pesos,
+seja exatamente igual ao retorno do ativo livre de risco:
+
+$$
+qS_u+(1-q)S_d
+=
+S_0(1+r_f)^{\Delta t}.
+$$
+
+Dividindo por $S_0$ e usando
+
+$$
+u=\frac{S_u}{S_0},
+\qquad
+d=\frac{S_d}{S_0},
+$$
+
+obtemos:
+
+$$
+qu+(1-q)d=(1+r_f)^{\Delta t}.
+$$
+
+Resolvendo para $q$:
+
+$$
+\boxed{
+q=
+\frac{(1+r_f)^{\Delta t}-d}{u-d}
+}
+$$
+
+No exercício:
+
+$$
+u=\frac{120}{100}=1{,}20,
+\qquad
+d=\frac{80}{100}=0{,}80.
+$$
+
+Com $r_f=5\%$ e $\Delta t=1$:
+
+$$
+q=
+\frac{1{,}05-0{,}80}{1{,}20-0{,}80}
+=0{,}625.
+$$
+
+Portanto:
+
+$$
+q=0{,}625,
+\qquad
+1-q=0{,}375.
+$$
+
+Esses pesos permitem calcular o preço da opção como o **valor presente do
+payoff esperado sob a medida neutra ao risco**:
+
+$$
+\boxed{
+D_0=
+\frac{
+qD_u+(1-q)D_d
+}{
+(1+r_f)^{\Delta t}
+}
+}
+$$
+
+Como o digital paga 1 na alta e 0 na baixa, o seu preço é:
+
+$$
+D_0=
+\frac{0{,}625(1)+0{,}375(0)}
+{1{,}05}\approx\boxed{0{,}5952}.
+$$
+
+**d) (4 pontos)**
+
+- $p_{\text{modelo}}=0{,}60$: probabilidade estimada pelo modelo estatístico.
+- $q=0{,}625$: probabilidade neutra ao risco que reproduz o preço no modelo binomial.
+- $D_0\approx0{,}5952$: preço teórico do contrato digital por não arbitragem na árvore, descontando o payoff esperado sob $q$.
+- $P_{\text{mercado}}=0{,}55$: preço observado do contrato no mercado.
+
+A probabilidade neutra ao risco é um instrumento de precificação consistente com o ativo livre de risco e com a ausência de arbitragem no modelo; não é automaticamente uma estimativa da frequência real do evento. Preços observados também podem refletir liquidez, spread, custos, risco e regras do contrato.
+
+## Rubrica geral de correção
+
+- Dar pontuação parcial para fórmulas e raciocínio corretos, mesmo quando houver erro aritmético posterior.
+
+- Penalizar inversões de sinais nas posições compradas e vendidas.
+
+- Nas questões de arbitragem, exigir a identificação da carteira relativamente barata e da relativamente cara, além da coerência entre os fluxos de caixa iniciais e os fluxos no vencimento.

@@ -1,0 +1,79 @@
+
+```{r data_generation, echo = FALSE, results = "hide"}
+library(exams)
+
+# Parâmetros aleatórios
+L <- sample(c(50, 100, 150, 200), 1)
+p <- sample(c(0.03, 0.04, 0.045), 1)
+
+# Probabilidade de perda positiva em pelo menos uma carteira
+resposta <- 100 * (1 - (1 - p)^2)
+
+# Tolerância em pontos percentuais
+tolerancia <- 0.001
+
+```
+
+Question
+========
+
+Duas carteiras independentes $X$ e $Y$ apresentam, cada uma, perda de R$ `r L` com probabilidade de `r p*100`\% e perda zero caso contrário.
+
+Calcule a probabilidade de ocorrer perda positiva em pelo menos uma das carteiras, em percentual.
+
+Solution
+========
+
+Pela independência, a probabilidade de nenhuma carteira apresentar perda é:
+
+$$
+P(X=0,Y=0)=(1-p)^2.
+$$
+
+Portanto, a probabilidade de ocorrer perda positiva em pelo menos uma das carteiras é:
+
+$$
+P(X+Y>0)=1-(1-p)^2.
+$$
+
+Substituindo:
+
+$$
+P(X+Y>0)=1-(1-`r p`)^2.
+$$
+
+Logo,
+
+$$
+P(X+Y>0)=`r sprintf("%.3f", resposta)`\%.
+$$
+
+Como cada carteira individual apresenta probabilidade de perda inferior a 5%, seu VaR a 95% é zero, considerando a convenção de quantil adotada.
+
+Entretanto, a probabilidade de perda positiva na carteira combinada é superior a 5%. Assim, o VaR a 95% da carteira combinada é positivo.
+
+Nesse exemplo:
+
+$$
+VaR_{95\%}(X)=VaR_{95\%}(Y)=0
+$$
+
+mas
+
+$$
+VaR_{95\%}(X+Y)>0.
+$$
+
+Portanto, o VaR viola a propriedade de subaditividade:
+
+$$
+VaR(X+Y)>VaR(X)+VaR(Y).
+$$
+
+Meta-information
+================
+exname: L4_09_VaR_Nao_Subaditividade
+extype: num
+exsolution: `r sprintf("%.6f", resposta)`
+expoints: 1
+extol: 0.001

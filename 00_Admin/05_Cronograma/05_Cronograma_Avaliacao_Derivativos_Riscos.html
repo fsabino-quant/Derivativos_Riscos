@@ -1,0 +1,1051 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.26">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Cronograma e Avaliação - Derivativos e Riscos</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="05_Cronograma_Avaliacao_Derivativos_Riscos_files/libs/clipboard/clipboard.min.js"></script>
+<script src="05_Cronograma_Avaliacao_Derivativos_Riscos_files/libs/quarto-html/quarto.js" type="module"></script>
+<script src="05_Cronograma_Avaliacao_Derivativos_Riscos_files/libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="05_Cronograma_Avaliacao_Derivativos_Riscos_files/libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="05_Cronograma_Avaliacao_Derivativos_Riscos_files/libs/quarto-html/popper.min.js"></script>
+<script src="05_Cronograma_Avaliacao_Derivativos_Riscos_files/libs/quarto-html/tippy.umd.min.js"></script>
+<script src="05_Cronograma_Avaliacao_Derivativos_Riscos_files/libs/quarto-html/anchor.min.js"></script>
+<link href="05_Cronograma_Avaliacao_Derivativos_Riscos_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="05_Cronograma_Avaliacao_Derivativos_Riscos_files/libs/quarto-html/quarto-syntax-highlighting-587c61ba64f3a5504c4d52d930310e48.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="05_Cronograma_Avaliacao_Derivativos_Riscos_files/libs/bootstrap/bootstrap.min.js"></script>
+<link href="05_Cronograma_Avaliacao_Derivativos_Riscos_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="05_Cronograma_Avaliacao_Derivativos_Riscos_files/libs/bootstrap/bootstrap-aa0105776fd3927005c22f8dddba4a5d.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<style>html{ scroll-behavior: smooth; }</style>
+
+
+</head>
+
+<body class="quarto-light">
+
+<div id="quarto-content" class="page-columns page-rows-contents page-layout-article">
+<div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+  <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul class="collapse">
+  <li><a href="#objetivo-deste-documento" id="toc-objetivo-deste-documento" class="nav-link active" data-scroll-target="#objetivo-deste-documento"><span class="header-section-number">1</span> Objetivo deste documento</a></li>
+  <li><a href="#estrutura-de-avaliação" id="toc-estrutura-de-avaliação" class="nav-link" data-scroll-target="#estrutura-de-avaliação"><span class="header-section-number">2</span> Estrutura de avaliação</a>
+  <ul class="collapse">
+  <li><a href="#quizzes" id="toc-quizzes" class="nav-link" data-scroll-target="#quizzes"><span class="header-section-number">2.1</span> Quizzes</a></li>
+  </ul></li>
+  <li><a href="#laboratórios" id="toc-laboratórios" class="nav-link" data-scroll-target="#laboratórios"><span class="header-section-number">3</span> Laboratórios</a></li>
+  <li><a href="#projeto-final" id="toc-projeto-final" class="nav-link" data-scroll-target="#projeto-final"><span class="header-section-number">4</span> Projeto Final</a>
+  <ul class="collapse">
+  <li><a href="#etapas-previstas" id="toc-etapas-previstas" class="nav-link" data-scroll-target="#etapas-previstas"><span class="header-section-number">4.1</span> Etapas previstas</a></li>
+  </ul></li>
+  <li><a href="#provas-individuais" id="toc-provas-individuais" class="nav-link" data-scroll-target="#provas-individuais"><span class="header-section-number">5</span> Provas individuais</a></li>
+  <li><a href="#política-de-antecedência-das-avaliações" id="toc-política-de-antecedência-das-avaliações" class="nav-link" data-scroll-target="#política-de-antecedência-das-avaliações"><span class="header-section-number">6</span> Política de antecedência das avaliações</a></li>
+  <li><a href="#cronograma-preliminar" id="toc-cronograma-preliminar" class="nav-link" data-scroll-target="#cronograma-preliminar"><span class="header-section-number">7</span> Cronograma preliminar</a>
+  <ul class="collapse">
+  <li><a href="#visão-geral" id="toc-visão-geral" class="nav-link" data-scroll-target="#visão-geral"><span class="header-section-number">7.1</span> Visão geral</a></li>
+  </ul></li>
+  <li><a href="#futuros" id="toc-futuros" class="nav-link" data-scroll-target="#futuros"><span class="header-section-number">8</span> Futuros</a>
+  <ul class="collapse">
+  <li><a href="#di1---taxa-pu-e-hedge" id="toc-di1---taxa-pu-e-hedge" class="nav-link" data-scroll-target="#di1---taxa-pu-e-hedge"><span class="header-section-number">8.1</span> DI1 - taxa, PU e hedge</a></li>
+  <li><a href="#exemplo-aplicado---hedge-de-uma-dívida-em-di" id="toc-exemplo-aplicado---hedge-de-uma-dívida-em-di" class="nav-link" data-scroll-target="#exemplo-aplicado---hedge-de-uma-dívida-em-di"><span class="header-section-number">8.2</span> Exemplo aplicado - hedge de uma dívida em DI</a></li>
+  <li><a href="#futuros-de-câmbio" id="toc-futuros-de-câmbio" class="nav-link" data-scroll-target="#futuros-de-câmbio"><span class="header-section-number">8.3</span> Futuros de câmbio</a></li>
+  <li><a href="#cupom-cambial-e-ddi" id="toc-cupom-cambial-e-ddi" class="nav-link" data-scroll-target="#cupom-cambial-e-ddi"><span class="header-section-number">8.4</span> Cupom cambial e DDI</a></li>
+  <li><a href="#futuro-de-ibovespa-e-hedge-de-carteiras" id="toc-futuro-de-ibovespa-e-hedge-de-carteiras" class="nav-link" data-scroll-target="#futuro-de-ibovespa-e-hedge-de-carteiras"><span class="header-section-number">8.5</span> Futuro de Ibovespa e Hedge de carteiras</a></li>
+  <li><a href="#hedge-de-mínima-variância" id="toc-hedge-de-mínima-variância" class="nav-link" data-scroll-target="#hedge-de-mínima-variância"><span class="header-section-number">8.6</span> Hedge de mínima variância</a></li>
+  </ul></li>
+  <li><a href="#opções" id="toc-opções" class="nav-link" data-scroll-target="#opções"><span class="header-section-number">9</span> Opções</a>
+  <ul class="collapse">
+  <li><a href="#introdução-às-opções" id="toc-introdução-às-opções" class="nav-link" data-scroll-target="#introdução-às-opções"><span class="header-section-number">9.1</span> Introdução às opções</a></li>
+  <li><a href="#payoffs-e-resultados" id="toc-payoffs-e-resultados" class="nav-link" data-scroll-target="#payoffs-e-resultados"><span class="header-section-number">9.2</span> Payoffs e resultados</a></li>
+  <li><a href="#opções-europeias-e-americanas" id="toc-opções-europeias-e-americanas" class="nav-link" data-scroll-target="#opções-europeias-e-americanas"><span class="header-section-number">9.3</span> Opções europeias e americanas</a></li>
+  <li><a href="#paridade-put-call" id="toc-paridade-put-call" class="nav-link" data-scroll-target="#paridade-put-call"><span class="header-section-number">9.4</span> Paridade put-call</a></li>
+  <li><a href="#estratégias-com-opções" id="toc-estratégias-com-opções" class="nav-link" data-scroll-target="#estratégias-com-opções"><span class="header-section-number">9.5</span> Estratégias com opções</a></li>
+  <li><a href="#prova-1---25-0710" id="toc-prova-1---25-0710" class="nav-link" data-scroll-target="#prova-1---25-0710"><span class="header-section-number">9.6</span> Prova 1 - 25% (07/10)</a></li>
+  </ul></li>
+  <li><a href="#precificação-e-greeks" id="toc-precificação-e-greeks" class="nav-link" data-scroll-target="#precificação-e-greeks"><span class="header-section-number">10</span> Precificação e Greeks</a>
+  <ul class="collapse">
+  <li><a href="#precificação-de-opções" id="toc-precificação-de-opções" class="nav-link" data-scroll-target="#precificação-de-opções"><span class="header-section-number">10.1</span> Precificação de opções</a></li>
+  <li><a href="#black-scholes" id="toc-black-scholes" class="nav-link" data-scroll-target="#black-scholes"><span class="header-section-number">10.2</span> Black-Scholes</a></li>
+  <li><a href="#greeks" id="toc-greeks" class="nav-link" data-scroll-target="#greeks"><span class="header-section-number">10.3</span> Greeks</a></li>
+  <li><a href="#hedge-com-opções" id="toc-hedge-com-opções" class="nav-link" data-scroll-target="#hedge-com-opções"><span class="header-section-number">10.4</span> Hedge com opções</a></li>
+  <li><a href="#volatilidade-implícita" id="toc-volatilidade-implícita" class="nav-link" data-scroll-target="#volatilidade-implícita"><span class="header-section-number">10.5</span> Volatilidade implícita</a></li>
+  <li><a href="#renda-fixa-e-derivativos-de-juros" id="toc-renda-fixa-e-derivativos-de-juros" class="nav-link" data-scroll-target="#renda-fixa-e-derivativos-de-juros"><span class="header-section-number">10.6</span> Renda fixa e derivativos de juros</a></li>
+  </ul></li>
+  <li><a href="#swaps-risco-e-projeto" id="toc-swaps-risco-e-projeto" class="nav-link" data-scroll-target="#swaps-risco-e-projeto"><span class="header-section-number">11</span> Swaps, risco e projeto</a>
+  <ul class="collapse">
+  <li><a href="#swaps" id="toc-swaps" class="nav-link" data-scroll-target="#swaps"><span class="header-section-number">11.1</span> Swaps</a></li>
+  <li><a href="#cds-e-risco-de-crédito" id="toc-cds-e-risco-de-crédito" class="nav-link" data-scroll-target="#cds-e-risco-de-crédito"><span class="header-section-number">11.2</span> CDS e risco de crédito</a></li>
+  <li><a href="#var-e-expected-shortfall" id="toc-var-e-expected-shortfall" class="nav-link" data-scroll-target="#var-e-expected-shortfall"><span class="header-section-number">11.3</span> VaR e Expected Shortfall</a></li>
+  <li><a href="#encerramento-apresentações-prova-2-09-14-e-1612" id="toc-encerramento-apresentações-prova-2-09-14-e-1612" class="nav-link" data-scroll-target="#encerramento-apresentações-prova-2-09-14-e-1612"><span class="header-section-number">11.4</span> Encerramento / apresentações / Prova 2 (09, 14 e 16/12)</a></li>
+  <li><a href="#recuperação-2112" id="toc-recuperação-2112" class="nav-link" data-scroll-target="#recuperação-2112"><span class="header-section-number">11.5</span> Recuperação (21/12)</a></li>
+  </ul></li>
+  <li><a href="#o-princípio-por-trás-do-cronograma" id="toc-o-princípio-por-trás-do-cronograma" class="nav-link" data-scroll-target="#o-princípio-por-trás-do-cronograma"><span class="header-section-number">12</span> O princípio por trás do cronograma</a></li>
+  <li><a href="#resumo-do-semestre" id="toc-resumo-do-semestre" class="nav-link" data-scroll-target="#resumo-do-semestre"><span class="header-section-number">13</span> Resumo do semestre</a></li>
+  </ul>
+<div class="quarto-alternate-formats"><h2>Other Formats</h2><ul><li><a href="05_Cronograma_Avaliacao_Derivativos_Riscos.pdf"><i class="bi bi-file-pdf"></i>PDF</a></li></ul></div></nav>
+</div>
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Cronograma e Avaliação - Derivativos e Riscos</h1>
+<p class="subtitle lead">Versão preliminar - 2026/2</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="objetivo-deste-documento" class="level1" data-number="1">
+<h1 data-number="1"><span class="header-section-number">1</span> Objetivo deste documento</h1>
+<p>Este documento organiza, de forma <strong>aproximada</strong>, o cronograma da disciplina <em>Derivativos e Riscos</em> para o período de 19/08 a 16/12/2026.</p>
+<p>O cronograma é uma previsão e poderá ser ajustado de acordo com o andamento das aulas e o desenvolvimento dos conteúdos.</p>
+</section>
+<section id="estrutura-de-avaliação" class="level1" data-number="2">
+<h1 data-number="2"><span class="header-section-number">2</span> Estrutura de avaliação</h1>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Instrumento</th>
+<th style="text-align: right;">Quantidade</th>
+<th style="text-align: right;">Peso</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Quizzes</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">10%</td>
+</tr>
+<tr class="even">
+<td>Laboratórios</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">15%</td>
+</tr>
+<tr class="odd">
+<td>Projeto Final</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">25%</td>
+</tr>
+<tr class="even">
+<td>Provas individuais</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">50%</td>
+</tr>
+<tr class="odd">
+<td><strong>Total</strong></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"><strong>100%</strong></td>
+</tr>
+</tbody>
+</table>
+<section id="quizzes" class="level2" data-number="2.1">
+<h2 data-number="2.1" class="anchored" data-anchor-id="quizzes"><span class="header-section-number">2.1</span> Quizzes</h2>
+<p>Os quizzes têm função principalmente <strong>formativa</strong>. Devem ser curtos e testar se os conceitos fundamentais estão sendo acompanhados.</p>
+<ul>
+<li>5 quizzes;</li>
+<li>2% cada;</li>
+<li>aproximadamente um a cada 5–7 aulas;</li>
+<li>preferencialmente realizados no início ou no final da aula;</li>
+<li>questões conceituais e/ou pequenos cálculos;</li>
+<li>não devem exigir uma preparação desproporcional.</li>
+</ul>
+<p>A divulgação do conteúdo e a data do quiz devem acontecer com <strong>pelo menos uma semana de antecedência</strong>.</p>
+<p>Se o cronograma mudar, a data poderá ser deslocada sem alterar a estrutura da disciplina.</p>
+</section>
+</section>
+<section id="laboratórios" class="level1" data-number="3">
+<h1 data-number="3"><span class="header-section-number">3</span> Laboratórios</h1>
+<p>Eles devem colocar o aluno diante de um problema financeiro e exigir alguma combinação de:</p>
+<ul>
+<li>dados reais;</li>
+<li>Excel;</li>
+<li>R/RStudio;</li>
+<li>Quarto;</li>
+<li>cálculos financeiros;</li>
+<li>interpretação econômica;</li>
+<li>gráficos e/ou tabelas;</li>
+<li>análise dos resultados.</li>
+</ul>
+<p>Os quatro laboratórios propostos são:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Laboratório</th>
+<th>Tema principal</th>
+<th style="text-align: right;">Peso</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Lab 1</td>
+<td>Futuros e hedge - DI1 / futuros de juros</td>
+<td style="text-align: right;">3,75%</td>
+</tr>
+<tr class="even">
+<td>Lab 2</td>
+<td>Opções e estratégias</td>
+<td style="text-align: right;">3,75%</td>
+</tr>
+<tr class="odd">
+<td>Lab 3</td>
+<td>Precificação e Greeks</td>
+<td style="text-align: right;">3,75%</td>
+</tr>
+<tr class="even">
+<td>Lab 4</td>
+<td>VaR e Expected Shortfall</td>
+<td style="text-align: right;">3,75%</td>
+</tr>
+</tbody>
+</table>
+<div style="margin-top: 40px;">
+
+</div>
+<p>Cada laboratório será disponibilizado com <strong>10–14 dias de antecedência</strong>.</p>
+<p>As instruções e os materiais necessários estarão disponíveis no Moodle.</p>
+</section>
+<section id="projeto-final" class="level1" data-number="4">
+<h1 data-number="4"><span class="header-section-number">4</span> Projeto Final</h1>
+<p>O projeto vale <strong>25% da nota</strong> e será desenvolvido em grupos de 2–3 alunos.</p>
+<p>A ideia é que o projeto seja iniciado relativamente cedo, mesmo que a entrega ocorra apenas no final do semestre.</p>
+<section id="etapas-previstas" class="level2" data-number="4.1">
+<h2 data-number="4.1" class="anchored" data-anchor-id="etapas-previstas"><span class="header-section-number">4.1</span> Etapas previstas</h2>
+<ol type="1">
+<li>apresentação da proposta;</li>
+<li>escolha do problema;</li>
+<li>definição dos dados;</li>
+<li>fundamentação financeira;</li>
+<li>implementação;</li>
+<li>análise dos resultados;</li>
+<li>relatório final;</li>
+<li>apresentação.</li>
+</ol>
+<p>O projeto será apresentado com antecedência suficiente para que os grupos possam definir o tema, os dados e a estratégia de análise antes de iniciar o desenvolvimento.</p>
+<p>A data definitiva deverá ser definida quando tivermos maior clareza sobre a velocidade de desenvolvimento da disciplina.</p>
+</section>
+</section>
+<section id="provas-individuais" class="level1" data-number="5">
+<h1 data-number="5"><span class="header-section-number">5</span> Provas individuais</h1>
+<p>Duas avaliações:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Prova</th>
+<th style="text-align: right;">Peso</th>
+<th style="text-align: center;">Data</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Prova 1</td>
+<td style="text-align: right;">25%</td>
+<td style="text-align: center;">metade do semestre</td>
+</tr>
+<tr class="even">
+<td>Prova 2</td>
+<td style="text-align: right;">25%</td>
+<td style="text-align: center;">final do semestre</td>
+</tr>
+</tbody>
+</table>
+<p>A primeira prova deverá cobrir os conteúdos efetivamente concluídos até aquele momento.</p>
+<p>A segunda prova deverá cobrir os conteúdos desenvolvidos na segunda metade do curso, conforme o andamento real da disciplina.</p>
+</section>
+<section id="política-de-antecedência-das-avaliações" class="level1" data-number="6">
+<h1 data-number="6"><span class="header-section-number">6</span> Política de antecedência das avaliações</h1>
+<p>Como o cronograma de conteúdo ainda é provisório, é importante separar a <strong>janela prevista</strong> da <strong>data definitiva</strong>.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 42%">
+<col style="width: 57%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Atividade</th>
+<th style="text-align: right;">Antecedência recomendada</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Quiz</td>
+<td style="text-align: right;">≥ 7 dias</td>
+</tr>
+<tr class="even">
+<td>Laboratório</td>
+<td style="text-align: right;">10–14 dias</td>
+</tr>
+<tr class="odd">
+<td>Prova</td>
+<td style="text-align: right;">≥ 2 semanas</td>
+</tr>
+<tr class="even">
+<td>Projeto - lançamento</td>
+<td style="text-align: right;">3–4 semanas antes da definição/entrega intermediária</td>
+</tr>
+<tr class="odd">
+<td>Projeto - entrega final</td>
+<td style="text-align: right;">≥ 3 semanas</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="cronograma-preliminar" class="level1" data-number="7">
+<h1 data-number="7"><span class="header-section-number">7</span> Cronograma preliminar</h1>
+<section id="visão-geral" class="level2" data-number="7.1">
+<h2 data-number="7.1" class="anchored" data-anchor-id="visão-geral"><span class="header-section-number">7.1</span> Visão geral</h2>
+<ol type="1">
+<li>Futuros e DI1, com aplicações de hedge;</li>
+<li>Opções e primeira prova;</li>
+<li>Precificação e Greeks;</li>
+<li>Swaps, CDS, gestão de risco, projeto e segunda prova.</li>
+</ol>
+<p>A sequência exata poderá ser ajustada.</p>
+</section>
+</section>
+<section id="futuros" class="level1" data-number="8">
+<h1 data-number="8"><span class="header-section-number">8</span> Futuros</h1>
+<section id="di1---taxa-pu-e-hedge" class="level2" data-number="8.1">
+<h2 data-number="8.1" class="anchored" data-anchor-id="di1---taxa-pu-e-hedge"><span class="header-section-number">8.1</span> DI1 - taxa, PU e hedge</h2>
+<ul>
+<li>Taxa DI;</li>
+<li>taxa pré;</li>
+<li>PU;</li>
+<li>relação inversa entre taxa e PU;</li>
+<li>comprar taxa = vender PU;</li>
+<li>vender taxa = comprar PU;</li>
+<li>dívida pós-fixada em DI;</li>
+<li>exposição à alta da taxa DI;</li>
+<li>compra de taxa como estratégia de hedge;</li>
+<li>venda de PU;</li>
+<li>transformação de uma exposição pós-fixada em uma exposição equivalente prefixada;</li>
+<li>preço de ajuste;</li>
+<li>fator de correção;</li>
+<li>PU atualizado;</li>
+<li>ajuste diário;</li>
+<li>resultado acumulado;</li>
+<li>quantidade de contratos;</li>
+<li>resultado do derivativo;</li>
+<li>resultado da dívida;</li>
+<li>resultado do hedge;</li>
+<li>encerramento da posição antes do vencimento.</li>
+</ul>
+</section>
+<section id="exemplo-aplicado---hedge-de-uma-dívida-em-di" class="level2" data-number="8.2">
+<h2 data-number="8.2" class="anchored" data-anchor-id="exemplo-aplicado---hedge-de-uma-dívida-em-di"><span class="header-section-number">8.2</span> Exemplo aplicado - hedge de uma dívida em DI</h2>
+<ul>
+<li>Reprodução da planilha <code>Futuro_DI1.xlsx</code>;</li>
+<li>cálculo do número de contratos;</li>
+<li>acompanhamento dos ajustes diários;</li>
+<li>resultado do derivativo;</li>
+<li>resultado da dívida;</li>
+<li>resultado final do hedge.</li>
+</ul>
+</section>
+<section id="futuros-de-câmbio" class="level2" data-number="8.3">
+<h2 data-number="8.3" class="anchored" data-anchor-id="futuros-de-câmbio"><span class="header-section-number">8.3</span> Futuros de câmbio</h2>
+<ul>
+<li>dólar futuro;</li>
+<li>PU;</li>
+<li>cotação;</li>
+<li>hedge cambial;</li>
+<li>relação com cupom cambial.</li>
+</ul>
+</section>
+<section id="cupom-cambial-e-ddi" class="level2" data-number="8.4">
+<h2 data-number="8.4" class="anchored" data-anchor-id="cupom-cambial-e-ddi"><span class="header-section-number">8.4</span> Cupom cambial e DDI</h2>
+<ul>
+<li>lógica econômica;</li>
+<li>taxa doméstica;</li>
+<li>variação cambial;</li>
+<li>cupom cambial;</li>
+<li>futuro de cupom cambial.</li>
+</ul>
+</section>
+<section id="futuro-de-ibovespa-e-hedge-de-carteiras" class="level2" data-number="8.5">
+<h2 data-number="8.5" class="anchored" data-anchor-id="futuro-de-ibovespa-e-hedge-de-carteiras"><span class="header-section-number">8.5</span> Futuro de Ibovespa e Hedge de carteiras</h2>
+<ul>
+<li>contrato futuro de Ibovespa;</li>
+<li>cotação e valor financeiro do contrato;</li>
+<li>exposição de uma carteira de ações;</li>
+<li>beta;</li>
+<li>quantidade de contratos;</li>
+<li>hedge de uma carteira com futuros de Ibovespa;</li>
+<li>introdução à ideia de hedge de mínima variância.</li>
+</ul>
+</section>
+<section id="hedge-de-mínima-variância" class="level2" data-number="8.6">
+<h2 data-number="8.6" class="anchored" data-anchor-id="hedge-de-mínima-variância"><span class="header-section-number">8.6</span> Hedge de mínima variância</h2>
+<ul>
+<li>razão de hedge;</li>
+<li>covariância;</li>
+<li>variância;</li>
+<li>interpretação econômica.</li>
+</ul>
+<p><strong>Quiz 1 - Futuros</strong></p>
+<p><strong>Laboratório 1</strong></p>
+<p>Problema aplicado envolvendo futuros e hedge.</p>
+</section>
+</section>
+<section id="opções" class="level1" data-number="9">
+<h1 data-number="9"><span class="header-section-number">9</span> Opções</h1>
+<section id="introdução-às-opções" class="level2" data-number="9.1">
+<h2 data-number="9.1" class="anchored" data-anchor-id="introdução-às-opções"><span class="header-section-number">9.1</span> Introdução às opções</h2>
+<ul>
+<li>call;</li>
+<li>put;</li>
+<li>comprador;</li>
+<li>vendedor;</li>
+<li>ativo objeto;</li>
+<li>strike;</li>
+<li>prêmio;</li>
+<li>vencimento.</li>
+</ul>
+</section>
+<section id="payoffs-e-resultados" class="level2" data-number="9.2">
+<h2 data-number="9.2" class="anchored" data-anchor-id="payoffs-e-resultados"><span class="header-section-number">9.2</span> Payoffs e resultados</h2>
+<ul>
+<li>posição comprada;</li>
+<li>posição vendida;</li>
+<li>payoff;</li>
+<li>lucro/prejuízo;</li>
+<li>opções dentro e fora do dinheiro.</li>
+</ul>
+</section>
+<section id="opções-europeias-e-americanas" class="level2" data-number="9.3">
+<h2 data-number="9.3" class="anchored" data-anchor-id="opções-europeias-e-americanas"><span class="header-section-number">9.3</span> Opções europeias e americanas</h2>
+<ul>
+<li>exercício;</li>
+<li>vencimento;</li>
+<li>diferenças entre os tipos de opção.</li>
+</ul>
+</section>
+<section id="paridade-put-call" class="level2" data-number="9.4">
+<h2 data-number="9.4" class="anchored" data-anchor-id="paridade-put-call"><span class="header-section-number">9.4</span> Paridade put-call</h2>
+<ul>
+<li>não arbitragem;</li>
+<li>construção de posições equivalentes;</li>
+<li>arbitragem.</li>
+</ul>
+<p><strong>Quiz 2 - Opções: conceitos e payoffs</strong></p>
+<p><strong>Laboratório 2 - opções</strong></p>
+<p>Aplicação com dados de mercado.</p>
+</section>
+<section id="estratégias-com-opções" class="level2" data-number="9.5">
+<h2 data-number="9.5" class="anchored" data-anchor-id="estratégias-com-opções"><span class="header-section-number">9.5</span> Estratégias com opções</h2>
+<ul>
+<li>protective put;</li>
+<li>covered call;</li>
+<li>spreads;</li>
+<li>combinações.</li>
+</ul>
+</section>
+<section id="prova-1---25-0710" class="level2" data-number="9.6">
+<h2 data-number="9.6" class="anchored" data-anchor-id="prova-1---25-0710"><span class="header-section-number">9.6</span> Prova 1 - 25% (07/10)</h2>
+<blockquote class="blockquote">
+<p>Data provisória. Deve ser confirmada com antecedência mínima de duas semanas.</p>
+</blockquote>
+</section>
+</section>
+<section id="precificação-e-greeks" class="level1" data-number="10">
+<h1 data-number="10"><span class="header-section-number">10</span> Precificação e Greeks</h1>
+<section id="precificação-de-opções" class="level2" data-number="10.1">
+<h2 data-number="10.1" class="anchored" data-anchor-id="precificação-de-opções"><span class="header-section-number">10.1</span> Precificação de opções</h2>
+<ul>
+<li>árvore binomial;</li>
+<li>risco-neutro;</li>
+<li>replicação.</li>
+</ul>
+</section>
+<section id="black-scholes" class="level2" data-number="10.2">
+<h2 data-number="10.2" class="anchored" data-anchor-id="black-scholes"><span class="header-section-number">10.2</span> Black-Scholes</h2>
+<ul>
+<li>hipóteses;</li>
+<li>interpretação;</li>
+<li>preço da call e da put.</li>
+</ul>
+</section>
+<section id="greeks" class="level2" data-number="10.3">
+<h2 data-number="10.3" class="anchored" data-anchor-id="greeks"><span class="header-section-number">10.3</span> Greeks</h2>
+<ul>
+<li>delta;</li>
+<li>gamma;</li>
+<li>vega;</li>
+<li>theta;</li>
+<li>rho.</li>
+</ul>
+</section>
+<section id="hedge-com-opções" class="level2" data-number="10.4">
+<h2 data-number="10.4" class="anchored" data-anchor-id="hedge-com-opções"><span class="header-section-number">10.4</span> Hedge com opções</h2>
+<ul>
+<li>delta hedge;</li>
+<li>delta-gamma;</li>
+<li>exposição e ajuste da posição.</li>
+</ul>
+<p><strong>Quiz 3 - Precificação e Greeks</strong></p>
+<p><strong>Laboratório 3 - Blach-Scholes, binomial e Greeks</strong></p>
+</section>
+<section id="volatilidade-implícita" class="level2" data-number="10.5">
+<h2 data-number="10.5" class="anchored" data-anchor-id="volatilidade-implícita"><span class="header-section-number">10.5</span> Volatilidade implícita</h2>
+<ul>
+<li>preço observado;</li>
+<li>volatilidade implícita;</li>
+<li>interpretação econômica.</li>
+</ul>
+</section>
+<section id="renda-fixa-e-derivativos-de-juros" class="level2" data-number="10.6">
+<h2 data-number="10.6" class="anchored" data-anchor-id="renda-fixa-e-derivativos-de-juros"><span class="header-section-number">10.6</span> Renda fixa e derivativos de juros</h2>
+<ul>
+<li>estrutura a termo;</li>
+<li>taxas spot e forward;</li>
+<li>exposição a juros.</li>
+</ul>
+</section>
+</section>
+<section id="swaps-risco-e-projeto" class="level1" data-number="11">
+<h1 data-number="11"><span class="header-section-number">11</span> Swaps, risco e projeto</h1>
+<section id="swaps" class="level2" data-number="11.1">
+<h2 data-number="11.1" class="anchored" data-anchor-id="swaps"><span class="header-section-number">11.1</span> Swaps</h2>
+<ul>
+<li>conceito;</li>
+<li>swap de juros;</li>
+<li>troca de fluxos;</li>
+<li>aplicações de hedge.</li>
+</ul>
+<p><strong>Quiz 4 - Swaps e derivativos de juros</strong></p>
+</section>
+<section id="cds-e-risco-de-crédito" class="level2" data-number="11.2">
+<h2 data-number="11.2" class="anchored" data-anchor-id="cds-e-risco-de-crédito"><span class="header-section-number">11.2</span> CDS e risco de crédito</h2>
+<ul>
+<li>proteção contra default;</li>
+<li>comprador e vendedor de proteção;</li>
+<li>spread de crédito;</li>
+<li>interpretação econômica.</li>
+</ul>
+</section>
+<section id="var-e-expected-shortfall" class="level2" data-number="11.3">
+<h2 data-number="11.3" class="anchored" data-anchor-id="var-e-expected-shortfall"><span class="header-section-number">11.3</span> VaR e Expected Shortfall</h2>
+<ul>
+<li>VaR histórico;</li>
+<li>VaR paramétrico;</li>
+<li>Monte Carlo;</li>
+<li>Expected Shortfall;</li>
+<li>comparação das medidas.</li>
+</ul>
+<p><strong>Quiz 5 - Gestão de risco</strong></p>
+<p><strong>Laboratório 4</strong></p>
+<ul>
+<li>VaR;</li>
+<li>Expected Shortfall;</li>
+<li>aplicação computacional;</li>
+<li>integração com o projeto.</li>
+</ul>
+</section>
+<section id="encerramento-apresentações-prova-2-09-14-e-1612" class="level2" data-number="11.4">
+<h2 data-number="11.4" class="anchored" data-anchor-id="encerramento-apresentações-prova-2-09-14-e-1612"><span class="header-section-number">11.4</span> Encerramento / apresentações / Prova 2 (09, 14 e 16/12)</h2>
+</section>
+<section id="recuperação-2112" class="level2" data-number="11.5">
+<h2 data-number="11.5" class="anchored" data-anchor-id="recuperação-2112"><span class="header-section-number">11.5</span> Recuperação (21/12)</h2>
+</section>
+</section>
+<section id="o-princípio-por-trás-do-cronograma" class="level1" data-number="12">
+<h1 data-number="12"><span class="header-section-number">12</span> O princípio por trás do cronograma</h1>
+<p>O cronograma deve funcionar como uma <strong>estrutura de referência</strong>, e não como uma obrigação de terminar um capítulo em determinada data.</p>
+<p>A prioridade é:</p>
+<ol type="1">
+<li>construir os conceitos fundamentais;</li>
+<li>verificar a compreensão por meio dos quizzes;</li>
+<li>aplicar os conceitos nos laboratórios;</li>
+<li>avaliar individualmente em dois momentos;</li>
+<li>integrar os conhecimentos no projeto final.</li>
+</ol>
+<p>Assim, se um bloco levar uma aula a mais ou a menos, deslocamos a atividade seguinte mantendo a antecedência mínima para os alunos.</p>
+</section>
+<section id="resumo-do-semestre" class="level1" data-number="13">
+<h1 data-number="13"><span class="header-section-number">13</span> Resumo do semestre</h1>
+<pre class="text"><code>FUNDAMENTOS
+    ↓
+CONTRATOS A TERMO
+    ↓
+FUTUROS
+   │
+   ├── DI1
+   │
+   ├── Futuros de câmbio
+   │
+   ├── Cupom cambial / DDI
+   │
+   ├── Hedge de carteiras
+   │
+   └── Hedge de mínima variância
+          │
+          ▼
+      QUIZ 1
+          │
+          ▼
+    LABORATÓRIO 1
+    ↓
+OPÇÕES
+    │
+    ├── Quiz 2
+    └── Laboratório 2
+    └── Prova 1
+    ↓
+PRECIFICAÇÃO / BLACK-SCHOLES / GREEKS
+    │
+    ├── Quiz 3
+    └── Laboratório 3
+    ↓
+RENDA FIXA / SWAPS / CDS
+    │
+    └── Quiz 4
+    ↓
+VaR / EXPECTED SHORTFALL
+    │
+    ├── Quiz 5
+    └── Laboratório 4
+    ↓
+PROJETO FINAL
+    ↓
+PROVA 2</code></pre>
+</section>
+
+</main>
+<!-- /main column -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+<script src="05_Cronograma_Avaliacao_Derivativos_Riscos_files/libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

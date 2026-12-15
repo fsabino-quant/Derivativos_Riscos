@@ -1,0 +1,695 @@
+---
+title: "Futuros de câmbio e cupom cambial"
+format:
+  html: default
+  pdf: default
+---
+
+# Futuros de câmbio e cupom cambial
+
+## Visão geral
+
+O preço do dólar futuro pode ser entendido a partir da **paridade de juros**. A ideia central é que o preço futuro deve ser consistente com duas estratégias alternativas:
+
+1. comprar dólares hoje e aplicar em dólares;
+2. aplicar em reais e travar hoje o câmbio para converter os recursos em dólares no futuro.
+
+A ausência de oportunidades de arbitragem conecta o câmbio à vista, as taxas de juros em reais e a remuneração em dólares.
+
+---
+
+## 1. Fórmula geral: paridade de juros
+
+Considere:
+
+- $S_0$: câmbio à vista, em R\$/US\$;
+- $r_{BR}$: taxa de juros doméstica;
+- $r_{US}$: taxa de juros externa;
+- $T$: prazo até o vencimento, em anos.
+
+Então:
+
+$$
+\boxed{
+F_0
+=
+S_0
+\frac{(1+r_{BR})^T}
+{(1+r_{US})^T}
+}
+$$
+
+A interpretação econômica é simples:
+
+> **O dólar futuro (determinado hoje) é o câmbio à vista ajustado pelo diferencial de remuneração entre reais e dólares.**
+
+A relação decorre da não arbitragem entre investir em reais e investir em dólares.
+
+---
+
+## 2. Como essa relação aparece no mercado brasileiro?
+
+No mercado brasileiro, podemos escrever o preço do dólar futuro como:
+
+$$
+\boxed{
+F_t
+=
+PTAX_{t-1}
+\frac{
+(1+DI1_t)^{du/252}
+}{
+1+DDI_t\frac{dc}{360}
+}
+}
+$$
+
+onde:
+
+- $F_t$ = preço futuro do dólar, em R\$/US\$;
+- $PTAX_{t-1}$ = PTAX de venda do dia útil anterior;
+- $DI1_t$ = taxa de juros doméstica;
+- $du$ = dias úteis até o vencimento;
+- $DDI_t$ = taxa do cupom cambial;
+- $dc$ = dias corridos até o vencimento.
+
+### Convenções
+
+- **DI1:** base de 252 dias úteis;
+- **DDI:** base de 360 dias corridos;
+- **PTAX:** utiliza-se, por convenção, a PTAX de venda do dia útil anterior.
+
+Assim, temos:
+
+$$
+DI1
+\longrightarrow
+\text{remuneração em reais}
+$$
+
+e
+
+$$
+DDI
+\longrightarrow
+\text{remuneração em dólares}
+$$
+
+---
+
+## 3. Intuição econômica
+
+A fórmula pode ser lida como:
+
+$$
+\text{Dólar futuro}
+=
+\text{câmbio à vista}
+\times
+\frac{\text{capitalização em reais}}
+{\text{capitalização em dólares}}
+$$
+
+Portanto:
+
+- se a remuneração em reais aumenta, mantendo o resto constante, o dólar futuro aumenta;
+- se a remuneração em dólares aumenta, mantendo o resto constante, o dólar futuro diminui.
+
+### Sensibilidade, ceteris paribus
+
+$$
+DI1 \uparrow
+\quad\Rightarrow\quad
+F_t \uparrow
+$$
+
+**Maior custo de carregar o dólar em reais.**
+
+$$
+DDI \uparrow
+\quad\Rightarrow\quad
+F_t \downarrow
+$$
+
+**Maior remuneração em dólares.**
+
+---
+
+## 4. O que precisamos buscar para reproduzir o cálculo?
+
+Para calcular o dólar futuro a partir dos dados de mercado, precisamos de:
+
+| Informação | Fonte |
+|---|---|
+| PU do DI1 | B3 |
+| PU do DDI | B3 |
+| PTAX de venda do dia útil anterior | Banco Central |
+| Data de vencimento | B3 |
+| Dias úteis até o vencimento | calendário de negociação |
+| Dias corridos até o vencimento | cálculo entre as datas |
+
+---
+
+## 5. Onde encontrar os dados?
+
+### B3 - Boletim Diário do Mercado
+
+A B3 disponibiliza os dados históricos por pregão no **Boletim Diário do Mercado**.
+
+Na pesquisa por pregão, o aluno deve selecionar a data desejada e procurar as informações referentes ao mercado de derivativos.
+
+- **DI1** - preço de ajuste (PU);
+- **DDI** - preço de ajuste (PU);
+- **Dólar futuro (DOL)** - preço de ajuste;
+- **PTAX de venda** do dia útil anterior;
+- **Data de vencimento** dos contratos.
+
+Para cada data escolhida, obtenha na B3 os preços de ajuste do DI1, DDI e dólar futuro, além da data de vencimento dos contratos. No Banco Central, obtenha a PTAX de venda do dia útil anterior.
+
+### Banco Central - PTAX
+
+A PTAX deve ser obtida no Banco Central.
+
+Precisamos especificamente da:
+
+> **PTAX de venda do dia útil anterior à negociação.**
+
+---
+
+## 6. Do PU para a taxa
+
+Os contratos de DI1 e DDI são apresentados em PU, mas podemos transformar os PUs em taxas.
+
+### DI1
+
+Para o DI1:
+
+$$
+\boxed{
+DI1
+=
+\left(
+\frac{100.000}{PU_{DI1}}
+\right)^{252/du}
+-1
+}
+$$
+
+A base é exponencial, com 252 dias úteis.
+
+### DDI
+
+Para o DDI:
+
+$$
+\boxed{
+DDI
+=
+\left(
+\frac{100.000}{PU_{DDI}}-1
+\right)
+\frac{360}{dc}
+}
+$$
+
+A base é linear, com 360 dias corridos.
+
+---
+
+## 7. Exemplo
+
+Considere:
+
+- $PU_{DDI}=100.808,03$;
+- $PU_{DI1}=99.795,34$.
+
+Para o DDI:
+
+$$
+DDI
+=
+\left(
+\frac{100.000}{100.808,03}-1
+\right)
+\frac{360}{dc}
+$$
+
+Para o DI1:
+
+$$
+DI1
+=
+\left(
+\frac{100.000}{99.795,34}
+\right)^{252/du}
+-1
+$$
+
+- DDI = **-32,06% a.a.**;
+- DI1 = **7,65% a.a.**
+
+O cupom cambial negativo não significa que a fórmula esteja errada. Ele pode ocorrer quando a relação entre juros domésticos e variação cambial produz uma remuneração em dólares negativa.
+
+## O que significa DDI negativo?
+
+O DDI é o **cupom cambial**, isto é, uma medida da remuneração em dólares associada a uma aplicação em reais depois de considerar a variação do câmbio.
+
+Imagine um investidor que:
+
+1. possui dólares;
+2. converte os dólares para reais;
+3. aplica os reais à taxa DI;
+4. no futuro, reconverte os reais para dólares.
+
+Mesmo que a aplicação em reais tenha uma taxa positiva, o investidor pode terminar com **menos dólares** se o real se desvalorizar suficientemente.
+
+Por isso, o cupom cambial pode ser negativo.
+
+### Exemplo intuitivo
+
+Suponha:
+
+- aplicação em reais: **7,65% a.a.**;
+- durante o período, o dólar sobe bastante.
+
+A aplicação ganhou juros em reais, mas, quando esses reais são convertidos novamente para dólares, o aumento do dólar pode mais do que compensar o rendimento da aplicação.
+
+```text
+Aplicação em DI
+       ↓
+ganho em reais
+       ↓
+     câmbio
+       ↓
+conversão para dólares
+       ↓
+pode haver perda em USD
+```
+
+
+---
+
+## 8. Cupom cambial
+
+O cupom cambial pode ser interpretado como a **remuneração em dólares associada a uma aplicação em reais**, depois de considerado o efeito da variação cambial.
+
+Uma forma intuitiva de visualizar:
+
+$$
+\text{USD}
+\rightarrow
+\text{BRL}
+\rightarrow
+\text{investimento em DI}
+\rightarrow
+\text{USD}
+$$
+
+O investidor estrangeiro traz dólares para o Brasil, converte os recursos em reais, investe à taxa doméstica e posteriormente reconverte os recursos para dólares.
+
+A remuneração obtida em dólares depende simultaneamente:
+
+- da taxa de juros em reais;
+- da variação cambial.
+
+Essa é a lógica econômica por trás do cupom cambial.
+
+---
+
+## 9. Cupom cambial sujo - DDI
+
+O **DDI** é negociado em cupom cambial sujo.
+
+Uma característica importante é a utilização da **PTAX de venda do dia útil anterior** como referência.
+
+Assim:
+
+$$
+PTAX_{t-1}
+\longrightarrow
+\text{referência cambial do contrato}
+$$
+
+A convenção do DDI incorpora a variação cambial a partir dessa referência.
+
+> **“Sujo” não significa que o cálculo esteja errado. É uma característica da convenção do contrato.**
+
+O DDI combina, portanto:
+
+- remuneração em reais;
+- variação cambial;
+- remuneração em dólares.
+
+---
+
+## 10. Cupom cambial limpo
+
+O cupom cambial limpo procura eliminar o efeito associado à diferença entre a referência de PTAX utilizada no DDI e o câmbio à vista observado no momento da operação.
+
+O **FRC** está relacionado a operações estruturadas de *Forward Rate Agreement* de cupom cambial.
+
+| | Cupom cambial sujo | Cupom cambial limpo |
+|---|---|---|
+| Referência | PTAX de referência | Câmbio à vista |
+| Contrato associado | DDI | FRC/FRA |
+| Efeito cambial | incorporado à convenção do DDI | procura eliminar o efeito da referência de PTAX |
+
+O DDI é negociado em cupom cambial sujo, que é a convenção padrão do contrato. O cupom cambial limpo é negociado por meio de operações estruturadas, como o FRC, que procuram eliminar o efeito da defasagem de um dia da PTAX.
+
+---
+
+## 11. Do DI1 e DDI para o dólar futuro
+
+Depois de obter as taxas, podemos calcular o dólar futuro:
+
+$$
+\boxed{
+F_t
+=
+PTAX_{t-1}
+\frac{
+(1+DI1_t)^{du/252}
+}{
+1+DDI_t\frac{dc}{360}
+}
+}
+$$
+
+A interpretação é:
+
+- o numerador representa a remuneração em reais;
+- o denominador representa a remuneração em dólares;
+- a PTAX fornece o ponto de partida no mercado à vista.
+
+---
+
+## 12. Uma forma alternativa usando os PUs
+
+$$
+\boxed{
+F_t
+=
+PTAX_{t-1}
+\frac{PU_{DDI}}{PU_{DI1}}
+}
+$$
+
+Essa expressão é interessante porque conecta diretamente o dólar futuro aos PUs.
+
+
+---
+
+## Como obter os dados
+
+Para reproduzir o cálculo do dólar futuro, precisamos obter os preços de
+ajuste dos contratos **DI1, DDI e DOL**, além da **PTAX de venda**.
+
+### 1. Preços de ajuste - DI1, DDI e DOL
+
+Para dados recentes, consulte o **Boletim Diário do Mercado da B3**:
+
+[Boletim Diário do Mercado - B3](https://www.b3.com.br/pt_br/market-data-e-indices/servicos-de-dados/market-data/consultas/boletim-diario/boletim-diario-do-mercado/)
+
+Para datas históricas, utilize o **Acervo do MUB3**. Localize o Boletim
+Diário correspondente à data da negociação e baixe o PDF:
+
+[Boletim Diário - 30/10/2020 - Acervo MUB3](https://mub3.org.br/centro-referencia/acervo/f9aa9e6f801f43c3a95aac11f52a2d4a)
+
+No PDF:
+
+1. utilize `Ctrl + F`;
+2. procure por **"AJUSTES"**;
+3. procure pelo código do vencimento, por exemplo, **Z20**.
+
+Para o exercício de **30/10/2020**, devemos encontrar:
+
+- **DI1 - Z20:** PU de ajuste;
+- **DDI - Z20:** PU de ajuste;
+- **DOL - Z20:** preço de ajuste do dólar futuro.
+
+> **Dica:** procurar por **"AJUSTES"** e, depois, pelo código do
+> vencimento (`Z20`) é mais rápido do que percorrer o boletim página por
+> página.
+
+### 2. PTAX - Banco Central
+
+A **PTAX de venda** é obtida separadamente no site do Banco Central:
+
+[Histórico das cotações — Banco Central](https://www.bcb.gov.br/estabilidadefinanceira/historicocotacoes)
+
+Utilizamos a **PTAX de venda do dia útil anterior à data da negociação**.
+
+Assim, para uma negociação em **30/10/2020**, devemos utilizar:
+
+> **PTAX de venda de 29/10/2020.**
+
+### 3. Dias úteis até o vencimento
+
+Os dias úteis até o vencimento são calculados utilizando o calendário de
+negociação da B3 e excluindo os feriados sem negociação.
+
+Para o exercício:
+
+- negociação: **30/10/2020**;
+- vencimento: **01/12/2020**;
+- dias úteis: **21**.
+
+## 13. Exemplo completo
+
+Considere uma negociação em **22/11/2021**, com vencimento em **01/12/2021**.
+
+Os dados utilizados no exemplo são:
+
+- $PU_{DDI}=100.808,03$;
+- $PU_{DI1}=99.795,34$;
+- $PTAX_{19/11/2021}=5,5584$;
+- vencimento = 01/12/2021.
+
+Primeiro calculamos as taxas:
+
+$$
+DDI
+=
+\left(
+\frac{100.000}{100.808,03}-1
+\right)
+\frac{360}{dc}
+$$
+
+e
+
+$$
+DI1
+=
+\left(
+\frac{100.000}{99.795,34}
+\right)^{252/du}
+-1.
+$$
+
+Depois:
+
+$$
+F_{DOL}
+=
+PTAX_{19/11/2021}
+\frac{
+(1+DI1)^{du/252}
+}{
+1+DDI\frac{dc}{360}
+}.
+$$
+
+Também podemos verificar diretamente:
+
+$$
+F_{DOL}
+=
+PTAX_{19/11/2021}
+\frac{PU_{DDI}}{PU_{DI1}}.
+$$
+
+---
+
+## 14. Dias úteis no Excel
+
+Para calcular os dias úteis, não devemos simplesmente contar os dias de segunda a sexta.
+
+É necessário considerar o calendário de negociação.
+
+Se:
+
+- `C1` = data da negociação;
+- `C2` = vencimento;
+- `Calendario!A2:A100` = lista de feriados;
+
+podemos utilizar:
+
+```excel
+=DIATRABALHOTOTAL.INTL(C1+1;C2;1;Calendario!A2:A100)
+```
+
+O `C1+1` faz com que o dia da negociação não seja contado.
+
+### Aba de calendário
+
+É recomendável criar uma aba chamada `Calendario`, contendo os feriados relevantes da B3:
+
+| Data | Feriado |
+|---|---|
+| ... | ... |
+| ... | ... |
+
+Assim, ao alterar as datas de negociação ou vencimento, os dias úteis são recalculados automaticamente.
+
+---
+
+### Calendário de negociação
+
+Para calcular corretamente os dias úteis, utilize o **calendário de negociação da B3**.
+
+O calendário informa os dias em que não há negociação e deve ser utilizado para construir a lista de feriados da planilha.
+
+**Calendário de negociação da B3:**  
+[Consultar o calendário de negociação e vencimentos](https://www.b3.com.br/main.jsp?lumA=1&lumII=8A80CB81633FBF0B016340EB990C0D5E&lumPageId=8A6882694E91F2D4014E92D6BA5C1593)
+
+> Para esta atividade, não basta utilizar uma lista genérica de feriados nacionais. Devemos considerar o **calendário de funcionamento da B3**.
+
+### O que podemos fazer?
+
+1. Consultar o calendário de negociação da B3.
+2. Identifique os dias sem negociação no período analisado.
+3. Inclua essas datas na aba `Calendario` da planilha.
+4. Utilize a função `DIATRABALHOTOTAL.INTL` para calcular os dias úteis.
+
+## 15. Variação cambial implícita
+
+Uma medida útil na análise é:
+
+$$
+\boxed{
+\frac{F_t}{PTAX_{t-1}}-1
+}
+$$
+
+Ela representa a:
+
+> **variação cambial implícita no preço futuro.**
+
+É preferível utilizar “implícita” em vez de “projetada”, pois o preço futuro não representa necessariamente uma previsão exata da taxa de câmbio no vencimento.
+
+---
+
+## 16. Atividade com dados reais
+
+### Etapa 1 - coleta
+
+Escolha uma data de negociação e um vencimento.
+
+Obtenha:
+
+1. PU do DI1;
+2. PU do DDI;
+3. PTAX de venda do dia útil anterior;
+4. vencimento;
+5. dias úteis;
+6. dias corridos;
+7. preço do dólar futuro observado.
+
+### Etapa 2 - cálculo
+
+Calcule:
+
+1. taxa DI1;
+2. taxa DDI;
+3. dólar futuro pela fórmula de paridade;
+4. dólar futuro pela relação entre PUs.
+
+### Etapa 3 - comparação
+
+Compare o preço do dólar futuro calculado a partir dos PUs e da PTAX
+com o preço de ajuste do contrato DOL observado na B3:
+
+$$
+F_{\text{calculado}}
+\quad\text{e}\quad
+F_{\text{observado}}.
+$$
+
+Pela condição de não arbitragem, os valores devem ser **iguais ou muito próximos**.
+
+Verifique:
+
+- se os dois valores são consistentes;
+- qual é a diferença entre eles;
+- se a diferença pode ser explicada por arredondamentos ou pelas convenções
+  utilizadas nos cálculos.
+
+---
+
+## 17. Relação com hedge cambial
+
+A relação entre DI1, DDI e dólar futuro também é importante para entender o hedge cambial.
+
+### Comprado em dólar futuro
+
+Ganha quando o dólar sobe:
+
+$$
+S\uparrow
+\Rightarrow
+\text{ganho no futuro}
+$$
+
+Pode ser utilizado para proteger um **pagamento futuro em dólares**.
+
+### Vendido em dólar futuro
+
+Ganha quando o dólar cai:
+
+$$
+S\downarrow
+\Rightarrow
+\text{ganho no futuro}
+$$
+
+Pode ser utilizado para proteger um **recebimento futuro em dólares**.
+
+---
+
+## 18. Ideia central da aula
+
+> **DI1, DDI e PTAX conectam os mercados de juros e câmbio por meio da condição de não arbitragem.**
+
+Em uma única sequência:
+
+$$
+\boxed{
+PTAX_{t-1}
++
+DI1
++
+DDI
+\longrightarrow
+DÓLAR\ FUTURO
+}
+$$
+
+E, em termos dos PUs:
+
+$$
+\boxed{
+F_t
+=
+PTAX_{t-1}
+\frac{PU_{DDI}}{PU_{DI1}}
+}
+$$
+
+A partir dessa relação podemos estudar:
+
+- precificação do dólar futuro;
+- arbitragem entre mercados;
+- hedge cambial;
+- cupom cambial;
+- estrutura a termo das taxas de juros.

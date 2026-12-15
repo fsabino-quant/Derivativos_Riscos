@@ -1,0 +1,100 @@
+
+```{r data_generation, echo = FALSE, results = "hide"}
+library(exams)
+
+# Sorteio das perdas, sem reposição
+perdas <- sort(sample(seq(0, 80, by = 1), 12, replace = FALSE))
+
+n <- length(perdas)
+
+# Probabilidade de cauda
+alpha <- sample(c(0.20, 0.25, 0.30, 0.40, 0.50), 1)
+
+# Posição pelo método nearest-rank
+pos <- ceiling((1 - alpha) * n)
+
+# VaR empírico
+var_emp <- perdas[pos]
+
+# Perdas estritamente superiores ao VaR
+perdas_superiores <- perdas[perdas > var_emp]
+
+# Expected Shortfall
+resposta_es <- mean(perdas_superiores)
+
+# Respostas para o Moodle
+solucoes <- paste(
+  sprintf("%.6f", var_emp),
+  sprintf("%.6f", resposta_es),
+  sep = "|"
+)
+```
+
+Question
+========
+
+As perdas ordenadas (R$ mil) são:
+
+`r paste(perdas, collapse=", ")`.
+
+Utilize `r n` observações, $\alpha = `r alpha*100`\%$ e o método da posição mais próxima (*nearest-rank*), com posição:
+
+$$
+k=\lceil(1-\alpha)n\rceil.
+$$
+
+O símbolo $\lceil\ \rceil$ indica que devemos arredondar o resultado para cima, para o próximo número inteiro, caso o resultado não seja inteiro.
+
+O VaR corresponde à observação que ocupa a posição $k$ na lista ordenada.
+
+Calcule:
+
+**(a)** O VaR empírico, em R$ mil:
+
+##ANSWER1##
+
+**(b)** O ES, definido como a média das perdas **estritamente superiores** ao VaR, em R$ mil:
+
+##ANSWER2##
+
+Solution
+========
+
+**(a) VaR empírico**
+
+A posição do quantil é:
+
+$$
+k=\lceil(1-`r alpha`)\times `r n`\rceil
+=`r pos`.
+$$
+
+O VaR corresponde à observação na posição `r pos` da lista ordenada:
+
+$$
+VaR=`r var_emp` \text{ mil}.
+$$
+
+**(b) Expected Shortfall (ES)**
+
+O ES solicitado é a média das perdas estritamente superiores ao VaR.
+
+Foram identificadas `r length(perdas_superiores)` perdas superiores ao VaR:
+
+$$
+ES=
+\frac{`r paste(perdas_superiores, collapse="+")`}
+{`r length(perdas_superiores)`}
+=`r round(resposta_es,2)` \text{ mil}.
+$$
+
+A regra adotada exclui perdas iguais ao VaR.
+
+Meta-information
+================
+exname: L4_08_VaR_ES_Empirico
+extype: cloze
+exclozetype: num|num
+exsolution: `r solucoes`
+extol: 0.01|0.01
+expoints: 1|1

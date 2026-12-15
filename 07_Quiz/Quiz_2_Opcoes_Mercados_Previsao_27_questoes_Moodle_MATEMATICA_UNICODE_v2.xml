@@ -1,0 +1,777 @@
+<?xml version='1.0' encoding='utf-8'?>
+<quiz>
+  <question type="category">
+    <category>
+      <text>$course$/Quiz 2 - Opções e Mercados de Previsão/Bloco 1 - Conceitos básicos de opções</text>
+    </category>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>Quiz 2 - 1.1</text>
+    </name>
+    <questiontext format="html">
+      <text>Em uma call comprada, o titular possui o direito de:</text>
+    </questiontext>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <single>true</single>
+    <shuffleanswers>1</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <shownumcorrect>1</shownumcorrect>
+    <answer fraction="0">
+      <text>Vender o ativo-objeto pelo strike.</text>
+    </answer>
+    <answer fraction="100">
+      <text>Comprar o ativo-objeto pelo strike.</text>
+    </answer>
+    <answer fraction="0">
+      <text>Vender a opção pelo prêmio.</text>
+    </answer>
+    <answer fraction="0">
+      <text>Receber obrigatoriamente o ativo no vencimento.</text>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>Quiz 2 - 1.2</text>
+    </name>
+    <questiontext format="html">
+      <text>Em uma opção, o strike é:</text>
+    </questiontext>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <single>true</single>
+    <shuffleanswers>1</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <shownumcorrect>1</shownumcorrect>
+    <answer fraction="0">
+      <text>O prêmio pago pelo comprador.</text>
+    </answer>
+    <answer fraction="0">
+      <text>A taxa livre de risco.</text>
+    </answer>
+    <answer fraction="100">
+      <text>O preço de exercício da opção.</text>
+    </answer>
+    <answer fraction="0">
+      <text>O valor de mercado do ativo no vencimento.</text>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>Quiz 2 - 1.3</text>
+    </name>
+    <questiontext format="html">
+      <text>O vendedor (lançador) de uma opção:</text>
+    </questiontext>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <single>true</single>
+    <shuffleanswers>1</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <shownumcorrect>1</shownumcorrect>
+    <answer fraction="0">
+      <text>Sempre possui o direito de exercer.</text>
+    </answer>
+    <answer fraction="100">
+      <text>Recebe o prêmio e assume a obrigação correspondente ao contrato.</text>
+    </answer>
+    <answer fraction="0">
+      <text>Não possui nenhuma exposição ao ativo-objeto.</text>
+    </answer>
+    <answer fraction="0">
+      <text>Recebe o strike antecipadamente.</text>
+    </answer>
+  </question>
+  <question type="category">
+    <category>
+      <text>$course$/Quiz 2 - Opções e Mercados de Previsão/Bloco 2 - Payoff, resultado e break-even</text>
+    </category>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>Quiz 2 - 2.1</text>
+    </name>
+    <questiontext format="html">
+      <text>O payoff de uma call comprada com strike K é:</text>
+    </questiontext>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <single>true</single>
+    <shuffleanswers>1</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <shownumcorrect>1</shownumcorrect>
+    <answer fraction="0">
+      <text>max(K-Sₜ,0)</text>
+    </answer>
+    <answer fraction="100">
+      <text>max(Sₜ-K,0)</text>
+    </answer>
+    <answer fraction="0">
+      <text>Sₜ-K</text>
+    </answer>
+    <answer fraction="0">
+      <text>K-Sₜ</text>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>Quiz 2 - 2.2</text>
+    </name>
+    <questiontext format="html">
+      <text>Uma call com K=100 e prêmio de 8 é comprada. Se Sₜ=120, seu resultado líquido no vencimento é:</text>
+    </questiontext>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <single>true</single>
+    <shuffleanswers>1</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <shownumcorrect>1</shownumcorrect>
+    <answer fraction="100">
+      <text>12</text>
+    </answer>
+    <answer fraction="0">
+      <text>20</text>
+    </answer>
+    <answer fraction="0">
+      <text>28</text>
+    </answer>
+    <answer fraction="0">
+      <text>8</text>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>Quiz 2 - 2.3</text>
+    </name>
+    <questiontext format="html">
+      <text>Uma put comprada com strike K tem seu payoff máximo quando:</text>
+    </questiontext>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <single>true</single>
+    <shuffleanswers>1</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <shownumcorrect>1</shownumcorrect>
+    <answer fraction="0">
+      <text>Sₜ é muito maior que K.</text>
+    </answer>
+    <answer fraction="0">
+      <text>Sₜ é igual a K.</text>
+    </answer>
+    <answer fraction="100">
+      <text>Sₜ é muito menor que K.</text>
+    </answer>
+    <answer fraction="0">
+      <text>O prêmio da opção é zero.</text>
+    </answer>
+  </question>
+  <question type="category">
+    <category>
+      <text>$course$/Quiz 2 - Opções e Mercados de Previsão/Bloco 3 - ITM, ATM, OTM e exercício</text>
+    </category>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>Quiz 2 - 3.1</text>
+    </name>
+    <questiontext format="html">
+      <text>Uma call com K=100 quando Sₜ=120 está:</text>
+    </questiontext>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <single>true</single>
+    <shuffleanswers>1</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <shownumcorrect>1</shownumcorrect>
+    <answer fraction="100">
+      <text>ITM.</text>
+    </answer>
+    <answer fraction="0">
+      <text>ATM.</text>
+    </answer>
+    <answer fraction="0">
+      <text>OTM.</text>
+    </answer>
+    <answer fraction="0">
+      <text>Sem valor temporal.</text>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>Quiz 2 - 3.2</text>
+    </name>
+    <questiontext format="html">
+      <text>Uma put com K=100 quando Sₜ=120 está:</text>
+    </questiontext>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <single>true</single>
+    <shuffleanswers>1</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <shownumcorrect>1</shownumcorrect>
+    <answer fraction="0">
+      <text>ITM.</text>
+    </answer>
+    <answer fraction="0">
+      <text>ATM.</text>
+    </answer>
+    <answer fraction="100">
+      <text>OTM.</text>
+    </answer>
+    <answer fraction="0">
+      <text>No break-even.</text>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>Quiz 2 - 3.3</text>
+    </name>
+    <questiontext format="html">
+      <text>A principal diferença entre uma opção europeia e uma americana é que:</text>
+    </questiontext>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <single>true</single>
+    <shuffleanswers>1</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <shownumcorrect>1</shownumcorrect>
+    <answer fraction="0">
+      <text>A americana sempre tem prêmio menor.</text>
+    </answer>
+    <answer fraction="100">
+      <text>A europeia só pode ser exercida no vencimento, enquanto a americana pode ser exercida antes do vencimento.</text>
+    </answer>
+    <answer fraction="0">
+      <text>A europeia é sempre uma call.</text>
+    </answer>
+    <answer fraction="0">
+      <text>A americana não possui strike.</text>
+    </answer>
+  </question>
+  <question type="category">
+    <category>
+      <text>$course$/Quiz 2 - Opções e Mercados de Previsão/Bloco 4 - Paridade put-call e não arbitragem</text>
+    </category>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>Quiz 2 - 4.1</text>
+    </name>
+    <questiontext format="html">
+      <text>Para opções europeias, sem dividendos, a paridade put-call estabelece:</text>
+    </questiontext>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <single>true</single>
+    <shuffleanswers>1</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <shownumcorrect>1</shownumcorrect>
+    <answer fraction="100">
+      <text>C₀ + K e⁻ʳT = P₀ + S₀.</text>
+    </answer>
+    <answer fraction="0">
+      <text>C₀ + P₀ = S₀ + K.</text>
+    </answer>
+    <answer fraction="0">
+      <text>C₀ - P₀ = K e⁻ʳT.</text>
+    </answer>
+    <answer fraction="0">
+      <text>C₀ + S₀ = P₀ + K eʳT.</text>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>Quiz 2 - 4.2</text>
+    </name>
+    <questiontext format="html">
+      <text>A ideia econômica central da paridade put-call é que:</text>
+    </questiontext>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <single>true</single>
+    <shuffleanswers>1</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <shownumcorrect>1</shownumcorrect>
+    <answer fraction="0">
+      <text>Opções sempre têm o mesmo prêmio.</text>
+    </answer>
+    <answer fraction="100">
+      <text>Carteiras com o mesmo payoff futuro devem ter o mesmo valor hoje, sob não arbitragem.</text>
+    </answer>
+    <answer fraction="0">
+      <text>Calls e puts são sempre perfeitamente correlacionadas.</text>
+    </answer>
+    <answer fraction="0">
+      <text>O preço da ação não interfere no preço das opções.</text>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>Quiz 2 - 4.3</text>
+    </name>
+    <questiontext format="html">
+      <text>Se duas carteiras têm exatamente os mesmos payoffs em todos os estados futuros, mas preços diferentes hoje, a diferença é potencialmente uma oportunidade de:</text>
+    </questiontext>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <single>true</single>
+    <shuffleanswers>1</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <shownumcorrect>1</shownumcorrect>
+    <answer fraction="0">
+      <text>Hedge cambial.</text>
+    </answer>
+    <answer fraction="100">
+      <text>Arbitragem.</text>
+    </answer>
+    <answer fraction="0">
+      <text>Diversificação.</text>
+    </answer>
+    <answer fraction="0">
+      <text>Mark-to-market.</text>
+    </answer>
+  </question>
+  <question type="category">
+    <category>
+      <text>$course$/Quiz 2 - Opções e Mercados de Previsão/Bloco 5 - Árvore binomial: lógica</text>
+    </category>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>Quiz 2 - 5.1</text>
+    </name>
+    <questiontext format="html">
+      <text>Na árvore binomial apresentada na aula, a cada período o ativo pode assumir:</text>
+    </questiontext>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <single>true</single>
+    <shuffleanswers>1</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <shownumcorrect>1</shownumcorrect>
+    <answer fraction="0">
+      <text>Um único valor determinístico.</text>
+    </answer>
+    <answer fraction="100">
+      <text>Dois valores possíveis, um de alta e um de queda.</text>
+    </answer>
+    <answer fraction="0">
+      <text>Somente valores negativos.</text>
+    </answer>
+    <answer fraction="0">
+      <text>Infinitos valores simultaneamente.</text>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>Quiz 2 - 5.2</text>
+    </name>
+    <questiontext format="html">
+      <text>A ideia de replicação na árvore binomial consiste em:</text>
+    </questiontext>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <single>true</single>
+    <shuffleanswers>1</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <shownumcorrect>1</shownumcorrect>
+    <answer fraction="100">
+      <text>Encontrar uma carteira que produza os mesmos payoffs da opção nos estados considerados.</text>
+    </answer>
+    <answer fraction="0">
+      <text>Escolher a opção com maior prêmio.</text>
+    </answer>
+    <answer fraction="0">
+      <text>Substituir a opção por outra opção americana.</text>
+    </answer>
+    <answer fraction="0">
+      <text>Ignorar a taxa livre de risco.</text>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>Quiz 2 - 5.3</text>
+    </name>
+    <questiontext format="html">
+      <text>A relação entre a árvore binomial e a não arbitragem é melhor descrita por:</text>
+    </questiontext>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <single>true</single>
+    <shuffleanswers>1</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <shownumcorrect>1</shownumcorrect>
+    <answer fraction="100">
+      <text>O preço da opção pode ser obtido a partir de uma carteira replicante, evitando oportunidades de arbitragem.</text>
+    </answer>
+    <answer fraction="0">
+      <text>A árvore elimina completamente o risco do ativo-objeto.</text>
+    </answer>
+    <answer fraction="0">
+      <text>A árvore fornece necessariamente a probabilidade estatística verdadeira dos movimentos.</text>
+    </answer>
+    <answer fraction="0">
+      <text>A árvore só pode ser usada para ações que não variam de preço.</text>
+    </answer>
+  </question>
+  <question type="category">
+    <category>
+      <text>$course$/Quiz 2 - Opções e Mercados de Previsão/Bloco 6 - Black-Scholes: conceito</text>
+    </category>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>Quiz 2 - 6.1</text>
+    </name>
+    <questiontext format="html">
+      <text>Na formulação introdutória da aula, Black-Scholes é apresentado como um modelo que:</text>
+    </questiontext>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <single>true</single>
+    <shuffleanswers>1</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <shownumcorrect>1</shownumcorrect>
+    <answer fraction="100">
+      <text>Usa uma fórmula fechada para obter o preço teórico de opções europeias.</text>
+    </answer>
+    <answer fraction="0">
+      <text>Só pode ser usado para opções americanas.</text>
+    </answer>
+    <answer fraction="0">
+      <text>Não depende da volatilidade.</text>
+    </answer>
+    <answer fraction="0">
+      <text>Substitui a condição de não arbitragem por uma previsão eleitoral.</text>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>Quiz 2 - 6.2</text>
+    </name>
+    <questiontext format="html">
+      <text>Qual conjunto contém variáveis que aparecem na formulação de Black-Scholes apresentada na aula?</text>
+    </questiontext>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <single>true</single>
+    <shuffleanswers>1</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <shownumcorrect>1</shownumcorrect>
+    <answer fraction="100">
+      <text>S₀, K, T, r e volatilidade.</text>
+    </answer>
+    <answer fraction="0">
+      <text>Somente S₀ e K.</text>
+    </answer>
+    <answer fraction="0">
+      <text>Somente prêmio e volume negociado.</text>
+    </answer>
+    <answer fraction="0">
+      <text>Beta, dividend yield e VaR exclusivamente.</text>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>Quiz 2 - 6.3</text>
+    </name>
+    <questiontext format="html">
+      <text>Qual afirmação está de acordo com as hipóteses básicas de Black-Scholes apresentadas na aula?</text>
+    </questiontext>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <single>true</single>
+    <shuffleanswers>1</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <shownumcorrect>1</shownumcorrect>
+    <answer fraction="100">
+      <text>A volatilidade é considerada constante na formulação introdutória.</text>
+    </answer>
+    <answer fraction="0">
+      <text>A opção precisa ser americana.</text>
+    </answer>
+    <answer fraction="0">
+      <text>Custos de transação são obrigatórios.</text>
+    </answer>
+    <answer fraction="0">
+      <text>A taxa livre de risco precisa variar a cada instante.</text>
+    </answer>
+  </question>
+  <question type="category">
+    <category>
+      <text>$course$/Quiz 2 - Opções e Mercados de Previsão/Bloco 7 - Planilha de paridade put-call</text>
+    </category>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>Quiz 2 - 7.1</text>
+    </name>
+    <questiontext format="html">
+      <text>Na planilha de paridade put-call, S₀ representa:</text>
+    </questiontext>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <single>true</single>
+    <shuffleanswers>1</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <shownumcorrect>1</shownumcorrect>
+    <answer fraction="100">
+      <text>O preço atual do ativo-objeto.</text>
+    </answer>
+    <answer fraction="0">
+      <text>O strike da opção.</text>
+    </answer>
+    <answer fraction="0">
+      <text>O prêmio da put.</text>
+    </answer>
+    <answer fraction="0">
+      <text>O prazo em anos.</text>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>Quiz 2 - 7.2</text>
+    </name>
+    <questiontext format="html">
+      <text>Na planilha, a taxa livre de risco r é necessária porque:</text>
+    </questiontext>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <single>true</single>
+    <shuffleanswers>1</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <shownumcorrect>1</shownumcorrect>
+    <answer fraction="100">
+      <text>O strike é descontado para valor presente na paridade.</text>
+    </answer>
+    <answer fraction="0">
+      <text>Ela determina diretamente o payoff da call.</text>
+    </answer>
+    <answer fraction="0">
+      <text>Ela substitui o preço do ativo.</text>
+    </answer>
+    <answer fraction="0">
+      <text>Ela elimina a necessidade de conhecer K.</text>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>Quiz 2 - 7.3</text>
+    </name>
+    <questiontext format="html">
+      <text>Para uma aplicação da planilha com dados de mercado, uma fonte adequada para obter uma taxa de referência de juros brasileira é o mercado de DI1, observando o vencimento compatível com o horizonte da opção. Essa taxa entra no cálculo como:</text>
+    </questiontext>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <single>true</single>
+    <shuffleanswers>1</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <shownumcorrect>1</shownumcorrect>
+    <answer fraction="100">
+      <text>Taxa livre de risco de referência.</text>
+    </answer>
+    <answer fraction="0">
+      <text>Volatilidade implícita.</text>
+    </answer>
+    <answer fraction="0">
+      <text>Strike.</text>
+    </answer>
+    <answer fraction="0">
+      <text>Preço à vista do ativo.</text>
+    </answer>
+  </question>
+  <question type="category">
+    <category>
+      <text>$course$/Quiz 2 - Opções e Mercados de Previsão/Bloco 8 - Mercados de previsão</text>
+    </category>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>Quiz 2 - 8.1</text>
+    </name>
+    <questiontext format="html">
+      <text>Um contrato binário de evento que paga 1 se o evento ocorrer e 0 caso contrário possui, no vencimento, um payoff que:</text>
+    </questiontext>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <single>true</single>
+    <shuffleanswers>1</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <shownumcorrect>1</shownumcorrect>
+    <answer fraction="100">
+      <text>É contingente à ocorrência do evento.</text>
+    </answer>
+    <answer fraction="0">
+      <text>É sempre igual ao preço de mercado.</text>
+    </answer>
+    <answer fraction="0">
+      <text>É igual ao strike de uma call tradicional.</text>
+    </answer>
+    <answer fraction="0">
+      <text>Não depende do resultado do evento.</text>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>Quiz 2 - 8.2</text>
+    </name>
+    <questiontext format="html">
+      <text>Em uma interpretação simplificada, um preço de 0,60 para um contrato que paga 1 se um evento ocorrer pode ser lido como:</text>
+    </questiontext>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <single>true</single>
+    <shuffleanswers>1</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <shownumcorrect>1</shownumcorrect>
+    <answer fraction="100">
+      <text>Uma probabilidade implícita de mercado de aproximadamente 60%, com as devidas ressalvas.</text>
+    </answer>
+    <answer fraction="0">
+      <text>Uma probabilidade verdadeira necessariamente igual a 60%.</text>
+    </answer>
+    <answer fraction="0">
+      <text>Uma taxa de juros de 60%.</text>
+    </answer>
+    <answer fraction="0">
+      <text>Um payoff garantido de 60.</text>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>Quiz 2 - 8.3</text>
+    </name>
+    <questiontext format="html">
+      <text>Uma pesquisa, um agregador e um mercado de previsão diferem porque:</text>
+    </questiontext>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <single>true</single>
+    <shuffleanswers>1</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <shownumcorrect>1</shownumcorrect>
+    <answer fraction="0">
+      <text>Todos são necessariamente estimativas estatísticas da mesma natureza.</text>
+    </answer>
+    <answer fraction="100">
+      <text>A pesquisa estima a partir de uma amostra, o agregador combina/modela pesquisas e o mercado forma um preço por negociação.</text>
+    </answer>
+    <answer fraction="0">
+      <text>O mercado de previsão não depende de participantes.</text>
+    </answer>
+    <answer fraction="0">
+      <text>O agregador é sempre uma cotação de compra e venda.</text>
+    </answer>
+  </question>
+  <question type="category">
+    <category>
+      <text>$course$/Quiz 2 - Opções e Mercados de Previsão/Bloco 9 - Modelo, mercado e risco</text>
+    </category>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>Quiz 2 - 9.1</text>
+    </name>
+    <questiontext format="html">
+      <text>Se um modelo estatístico estima 0,58 e o mercado está em 0,47, a diferença entre os dois:</text>
+    </questiontext>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <single>true</single>
+    <shuffleanswers>1</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <shownumcorrect>1</shownumcorrect>
+    <answer fraction="0">
+      <text>É automaticamente uma arbitragem sem risco.</text>
+    </answer>
+    <answer fraction="100">
+      <text>É uma diferença modelo–mercado que precisa ser interpretada considerando incerteza, liquidez, spread, custos e definição do contrato.</text>
+    </answer>
+    <answer fraction="0">
+      <text>Prova que o modelo está errado.</text>
+    </answer>
+    <answer fraction="0">
+      <text>Prova que o mercado está errado.</text>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>Quiz 2 - 9.2</text>
+    </name>
+    <questiontext format="html">
+      <text>Por que o preço de um mercado de previsão não deve ser automaticamente tratado como a probabilidade verdadeira do evento?</text>
+    </questiontext>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <single>true</single>
+    <shuffleanswers>1</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <shownumcorrect>1</shownumcorrect>
+    <answer fraction="100">
+      <text>Porque pode refletir liquidez, spread, custos, comportamento dos participantes e outras condições de mercado.</text>
+    </answer>
+    <answer fraction="0">
+      <text>Porque preços de mercado nunca contêm informação.</text>
+    </answer>
+    <answer fraction="0">
+      <text>Porque contratos binários não possuem payoff.</text>
+    </answer>
+    <answer fraction="0">
+      <text>Porque toda probabilidade deve ser igual a 50%.</text>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>Quiz 2 - 9.3</text>
+    </name>
+    <questiontext format="html">
+      <text>Para comparar empiricamente um modelo de probabilidade com um mercado de previsão, uma abordagem adequada é:</text>
+    </questiontext>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <single>true</single>
+    <shuffleanswers>1</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <shownumcorrect>1</shownumcorrect>
+    <answer fraction="0">
+      <text>Observar apenas uma cotação em um único dia.</text>
+    </answer>
+    <answer fraction="100">
+      <text>Comparar previsões feitas antes de vários eventos com os resultados efetivamente observados e avaliar calibração/erro.</text>
+    </answer>
+    <answer fraction="0">
+      <text>Escolher sempre a maior probabilidade.</text>
+    </answer>
+    <answer fraction="0">
+      <text>Usar apenas o preço do ativo-objeto.</text>
+    </answer>
+  </question>
+</quiz>

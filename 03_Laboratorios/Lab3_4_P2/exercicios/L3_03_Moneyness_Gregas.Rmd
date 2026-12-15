@@ -1,0 +1,65 @@
+
+```{r data_generation, echo = FALSE, results = "hide"}
+library(exams)
+
+banco_itens <- c(
+  "Uma call é ITM quando $S_0$ é maior que K.",
+  "Uma call é ATM quando $S_0$ está próximo de K.",
+  "Uma call é OTM quando $S_0$ é menor que K.",
+  "O Delta de uma call europeia sem dividendos tende a crescer com o spot, mantidos os demais parâmetros.",
+  "Gamma mede a variação do Delta em relação ao preço do ativo-objeto.",
+  "Uma opção comprada (call ou put) apresenta Gamma sempre positivo no modelo Black-Scholes padrão.",
+  "Uma call é ITM quando $S_0$ é menor que K.",
+  "Uma call é OTM quando $S_0$ é maior que K.",
+  "O Delta de uma call é constante para qualquer valor de S.",
+  "Gamma mede diretamente a sensibilidade do prêmio à volatilidade.",
+  "Uma call ATM tem necessariamente Delta igual a zero.",
+  "Uma opção comprada tem Theta necessariamente positivo em qualquer condição."
+)
+
+banco_gabarito <- c(
+  TRUE, TRUE, TRUE, TRUE, TRUE, TRUE,
+  FALSE, FALSE, FALSE, FALSE, FALSE, FALSE
+)
+
+idx <- sample(seq_along(banco_itens), size = 6, replace = FALSE)
+
+itens <- banco_itens[idx]
+gabarito <- banco_gabarito[idx]
+
+exsolution <- paste(as.integer(gabarito), collapse = "")
+```
+
+Question
+========
+
+Julgue as afirmações sobre moneyness (ITM, ATM, OTM) e Gregas. $K$ é o preço de exercício (*strike price*).
+
+A quantidade de afirmações verdadeiras é aleatória, podendo variar entre zero e seis. Foram programadas seis afirmações verdadeiras e seis falsas, das quais seis são sorteadas. Marque todas as que considerar verdadeiras. Deixar uma afirmação em branco não gera penalidade.
+
+```{r, echo=FALSE, results="asis"}
+answerlist(itens, markup = "markdown")
+```
+
+Solution
+========
+
+```{r, echo=FALSE, results="asis"}
+answerlist(
+  ifelse(gabarito, "Verdadeira", "Falsa"),
+  markup = "markdown"
+)
+```
+
+Para uma call, o Delta varia entre 0 e 1: aproxima-se de 1 quando a opção está profundamente *in the money* (ITM), de zero quando está muito *out of the money* (OTM) e é aproximadamente 0,5 no ATM, no modelo Black-Scholes sem dividendos. Para uma put, o Delta varia entre -1 e 0.
+
+O Gamma mede a sensibilidade do Delta ao preço do ativo-objeto. O Gamma e o Vega tendem a apresentar maior magnitude próximo ao strike. O Theta de opções compradas é normalmente negativo.
+
+Meta-information
+================
+exname: L3_03_Moneyness_Gregas
+extype: mchoice
+exsolution: `r exsolution`
+expoints: 1
+exshuffle: TRUE
+

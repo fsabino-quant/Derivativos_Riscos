@@ -1,0 +1,61 @@
+
+```{r data_generation, echo = FALSE, results = "hide"}
+library(exams)
+
+# Parâmetros aleatórios
+N <- sample(c(250000, 500000, 750000, 1000000), 1)
+DI <- sample(c(0.08, 0.10, 0.12, 0.14, 0.16), 1)
+DU <- sample(c(63, 126, 189, 252), 1)
+
+# Cálculo da ponta DI
+resposta <- N * ((1 + DI)^(DU / 252) - 1)
+
+# Tolerância em reais
+tolerancia <- 1
+```
+
+Question
+========
+
+Um swap tem nocional
+
+$$
+N = \texttt{`r format(N, big.mark=".", decimal.mark=",", scientific=FALSE)`}
+$$
+
+taxa DI anual
+
+$$
+DI = `r sprintf("%.2f", DI*100)`\%
+$$
+
+e $DU = `r DU`$ dias úteis. Utilize a convenção de 252 dias úteis por ano.
+
+Calcule a ponta DI:
+
+$$
+P_{DI}=N\left[(1+DI)^{DU/252}-1\right].
+$$
+
+Informe o resultado em reais.
+
+Solution
+========
+
+A ponta DI utiliza capitalização composta e dias úteis:
+
+$$
+P_{DI}=N\left[(1+DI)^{DU/252}-1\right].
+$$
+
+Substituindo os valores sorteados, obtemos o resultado em reais.
+
+Não confunda $DU/252$ com $DC/360$: as convenções são diferentes.
+
+Meta-information
+================
+exname: L4_02_Swap_Ponta_DI
+extype: num
+exsolution: `r sprintf("%.6f", resposta)`
+expoints: 1
+extol: 1

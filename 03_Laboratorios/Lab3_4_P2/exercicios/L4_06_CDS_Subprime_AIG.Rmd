@@ -1,0 +1,76 @@
+
+```{r data_generation, echo = FALSE, results = "hide"}
+library(exams)
+
+banco_itens <- c(
+  "Hipotecas subprime eram associadas a tomadores com maior risco de crédito.",
+  "O CDS transfere o risco de crédito entre contrapartes, mas não faz o risco desaparecer do sistema.",
+  "Uma estrutura sintética pode usar CDS para obter exposição a risco de crédito.",
+  "A AIG enfrentou exigências de garantias adicionais diante da deterioração dos ativos de referência.",
+  "Rebaixamentos de rating podem acionar exigências contratuais de garantias antes que ocorra o default dos ativos de referência.",
+  "O CDS vendido pela AIG sobre títulos ligados a hipotecas tinha referência diferente daquela do CDS cujo risco de crédito era o da própria AIG.",
+  "Uma estrutura sintética exige necessariamente a compra dos títulos de referência.",
+  "Chamadas de colateral só podem ocorrer depois do default final de todos os ativos.",
+  "O spread de CDS é sempre igual à probabilidade física de default.",
+  "Uma operação de CDS exige que o comprador de proteção possua o título de referência.",
+  "O risco de contraparte é eliminado quando uma instituição compra proteção por meio de um CDS.",
+  "A AIG só poderia ter perdas se fosse a entidade de referência de um CDS."
+)
+
+banco_gabarito <- c(
+  TRUE, TRUE, TRUE, TRUE, TRUE, TRUE,
+  FALSE, FALSE, FALSE, FALSE, FALSE, FALSE
+)
+
+idx <- sample(seq_along(banco_itens), size = 6, replace = FALSE)
+
+itens <- banco_itens[idx]
+gabarito <- banco_gabarito[idx]
+
+exsolution <- paste(as.integer(gabarito), collapse = "")
+```
+
+Question
+========
+
+Julgue as afirmações sobre subprime, MBS, CDO, CSO, CDS e AIG.
+
+A quantidade de afirmações verdadeiras é aleatória, podendo variar entre zero e seis. Foram programadas seis afirmações verdadeiras e seis falsas, das quais seis são sorteadas.
+
+Marque todas as afirmações que considerar verdadeiras.
+
+```{r, echo=FALSE, results="asis"}
+answerlist(itens, markup = "markdown")
+```
+
+Solution
+========
+
+As classificações abaixo seguem a mesma ordem das afirmações apresentadas no enunciado.
+
+```{r, echo=FALSE, results="asis"}
+answerlist(
+  ifelse(gabarito, "Verdadeira", "Falsa"),
+  markup = "markdown"
+)
+```
+
+As hipotecas *subprime* eram concedidas a tomadores com maior risco de crédito. Esses empréstimos podiam ser agrupados em estruturas como MBS (*Mortgage-Backed Securities*) e CDO (*Collateralized Debt Obligations*).
+
+Os CDS (*Credit Default Swaps*) permitem transferir a exposição ao risco de crédito entre contrapartes. Entretanto, o risco não desaparece: ele passa a ser suportado pela contraparte que vende proteção.
+
+Estruturas sintéticas podem utilizar CDS para criar exposição a carteiras de crédito sem exigir a aquisição direta dos títulos de referência.
+
+No caso da AIG, a instituição vendeu proteção por meio de CDS relacionados a estruturas de crédito lastreadas em hipotecas. Com a deterioração dessas estruturas e a redução das avaliações de crédito, surgiram exigências contratuais de garantias adicionais.
+
+É importante distinguir o risco dos ativos de referência do risco de crédito da própria AIG. A AIG podia sofrer chamadas de colateral em seus contratos de CDS antes de ocorrer o default dos ativos de referência. Ao mesmo tempo, a deterioração da percepção de solvência da própria AIG também afetava sua capacidade de honrar obrigações.
+
+Portanto, o CDS não elimina o risco de crédito nem o risco de contraparte. Ele redistribui exposições, podendo inclusive concentrá-las em instituições que vendem grandes volumes de proteção.
+
+Meta-information
+================
+exname: L4_06_CDS_Subprime_AIG
+extype: mchoice
+exsolution: `r exsolution`
+expoints: 1
+exshuffle: TRUE

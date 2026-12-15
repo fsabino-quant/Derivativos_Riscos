@@ -1,0 +1,1074 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<quiz>
+  <question type="category">
+    <category>
+      <text>$course$/Quiz 1 - Derivativos e Riscos/Bloco 1 - Derivativos, hedge e posições</text>
+    </category>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>1.1. Qual é a principal função econômica de um hedge com derivativos?</text>
+    </name>
+    <questiontext format="html">
+      <text>1.1. Qual é a principal função econômica de um hedge com derivativos?</text>
+    </questiontext>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.0000000</penalty>
+    <hidden>0</hidden>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="0" format="html">
+      <text>Eliminar qualquer possibilidade de perda da carteira.</text>
+      <feedback format="html">
+        <text />
+      </feedback>
+    </answer>
+    <answer fraction="100" format="html">
+      <text>Reduzir a exposição a uma fonte específica de risco.</text>
+      <feedback format="html">
+        <text />
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>Garantir retorno positivo independentemente do mercado.</text>
+      <feedback format="html">
+        <text />
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>Substituir completamente o ativo objeto.</text>
+      <feedback format="html">
+        <text />
+      </feedback>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>1.2. Uma empresa possui uma dívida pós-fixada ao DI. Se o DI aumentar, o custo da dívida aumentará. Qual posição em DI1 tende a gerar um ganho que compense esse aumento?</text>
+    </name>
+    <questiontext format="html">
+      <text>1.2. Uma empresa possui uma dívida pós-fixada ao DI. Se o DI aumentar, o custo da dívida aumentará. Qual posição em DI1 tende a gerar um ganho que compense esse aumento?</text>
+    </questiontext>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.0000000</penalty>
+    <hidden>0</hidden>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="0" format="html">
+      <text>Comprar DI1.</text>
+      <feedback format="html">
+        <text />
+      </feedback>
+    </answer>
+    <answer fraction="100" format="html">
+      <text>Vender DI1.</text>
+      <feedback format="html">
+        <text />
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>Comprar dólar futuro.</text>
+      <feedback format="html">
+        <text />
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>Vender ações.</text>
+      <feedback format="html">
+        <text />
+      </feedback>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>1.3. Em uma posição comprada em um contrato futuro, o investidor tende a ganhar quando:</text>
+    </name>
+    <questiontext format="html">
+      <text>1.3. Em uma posição comprada em um contrato futuro, o investidor tende a ganhar quando:</text>
+    </questiontext>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.0000000</penalty>
+    <hidden>0</hidden>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="100" format="html">
+      <text>O preço do futuro sobe.</text>
+      <feedback format="html">
+        <text />
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>O preço do futuro cai.</text>
+      <feedback format="html">
+        <text />
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>A margem inicial é reduzida.</text>
+      <feedback format="html">
+        <text />
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>O volume negociado diminui.</text>
+      <feedback format="html">
+        <text />
+      </feedback>
+    </answer>
+  </question>
+  <question type="category">
+    <category>
+      <text>$course$/Quiz 1 - Derivativos e Riscos/Bloco 2 - Futuros, ajuste diário e encerramento</text>
+    </category>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>2.1. Uma característica importante dos contratos futuros negociados em bolsa é:</text>
+    </name>
+    <questiontext format="html">
+      <text>2.1. Uma característica importante dos contratos futuros negociados em bolsa é:</text>
+    </questiontext>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.0000000</penalty>
+    <hidden>0</hidden>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="0" format="html">
+      <text>Cada contrato é negociado com condições totalmente personalizadas.</text>
+      <feedback format="html">
+        <text />
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>A liquidação financeira ocorre apenas no vencimento, sem ajustes intermediários.</text>
+      <feedback format="html">
+        <text />
+      </feedback>
+    </answer>
+    <answer fraction="100" format="html">
+      <text>Há padronização das características contratuais e ajuste diário.</text>
+      <feedback format="html">
+        <text />
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>Não existe exigência de margem.</text>
+      <feedback format="html">
+        <text />
+      </feedback>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>2.2. Para uma posição vendida em um futuro, mantendo a convenção usual de ajuste, uma queda do preço de ajuste tende a produzir:</text>
+    </name>
+    <questiontext format="html">
+      <text>2.2. Para uma posição vendida em um futuro, mantendo a convenção usual de ajuste, uma queda do preço de ajuste tende a produzir:</text>
+    </questiontext>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.0000000</penalty>
+    <hidden>0</hidden>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="0" format="html">
+      <text>Perda no ajuste diário.</text>
+      <feedback format="html">
+        <text />
+      </feedback>
+    </answer>
+    <answer fraction="100" format="html">
+      <text>Ganho no ajuste diário.</text>
+      <feedback format="html">
+        <text />
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>Nenhum efeito financeiro.</text>
+      <feedback format="html">
+        <text />
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>Apenas aumento da margem inicial.</text>
+      <feedback format="html">
+        <text />
+      </feedback>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>2.3. Para encerrar uma posição comprada em um futuro antes do vencimento, o procedimento usual é:</text>
+    </name>
+    <questiontext format="html">
+      <text>2.3. Para encerrar uma posição comprada em um futuro antes do vencimento, o procedimento usual é:</text>
+    </questiontext>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.0000000</penalty>
+    <hidden>0</hidden>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="100" format="html">
+      <text>Abrir uma posição vendida no mesmo contrato.</text>
+      <feedback format="html">
+        <text />
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>Comprar outro contrato com vencimento diferente.</text>
+      <feedback format="html">
+        <text />
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>Cancelar unilateralmente o contrato com a bolsa.</text>
+      <feedback format="html">
+        <text />
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>Transferir o contrato para outro investidor sem nova operação.</text>
+      <feedback format="html">
+        <text />
+      </feedback>
+    </answer>
+  </question>
+  <question type="category">
+    <category>
+      <text>$course$/Quiz 1 - Derivativos e Riscos/Bloco 3 - DI1, PU e taxa de juros</text>
+    </category>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>3.1. No DI1, considerando a relação inversa entre taxa e PU, uma elevação da taxa implícita corresponde, em geral, a:</text>
+    </name>
+    <questiontext format="html">
+      <text>3.1. No DI1, considerando a relação inversa entre taxa e PU, uma elevação da taxa implícita corresponde, em geral, a:</text>
+    </questiontext>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.0000000</penalty>
+    <hidden>0</hidden>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="0" format="html">
+      <text>Elevação do PU.</text>
+      <feedback format="html">
+        <text />
+      </feedback>
+    </answer>
+    <answer fraction="100" format="html">
+      <text>Queda do PU.</text>
+      <feedback format="html">
+        <text />
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>PU constante.</text>
+      <feedback format="html">
+        <text />
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>Mudança apenas do número de contratos.</text>
+      <feedback format="html">
+        <text />
+      </feedback>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>3.2. Se o PU de um DI1 é 99.500 e o valor de referência no vencimento é 100.000, o que esse PU representa, conceitualmente?</text>
+    </name>
+    <questiontext format="html">
+      <text>3.2. Se o PU de um DI1 é 99.500 e o valor de referência no vencimento é 100.000, o que esse PU representa, conceitualmente?</text>
+    </questiontext>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.0000000</penalty>
+    <hidden>0</hidden>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="100" format="html">
+      <text>Um valor presente inferior ao valor de referência no vencimento.</text>
+      <feedback format="html">
+        <text />
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>Uma taxa de juros negativa obrigatoriamente.</text>
+      <feedback format="html">
+        <text />
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>O preço à vista do dólar.</text>
+      <feedback format="html">
+        <text />
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>O valor da margem de garantia.</text>
+      <feedback format="html">
+        <text />
+      </feedback>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>3.3. Uma posição vendida em DI1 é, em termos de exposição à taxa, mais adequada para quem deseja se proteger contra:</text>
+    </name>
+    <questiontext format="html">
+      <text>3.3. Uma posição vendida em DI1 é, em termos de exposição à taxa, mais adequada para quem deseja se proteger contra:</text>
+    </questiontext>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.0000000</penalty>
+    <hidden>0</hidden>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="0" format="html">
+      <text>Queda das taxas de juros.</text>
+      <feedback format="html">
+        <text />
+      </feedback>
+    </answer>
+    <answer fraction="100" format="html">
+      <text>Alta das taxas de juros.</text>
+      <feedback format="html">
+        <text />
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>Queda do dólar exclusivamente.</text>
+      <feedback format="html">
+        <text />
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>Alta das ações exclusivamente.</text>
+      <feedback format="html">
+        <text />
+      </feedback>
+    </answer>
+  </question>
+  <question type="category">
+    <category>
+      <text>$course$/Quiz 1 - Derivativos e Riscos/Bloco 4 - Hedge de taxa de juros com DI1</text>
+    </category>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>4.1. Uma empresa possui uma dívida pós-fixada ao DI. Se o DI subir, sem hedge, o custo financeiro da dívida tende a:</text>
+    </name>
+    <questiontext format="html">
+      <text>4.1. Uma empresa possui uma dívida pós-fixada ao DI. Se o DI subir, sem hedge, o custo financeiro da dívida tende a:</text>
+    </questiontext>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.0000000</penalty>
+    <hidden>0</hidden>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="0" format="html">
+      <text>Cair.</text>
+      <feedback format="html">
+        <text />
+      </feedback>
+    </answer>
+    <answer fraction="100" format="html">
+      <text>Aumentar.</text>
+      <feedback format="html">
+        <text />
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>Permanecer necessariamente igual.</text>
+      <feedback format="html">
+        <text />
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>Tornar-se negativo.</text>
+      <feedback format="html">
+        <text />
+      </feedback>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>4.2. Por que uma empresa com dívida indexada ao DI pode usar uma posição vendida em DI1?</text>
+    </name>
+    <questiontext format="html">
+      <text>4.2. Por que uma empresa com dívida indexada ao DI pode usar uma posição vendida em DI1?</text>
+    </questiontext>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.0000000</penalty>
+    <hidden>0</hidden>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="100" format="html">
+      <text>Porque o ganho no futuro quando o PU cai tende a compensar o aumento do custo da dívida.</text>
+      <feedback format="html">
+        <text />
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>Porque o futuro vendido aumenta diretamente o valor da dívida.</text>
+      <feedback format="html">
+        <text />
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>Porque uma posição vendida sempre gera lucro.</text>
+      <feedback format="html">
+        <text />
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>Porque o DI1 elimina todos os riscos financeiros.</text>
+      <feedback format="html">
+        <text />
+      </feedback>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>4.3. No hedge de uma dívida, aumentar o número de contratos de DI1 tende a:</text>
+    </name>
+    <questiontext format="html">
+      <text>4.3. No hedge de uma dívida, aumentar o número de contratos de DI1 tende a:</text>
+    </questiontext>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.0000000</penalty>
+    <hidden>0</hidden>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="100" format="html">
+      <text>Reduzir a exposição ao aumento do DI, até o limite do dimensionamento escolhido.</text>
+      <feedback format="html">
+        <text />
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>Aumentar necessariamente o risco da dívida.</text>
+      <feedback format="html">
+        <text />
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>Alterar o valor nominal da dívida.</text>
+      <feedback format="html">
+        <text />
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>Eliminar a necessidade de ajuste diário.</text>
+      <feedback format="html">
+        <text />
+      </feedback>
+    </answer>
+  </question>
+  <question type="category">
+    <category>
+      <text>$course$/Quiz 1 - Derivativos e Riscos/Bloco 5 - Câmbio futuro e cupom cambial</text>
+    </category>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>5.1. Na relação simplificada do preço futuro do dólar, mantendo os demais fatores constantes, uma elevação do DI tende a:</text>
+    </name>
+    <questiontext format="html">
+      <text>5.1. Na relação simplificada do preço futuro do dólar, mantendo os demais fatores constantes, uma elevação do DI tende a:</text>
+    </questiontext>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.0000000</penalty>
+    <hidden>0</hidden>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="0" format="html">
+      <text>Reduzir o preço futuro do dólar.</text>
+      <feedback format="html">
+        <text />
+      </feedback>
+    </answer>
+    <answer fraction="100" format="html">
+      <text>Aumentar o preço futuro do dólar.</text>
+      <feedback format="html">
+        <text />
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>Não produzir qualquer efeito.</text>
+      <feedback format="html">
+        <text />
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>Tornar o DDI necessariamente negativo.</text>
+      <feedback format="html">
+        <text />
+      </feedback>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>5.2. Na relação simplificada do preço futuro do dólar, mantendo os demais fatores constantes, uma elevação do cupom cambial (DDI) tende a:</text>
+    </name>
+    <questiontext format="html">
+      <text>5.2. Na relação simplificada do preço futuro do dólar, mantendo os demais fatores constantes, uma elevação do cupom cambial (DDI) tende a:</text>
+    </questiontext>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.0000000</penalty>
+    <hidden>0</hidden>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="0" format="html">
+      <text>Aumentar o preço futuro do dólar.</text>
+      <feedback format="html">
+        <text />
+      </feedback>
+    </answer>
+    <answer fraction="100" format="html">
+      <text>Reduzir o preço futuro do dólar.</text>
+      <feedback format="html">
+        <text />
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>Não alterar o preço futuro.</text>
+      <feedback format="html">
+        <text />
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>Duplicar a PTAX.</text>
+      <feedback format="html">
+        <text />
+      </feedback>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>5.3. O cupom cambial pode ser entendido, de forma simplificada, como uma remuneração em dólar obtida a partir da relação entre:</text>
+    </name>
+    <questiontext format="html">
+      <text>5.3. O cupom cambial pode ser entendido, de forma simplificada, como uma remuneração em dólar obtida a partir da relação entre:</text>
+    </questiontext>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.0000000</penalty>
+    <hidden>0</hidden>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="0" format="html">
+      <text>Apenas inflação e PIB.</text>
+      <feedback format="html">
+        <text />
+      </feedback>
+    </answer>
+    <answer fraction="100" format="html">
+      <text>Taxa de juros em reais e variação cambial.</text>
+      <feedback format="html">
+        <text />
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>Apenas preço das ações e Ibovespa.</text>
+      <feedback format="html">
+        <text />
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>Apenas Selic e volume negociado.</text>
+      <feedback format="html">
+        <text />
+      </feedback>
+    </answer>
+  </question>
+  <question type="category">
+    <category>
+      <text>$course$/Quiz 1 - Derivativos e Riscos/Bloco 6 - CAPM, beta e hedge com WIN</text>
+    </category>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>6.1. No CAPM, o beta de uma carteira mede principalmente:</text>
+    </name>
+    <questiontext format="html">
+      <text>6.1. No CAPM, o beta de uma carteira mede principalmente:</text>
+    </questiontext>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.0000000</penalty>
+    <hidden>0</hidden>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="100" format="html">
+      <text>A exposição da carteira ao fator de mercado.</text>
+      <feedback format="html">
+        <text />
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>O risco idiossincrático de cada ação.</text>
+      <feedback format="html">
+        <text />
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>A liquidez diária da carteira.</text>
+      <feedback format="html">
+        <text />
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>A taxa livre de risco.</text>
+      <feedback format="html">
+        <text />
+      </feedback>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>6.2. Uma carteira com beta 1,20 tende, em relação ao fator de mercado, a:</text>
+    </name>
+    <questiontext format="html">
+      <text>6.2. Uma carteira com beta 1,20 tende, em relação ao fator de mercado, a:</text>
+    </questiontext>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.0000000</penalty>
+    <hidden>0</hidden>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="0" format="html">
+      <text>Variar menos que o mercado em qualquer situação.</text>
+      <feedback format="html">
+        <text />
+      </feedback>
+    </answer>
+    <answer fraction="100" format="html">
+      <text>Ter exposição sistemática maior que uma carteira com beta 1.</text>
+      <feedback format="html">
+        <text />
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>Não possuir risco sistemático.</text>
+      <feedback format="html">
+        <text />
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>Ser perfeitamente descorrelacionada do mercado.</text>
+      <feedback format="html">
+        <text />
+      </feedback>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>6.3. Para reduzir o beta de uma carteira de ações usando futuro de Ibovespa/WIN, a posição mais adequada é, em geral:</text>
+    </name>
+    <questiontext format="html">
+      <text>6.3. Para reduzir o beta de uma carteira de ações usando futuro de Ibovespa/WIN, a posição mais adequada é, em geral:</text>
+    </questiontext>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.0000000</penalty>
+    <hidden>0</hidden>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="0" format="html">
+      <text>Comprada em WIN.</text>
+      <feedback format="html">
+        <text />
+      </feedback>
+    </answer>
+    <answer fraction="100" format="html">
+      <text>Vendida em WIN.</text>
+      <feedback format="html">
+        <text />
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>Comprada em DI1.</text>
+      <feedback format="html">
+        <text />
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>Vendida em dólar à vista.</text>
+      <feedback format="html">
+        <text />
+      </feedback>
+    </answer>
+  </question>
+  <question type="category">
+    <category>
+      <text>$course$/Quiz 1 - Derivativos e Riscos/Bloco 7 - Hedge de mínima variância</text>
+    </category>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>7.1. O hedge de mínima variância procura escolher a posição que:</text>
+    </name>
+    <questiontext format="html">
+      <text>7.1. O hedge de mínima variância procura escolher a posição que:</text>
+    </questiontext>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.0000000</penalty>
+    <hidden>0</hidden>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="0" format="html">
+      <text>Maximiza o retorno esperado.</text>
+      <feedback format="html">
+        <text />
+      </feedback>
+    </answer>
+    <answer fraction="100" format="html">
+      <text>Minimiza a variância do retorno da posição protegida mais o hedge.</text>
+      <feedback format="html">
+        <text />
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>Faz o beta da carteira ser sempre exatamente zero.</text>
+      <feedback format="html">
+        <text />
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>Maximiza a correlação entre ativo e hedge.</text>
+      <feedback format="html">
+        <text />
+      </feedback>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>7.2. Na expressão h* = Cov(R_P) / Var(R_F), o termo Var(R_F) representa:</text>
+    </name>
+    <questiontext format="html">
+      <text>7.2. Na expressão h* = Cov(R_P) / Var(R_F), o termo Var(R_F) representa:</text>
+    </questiontext>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.0000000</penalty>
+    <hidden>0</hidden>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="0" format="html">
+      <text>A covariância entre carteira e futuro.</text>
+      <feedback format="html">
+        <text />
+      </feedback>
+    </answer>
+    <answer fraction="100" format="html">
+      <text>A variância do retorno do futuro usado no hedge.</text>
+      <feedback format="html">
+        <text />
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>A variância da carteira.</text>
+      <feedback format="html">
+        <text />
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>A média do retorno do futuro.</text>
+      <feedback format="html">
+        <text />
+      </feedback>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>7.3. Uma diferença importante entre beta hedge e hedge de mínima variância é que:</text>
+    </name>
+    <questiontext format="html">
+      <text>7.3. Uma diferença importante entre beta hedge e hedge de mínima variância é que:</text>
+    </questiontext>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.0000000</penalty>
+    <hidden>0</hidden>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="100" format="html">
+      <text>O beta hedge se concentra na exposição ao fator mercado, enquanto o hedge de mínima variância usa a relação estatística entre os retornos.</text>
+      <feedback format="html">
+        <text />
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>O beta hedge só pode ser feito com opções.</text>
+      <feedback format="html">
+        <text />
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>O hedge de mínima variância ignora a covariância.</text>
+      <feedback format="html">
+        <text />
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>Os dois métodos são sempre numericamente idênticos.</text>
+      <feedback format="html">
+        <text />
+      </feedback>
+    </answer>
+  </question>
+  <question type="category">
+    <category>
+      <text>$course$/Quiz 1 - Derivativos e Riscos/Bloco 8 - Pairs trading</text>
+    </category>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>8.1. No pairs trading, a ideia central é:</text>
+    </name>
+    <questiontext format="html">
+      <text>8.1. No pairs trading, a ideia central é:</text>
+    </questiontext>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.0000000</penalty>
+    <hidden>0</hidden>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="0" format="html">
+      <text>Prever a direção absoluta do mercado.</text>
+      <feedback format="html">
+        <text />
+      </feedback>
+    </answer>
+    <answer fraction="100" format="html">
+      <text>Explorar uma divergência relativa entre dois ativos que se espera que voltem a convergir.</text>
+      <feedback format="html">
+        <text />
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>Comprar sempre o ativo de maior retorno histórico.</text>
+      <feedback format="html">
+        <text />
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>Eliminar qualquer risco de mercado.</text>
+      <feedback format="html">
+        <text />
+      </feedback>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>8.2. Na construção básica de um spread por distância, normalizar os preços para começar em 1 serve principalmente para:</text>
+    </name>
+    <questiontext format="html">
+      <text>8.2. Na construção básica de um spread por distância, normalizar os preços para começar em 1 serve principalmente para:</text>
+    </questiontext>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.0000000</penalty>
+    <hidden>0</hidden>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="100" format="html">
+      <text>Colocar as séries em uma escala comparável.</text>
+      <feedback format="html">
+        <text />
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>Garantir que elas sejam cointegradas.</text>
+      <feedback format="html">
+        <text />
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>Eliminar o risco de liquidez.</text>
+      <feedback format="html">
+        <text />
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>Calcular diretamente o beta do mercado.</text>
+      <feedback format="html">
+        <text />
+      </feedback>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>8.3. Se o spread S_t = P_X^N - P_Y^N está muito acima de sua média, uma regra simples de pairs trading pode indicar:</text>
+    </name>
+    <questiontext format="html">
+      <text>8.3. Se o spread S_t = P_X^N - P_Y^N está muito acima de sua média, uma regra simples de pairs trading pode indicar:</text>
+    </questiontext>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.0000000</penalty>
+    <hidden>0</hidden>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="0" format="html">
+      <text>Long X e short Y.</text>
+      <feedback format="html">
+        <text />
+      </feedback>
+    </answer>
+    <answer fraction="100" format="html">
+      <text>Short X e long Y.</text>
+      <feedback format="html">
+        <text />
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>Long X e long Y.</text>
+      <feedback format="html">
+        <text />
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>Short X e short Y.</text>
+      <feedback format="html">
+        <text />
+      </feedback>
+    </answer>
+  </question>
+  <question type="category">
+    <category>
+      <text>$course$/Quiz 1 - Derivativos e Riscos/Bloco 9 - Cointegração, copulas e riscos do pairs trading</text>
+    </category>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>9.1. Uma limitação importante de selecionar pares apenas pela proximidade histórica das trajetórias é que:</text>
+    </name>
+    <questiontext format="html">
+      <text>9.1. Uma limitação importante de selecionar pares apenas pela proximidade histórica das trajetórias é que:</text>
+    </questiontext>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.0000000</penalty>
+    <hidden>0</hidden>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="100" format="html">
+      <text>Proximidade não garante que exista uma relação de equilíbrio de longo prazo.</text>
+      <feedback format="html">
+        <text />
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>Preços próximos necessariamente têm correlação zero.</text>
+      <feedback format="html">
+        <text />
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>A distância SSD sempre identifica a relação causal.</text>
+      <feedback format="html">
+        <text />
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>A proximidade elimina custos de transação.</text>
+      <feedback format="html">
+        <text />
+      </feedback>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>9.2. A principal contribuição da cointegração para pairs trading é verificar se:</text>
+    </name>
+    <questiontext format="html">
+      <text>9.2. A principal contribuição da cointegração para pairs trading é verificar se:</text>
+    </questiontext>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.0000000</penalty>
+    <hidden>0</hidden>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="100" format="html">
+      <text>Uma combinação dos preços pode apresentar comportamento estacionário, associado a uma relação de longo prazo.</text>
+      <feedback format="html">
+        <text />
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>Os dois ativos têm exatamente o mesmo preço.</text>
+      <feedback format="html">
+        <text />
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>Os retornos dos ativos são sempre positivos.</text>
+      <feedback format="html">
+        <text />
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>A correlação contemporânea é igual a 1.</text>
+      <feedback format="html">
+        <text />
+      </feedback>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>9.3. Uma copula é útil no estudo de pares porque permite modelar:</text>
+    </name>
+    <questiontext format="html">
+      <text>9.3. Uma copula é útil no estudo de pares porque permite modelar:</text>
+    </questiontext>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.0000000</penalty>
+    <hidden>0</hidden>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="0" format="html">
+      <text>Somente as médias dos preços.</text>
+      <feedback format="html">
+        <text />
+      </feedback>
+    </answer>
+    <answer fraction="100" format="html">
+      <text>A estrutura de dependência entre variáveis, inclusive características não lineares e de cauda.</text>
+      <feedback format="html">
+        <text />
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>Apenas o risco específico de cada empresa.</text>
+      <feedback format="html">
+        <text />
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>Somente a taxa livre de risco.</text>
+      <feedback format="html">
+        <text />
+      </feedback>
+    </answer>
+  </question>
+</quiz>

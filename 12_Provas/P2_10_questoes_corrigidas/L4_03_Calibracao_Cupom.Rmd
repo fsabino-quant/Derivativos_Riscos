@@ -1,0 +1,88 @@
+
+```{r data_generation, echo = FALSE, results = "hide"}
+library(exams)
+
+# Parâmetros aleatórios
+S <- sample(c(4.80, 4.90, 5.00, 5.10), 1)
+Fu <- round(S * sample(c(1.015, 1.02, 1.025, 1.03), 1), 3)
+DI <- sample(c(0.08, 0.10, 0.12, 0.14), 1)
+DU <- sample(c(126, 189, 252), 1)
+DC <- sample(c(180, 270, 360), 1)
+
+# Fator de capitalização da taxa DI
+fdi <- (1 + DI)^(DU / 252)
+
+# Calibração do cupom cambial
+cupom <- ((fdi / (Fu / S)) - 1) * 360 / DC
+
+# Resposta em percentual
+resposta <- 100 * cupom
+
+# Tolerância em pontos percentuais
+tolerancia <- 0.01
+```
+
+Question
+========
+
+Um swap tem câmbio futuro
+
+$$
+F = `r sprintf("%.3f", Fu)`
+$$
+
+spot
+
+$$
+S = `r sprintf("%.2f", S)`
+$$
+
+taxa DI anual
+
+$$
+DI = `r sprintf("%.2f", DI*100)`\%
+$$
+
+$DU = `r DU`$ dias úteis e $DC = `r DC`$ dias corridos.
+
+Determine o cupom cambial anual $c$ que iguala as duas pontas, utilizando base 360 para o cupom cambial e 252 para a taxa DI.
+
+Informe o resultado em percentual.
+
+Solution
+========
+
+Igualando as pontas por unidade de nocional:
+
+$$
+\frac FS\left(1+c\frac{DC}{360}\right)-1
+=
+(1+DI)^{DU/252}-1.
+$$
+
+Isolando o cupom cambial:
+
+$$
+\frac FS\left(1+c\frac{DC}{360}\right)
+=
+(1+DI)^{DU/252}.
+$$
+
+Portanto,
+
+$$
+c=
+\left[
+\frac{(1+DI)^{DU/252}}{F/S}-1
+\right]\frac{360}{DC}.
+$$
+
+O resultado dessa expressão está em taxa decimal. Para apresentar em percentual, multiplicamos por 100.
+
+Meta-information
+================
+exname: L4_03_Calibracao_Cupom
+extype: num
+exsolution: `r sprintf("%.6f", resposta)`
+expoints: 1
+extol: 0.01

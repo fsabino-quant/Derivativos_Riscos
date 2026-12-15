@@ -1,0 +1,735 @@
+---
+title: "Capítulo 2 - Contratos a termo, arbitragem e formação do preço a termo"
+author: "Fernando A. Boeira Sabino"
+format:
+  html:
+    toc: true
+    toc-depth: 2
+    number-sections: true
+    theme: cosmo
+    code-copy: true
+    smooth-scroll: true
+    
+  pdf:
+    toc: true
+    number-sections: false
+---
+
+# Por que negociar hoje algo que será entregue no futuro?
+
+::: {.callout-important}
+## Pergunta da aula
+
+**Por que duas empresas assinariam hoje um contrato para comprar ou vender um ativo apenas daqui a alguns meses?**
+:::
+
+Na aula anterior vimos que empresas e investidores estão expostos a diferentes tipos de risco e que os derivativos podem ser utilizados para administrar parte desses riscos.
+
+Agora vamos estudar um dos contratos derivativos mais simples: o **contrato a termo**, ou *forward*.
+
+Duas partes podem concordar **hoje** com uma transação que será realizada **no futuro**, estabelecendo antecipadamente as condições dessa transação.
+
+# Um exemplo simples
+
+Imagine novamente uma empresa brasileira exportadora.
+
+Hoje, ela sabe que receberá:
+
+$$
+US\$50\text{ milhões}
+$$
+
+daqui a seis meses.
+
+A empresa, porém, não sabe quanto esses dólares valerão em reais naquele momento.
+
+Se o dólar estiver mais baixo no vencimento, a receita da empresa em reais será menor.
+
+A empresa poderia simplesmente esperar seis meses e aceitar a cotação que prevalecer no mercado.
+
+Mas existe outra possibilidade.
+
+Ela poderia negociar **hoje** um contrato estabelecendo a taxa de câmbio pela qual os dólares serão vendidos no futuro.
+
+Esse é o princípio de um contrato a termo.
+
+# O que é um contrato a termo?
+
+Um **contrato a termo** é um acordo entre duas partes para comprar ou vender determinado ativo em uma data futura, por um preço estabelecido no momento da contratação.
+
+O contrato especifica, entre outras características:
+
+- o ativo que será negociado;
+- a quantidade do ativo;
+- a data de vencimento;
+- o preço acordado;
+- as condições de liquidação.
+
+As duas partes assumem posições opostas.
+
+O comprador assume uma posição **comprada (*long*)**.
+
+O vendedor assume uma posição **vendida (*short*)**.
+
+## A estrutura básica
+
+         HOJE                              VENCIMENTO
+           │                                    │
+           │                                    │
+           │────── CONTRATO A TERMO ──────────>│
+           │                                    │
+    As partes combinam:                  O contrato é liquidado:
+    • ativo                              • conforme as condições
+    • quantidade                           estabelecidas no contrato
+    • preço                              • liquidação física ou financeira
+    • vencimento
+
+
+Hoje, as partes estabelecem as condições da transação.
+
+No vencimento, a operação é liquidada de acordo com o contrato.
+
+    COMPRADOR (LONG)                  VENDEDOR (SHORT)
+    obrigação de comprar              obrigação de vender
+
+# Comprador e vendedor
+
+Considere um contrato a termo sobre uma ação.
+
+O comprador concorda hoje em **comprar** a ação no vencimento pelo preço estabelecido no contrato.
+
+O vendedor concorda hoje em **vender** a ação no vencimento pelo mesmo preço.
+
+Se o preço acordado for:
+
+$F_0=R\$40$
+
+o comprador assume a obrigação de comprar o ativo por R\$ 40 no vencimento.
+
+O vendedor assume a obrigação de vender o ativo pelo mesmo preço.
+
+::: {.callout-note}
+### Uma diferença importante em relação às opções
+
+No contrato a termo, **as duas partes assumem uma obrigação**.
+
+Nas opções, que estudaremos posteriormente, uma das partes adquire um **direito**, enquanto a outra assume uma obrigação.
+:::
+
+# O preço é definido hoje, mas a transação ocorre no futuro
+
+Essa é uma característica fundamental do contrato.
+
+Imagine:
+
+$$
+t=0
+$$
+
+como o momento atual e
+
+$$
+t=T
+$$
+
+como a data de vencimento.
+
+```text
+Hoje (t = 0)                         Vencimento (t = T)
+     |                                       |
+     |---- negociação do contrato ---------->|
+     |                                       |
+     |                               liquidação
+     |                               da operação
+```
+
+O preço acordado hoje é chamado de **preço a termo** (*forward price*).
+
+Vamos representá-lo por:
+
+$F_0.$
+
+O índice \(0\) indica que estamos avaliando o contrato hoje.
+
+# Mas qual deveria ser o preço a termo?
+
+Suponha que uma ação esteja sendo negociada hoje por:
+
+$S_0=R\$40.$
+
+
+Queremos negociar um contrato a termo com vencimento daqui a três meses.
+
+Qual deveria ser o preço a termo $F_0$?
+
+Uma resposta possível seria:
+
+> "O preço a termo deve refletir aquilo que o mercado espera que a ação valha daqui a três meses."
+
+Essa interpretação, porém, não explica como o preço a termo é determinado.
+
+Em condições de **não arbitragem**, podemos determinar o preço a termo a partir do preço à vista do ativo e do custo de carregá-lo até o vencimento.
+
+No caso mais simples, em que o ativo não gera renda durante o período e podemos financiar a compra à taxa $r$:
+
+$F_0=S_0(1+r)^T.$
+
+A ideia central desta aula será entender **por que essa relação deve prevalecer em um mercado sem oportunidades de arbitragem**.
+
+# O conceito de arbitragem
+
+Antes de determinar o preço a termo, precisamos entender o conceito de **arbitragem**.
+
+Arbitragem consiste em explorar uma inconsistência de preços para obter um ganho sem assumir risco de mercado, dadas as hipóteses do modelo.
+
+A ideia básica é simples:
+
+> **Se duas estratégias produzem exatamente o mesmo resultado futuro, elas não podem ter custos diferentes hoje.**
+
+Se tivessem, seria possível comprar a estratégia mais barata e vender a mais cara.
+
+Essa diferença de preços criaria uma oportunidade de arbitragem.
+
+::: {.callout-important}
+## Princípio da não arbitragem
+
+**Dois investimentos que geram os mesmos fluxos de caixa futuros devem ter o mesmo preço hoje.**
+
+Caso contrário, existe uma oportunidade de arbitragem.
+:::
+
+Essa ideia será importante ao longo da disciplina.
+
+Ela aparecerá novamente quando estudarmos:
+
+- contratos futuros;
+- opções;
+- swaps;
+- estrutura a termo das taxas de juros;
+- modelos de precificação.
+
+
+![Arbitragem: cenários de preço a termo](imagens/arbitragem_cenarios_preco_termo.png){#fig-arbitragem width=90%}
+
+
+# Um exemplo de arbitragem na figura
+
+Considere novamente uma ação cujo preço à vista seja:
+
+$S_0=R\$40.$
+
+Suponha:
+
+$r=5\%$ a.a.
+
+e
+
+$T=3$ meses = 0,25 ano.
+
+Suponha ainda que o mercado esteja oferecendo um contrato a termo para comprar a ação por:
+
+$F_0=R\$43.$
+
+A pergunta é:
+
+> **Existe uma oportunidade de arbitragem?**
+
+Sim.
+
+# Estratégia de *cash-and-carry*
+
+Se o preço a termo estiver excessivamente alto, podemos construir uma estratégia de **cash-and-carry**.
+
+A ideia é:
+
+1. tomar dinheiro emprestado hoje;
+2. comprar o ativo à vista;
+3. vender o ativo a termo;
+4. manter o ativo até o vencimento;
+5. entregar o ativo pelo preço estabelecido no contrato;
+6. quitar o empréstimo.
+
+O ponto fundamental é que a estratégia transforma uma diferença de preços em um lucro sem risco de mercado, sob as hipóteses do modelo.
+
+## Hoje
+
+Precisamos de $R\$40$ para comprar a ação.
+
+Tomamos esse valor emprestado à taxa livre de risco.
+
+Então:
+
+Empréstimo=$R\$40$.
+
+Compramos a ação por:
+
+$R\$40.$
+
+Simultaneamente, vendemos um contrato a termo com preço:
+
+$F_0=43.$
+
+## No vencimento
+
+Depois de três meses, entregamos a ação ao comprador do contrato a termo e recebemos:
+
+R\$43.
+
+O empréstimo, entretanto, terá crescido para:
+
+$40(1+0,05)^{0,25}\approx 40,49.$
+
+O lucro da estratégia será aproximadamente:
+
+$43-40,49=2,51.$
+
+::: {.callout-tip}
+### O que aconteceu?
+
+Não precisamos prever o preço da ação no vencimento.
+
+Compramos a ação hoje e já estabelecemos o preço pelo qual ela será vendida no futuro.
+
+O lucro decorre da diferença entre o preço a termo observado e o custo de carregar o ativo até o vencimento.
+:::
+
+# O preço a termo e a condição de não arbitragem
+
+Considere novamente o preço a termo de um ativo que não gera renda durante o período.
+
+Se
+
+$$
+F_0>S_0(1+r)^T,
+$$
+
+o contrato a termo está relativamente caro. Nesse caso, podemos comprar o ativo hoje e financiar a sua aquisição até o vencimento, enquanto vendemos o contrato a termo. Essa estratégia, conhecida como *cash-and-carry*, gera um lucro certo, sob as hipóteses do modelo.
+
+Portanto, em um mercado sem oportunidades de arbitragem, não podemos ter:
+
+$$
+F_0>S_0(1+r)^T.
+$$
+
+Isso implica:
+
+$$
+F_0\leq S_0(1+r)^T.
+$$
+
+A desigualdade também não pode ser estrita.
+
+Se
+
+$$
+F_0<S_0(1+r)^T,
+$$
+
+o contrato a termo está relativamente barato. Nesse caso, a estratégia inversa, conhecida como *reverse cash-and-carry*, pode gerar uma oportunidade de arbitragem. Ela será apresentada em seguida.
+
+Assim, em um mercado sem oportunidades de arbitragem, o preço a termo não pode ser nem maior nem menor que o custo de adquirir e carregar o ativo até o vencimento.
+
+Em condições ideais, sem custos de transação e sem outras fricções, temos:
+
+$$
+\boxed{F_0=S_0(1+r)^T}
+$$
+
+Essa é a **relação de não arbitragem** para o caso de um ativo que não gera renda durante o período.
+
+![Formação do preço a termo](imagens/formacao_preco_termo.png){#fig-preco-termo width=90%}
+
+
+
+
+# Estratégia de *reverse cash-and-carry*
+
+Quando o preço a termo está abaixo do preço de não arbitragem, podemos realizar a estratégia inversa.
+
+
+A estratégia consiste em:
+
+1. vender o ativo a descoberto;
+2. aplicar o dinheiro recebido;
+3. comprar o ativo no vencimento pelo preço a termo;
+4. devolver o ativo tomado emprestado.
+
+## Hoje
+
+$$
+\text{Venda da ação}=R\$40.
+$$
+
+Aplicamos os R\$40 à taxa livre de risco.
+
+## No vencimento
+
+A aplicação terá valor de aproximadamente:
+
+$$
+40(1,05)^{0,25}\approx R\$40,49.
+$$
+
+Compramos a ação pelo preço contratado de:
+
+$$
+R\$38.
+$$
+
+Devolvemos a ação ao proprietário original.
+
+O resultado, antes de custos de transação e outras fricções, é aproximadamente:
+
+$$
+40,49-38=2,49.
+$$
+
+::: {.callout-note}
+### Uma ressalva importante
+
+A estratégia de *reverse cash-and-carry* pressupõe que seja possível vender o ativo a descoberto e que os custos associados a essa operação sejam suficientemente baixos.
+
+Na prática, custos de financiamento, aluguel do ativo, impostos e outras fricções podem alterar a relação de arbitragem.
+:::
+
+# Intuição econômica da fórmula
+
+A relação
+
+$$
+F_0=S_0(1+r)^T
+$$
+
+pode ser entendida de forma simples.
+
+Para possuir o ativo daqui a \(T\) anos, temos duas alternativas.
+
+## Estratégia A - comprar o ativo hoje
+
+Pagamos:
+
+$$
+S_0
+$$
+
+hoje e carregamos o ativo até o vencimento.
+
+O custo de financiar essa compra será:
+
+$$
+S_0(1+r)^T.
+$$
+
+## Estratégia B - contratar hoje uma compra futura
+
+Em vez de comprar o ativo hoje, podemos contratar a sua compra para o vencimento por:
+
+$$
+F_0.
+$$
+
+Se as duas estratégias produzem o mesmo resultado no vencimento, os seus custos devem ser iguais.
+
+Logo:
+
+$$
+F_0=S_0(1+r)^T.
+$$
+
+# Um cuidado com a interpretação
+
+É tentador pensar:
+
+> "Se o preço a termo é R\$ 40,49, o mercado está dizendo que a ação valerá R\$ 40,49 daqui a três meses."
+
+Não necessariamente.
+
+O valor:
+
+$$
+R\$40,49
+$$
+
+é o custo de adquirir hoje o ativo e carregá-lo até o vencimento, nas condições consideradas.
+
+O preço efetivamente observado da ação daqui a três meses poderá ser:
+
+- maior;
+- menor;
+- ou exatamente igual a esse valor.
+
+O preço a termo e o preço efetivamente observado no futuro são conceitos diferentes.
+
+# Ativos que geram renda
+
+Até agora fizemos uma hipótese simplificadora:
+
+> **o ativo não gera renda durante o período.**
+
+Mas algumas aplicações financeiras geram fluxos de caixa.
+
+Uma ação, por exemplo, pode pagar dividendos.
+
+Nesse caso, quem compra a ação hoje recebe esses dividendos durante o período.
+
+Quem compra o contrato a termo não recebe o dividendo antes do vencimento.
+
+Portanto, as duas estratégias não são mais economicamente equivalentes sem algum ajuste.
+
+## Exemplo conceitual
+
+Suponha que uma ação custe:
+
+$$
+S_0=R\$40
+$$
+
+e que o proprietário receba um dividendo de R\$ 1 antes do vencimento.
+
+Quem compra a ação hoje recebe esse R\$ 1.
+
+Quem compra o contrato a termo não recebe o dividendo antes do vencimento.
+
+Portanto, a renda do ativo reduz o custo líquido de carregá-lo.
+
+# Preço a termo com renda conhecida
+
+Se $I_0$ representa o valor presente da renda recebida durante o período, a relação de não arbitragem pode ser escrita como:
+
+$$
+\boxed{
+F_0=(S_0-I_0)(1+r)^T
+}
+$$
+
+A lógica permanece exatamente a mesma.
+
+O que muda é o custo líquido de carregar o ativo.
+
+# O conceito de custo de carregamento
+
+A relação entre preço à vista e preço a termo pode ser entendida por meio do **custo de carregamento** (*cost of carry*).
+
+Para manter um ativo até o vencimento, podemos incorrer em custos como:
+
+- financiamento;
+- armazenamento;
+- seguro;
+- outros custos associados à posse do ativo.
+
+Também podemos receber benefícios ou rendimentos:
+
+- dividendos;
+- juros;
+- outras receitas.
+
+Assim, de maneira geral:
+
+> **O preço a termo reflete o custo líquido de carregar o ativo até o vencimento.**
+
+Essa ideia será aprofundada quando estudarmos diferentes classes de ativos.
+
+# Forward e futuro são a mesma coisa?
+
+Não exatamente.
+
+Os contratos a termo e os contratos futuros possuem uma característica econômica fundamental em comum:
+
+> ambos estabelecem condições para uma transação que será liquidada no futuro.
+
+Mas existem diferenças importantes na forma como são negociados e organizados.
+
+| Característica | Contrato a termo (*forward*) | Contrato futuro |
+|:--|:--|:--|
+| Mercado | Balcão (OTC) | Bolsa |
+| Padronização | Customizado | Padronizado |
+| Quantidade | Definida pelas partes | Padronizada |
+| Vencimento | Definido pelas partes | Padronizado |
+| Contraparte | A outra parte do contrato | Câmara de compensação |
+| Garantias | Definidas contratualmente | Margem e mecanismos da bolsa |
+| Ajuste | Normalmente no vencimento | Ajustes diários |
+| Liquidação | Física ou financeira | Física ou financeira, conforme o contrato |
+| Flexibilidade | Maior | Menor |
+| Risco de contraparte | Mais relevante | Reduzido pela câmara de compensação |
+
+::: {.callout-note}
+### Uma distinção importante
+
+**Forward e futuro têm a mesma lógica econômica básica, mas são instrumentos institucionalmente diferentes.**
+
+O *forward* é normalmente um contrato privado, negociado no mercado de balcão e customizado de acordo com as necessidades das partes.
+
+O contrato futuro é padronizado e negociado em bolsa, com mecanismos de margem, ajustes e uma câmara de compensação que reduz o risco de contraparte.
+:::
+
+Os contratos futuros serão estudados com mais profundidade em uma aula posterior.
+
+# Liquidação dos contratos
+
+Um contrato derivativo pode ser liquidado de diferentes formas.
+
+## Liquidação física
+
+Na liquidação física, o ativo objeto do contrato é efetivamente entregue.
+
+Por exemplo, em um contrato sobre uma commodity, o vendedor entrega a quantidade especificada no contrato e o comprador realiza o pagamento correspondente.
+
+## Liquidação financeira
+
+Na liquidação financeira, não ocorre a entrega do ativo.
+
+As partes liquidam financeiramente a diferença entre o preço estabelecido no contrato e o preço de referência observado no vencimento.
+
+Por exemplo, se o preço contratado for R\$ 40 e o preço de referência no vencimento for R\$ 43, a diferença será de:
+
+$$
+43-40=R\$3
+$$
+
+por unidade do ativo, conforme a posição assumida no contrato.
+
+::: {.callout-note}
+### Atenção
+
+A forma de liquidação não é o que distingue um contrato a termo de um contrato futuro.
+
+Tanto contratos a termo quanto contratos futuros podem prever liquidação física ou financeira, dependendo das características do contrato.
+:::
+
+# Voltando à empresa exportadora
+
+Podemos agora retornar ao problema apresentado no início da aula.
+
+A empresa brasileira sabe que receberá:
+
+$$
+US\$50\text{ milhões}
+$$
+
+daqui a seis meses.
+
+O seu problema é a incerteza quanto ao valor em reais desse recebimento.
+
+Uma possibilidade é celebrar um contrato a termo de câmbio.
+
+Nesse caso, a empresa pode estabelecer hoje uma taxa para a conversão futura dos dólares em reais.
+
+Ela abre mão de parte do potencial de ganho caso o dólar suba, mas reduz a sua exposição caso o dólar caia.
+
+Essa é a lógica econômica do **hedge cambial**.
+
+Na próxima etapa do curso veremos como contratos futuros podem ser utilizados para realizar esse tipo de proteção em mercados organizados.
+
+# Visão geral da aula
+
+```text
+Problema econômico
+        ↓
+Existe uma transação futura
+        ↓
+As partes podem contratar hoje
+        ↓
+Contrato a termo
+        ↓
+Qual deveria ser o preço?
+        ↓
+Princípio da não arbitragem
+        ↓
+Cash-and-carry / Reverse cash-and-carry
+        ↓
+Preço de não arbitragem
+        ↓
+F₀ = S₀(1+r)ᵀ
+        ↓
+Aplicações com renda e custos de carregamento
+```
+
+# Para pensar
+
+::: {.callout-tip}
+## Pergunta
+
+Uma ação custa R\$ 100 hoje.
+
+A taxa livre de risco é de 10% ao ano e o vencimento do contrato a termo ocorre daqui a um ano.
+
+Não há dividendos.
+
+**Qual deveria ser, aproximadamente, o preço a termo?**
+
+Antes de fazer a conta, tente explicar economicamente por que esse deveria ser o preço.
+:::
+
+# Exercício
+
+Considere:
+
+$$
+S_0=R\$100
+$$
+
+$$
+r=10\%\text{ a.a.}
+$$
+
+$$
+T=1.
+$$
+
+Suponha que o ativo não pague renda.
+
+## a)
+
+Calcule o preço a termo de não arbitragem.
+
+## b)
+
+Suponha que o mercado esteja negociando o contrato a termo por R\$ 120.
+
+Existe uma oportunidade de arbitragem?
+
+## c)
+
+Descreva, sem utilizar fórmulas, a estratégia que poderia ser utilizada para explorar essa oportunidade.
+
+## d)
+
+Agora suponha que o contrato esteja sendo negociado por R\$ 90.
+
+Qual seria a estratégia de arbitragem?
+
+# Resumo
+
+Neste capítulo aprendemos que:
+
+- um contrato a termo estabelece hoje as condições para uma transação futura;
+- o comprador assume uma posição *long* e o vendedor uma posição *short*;
+- arbitragem consiste em explorar inconsistências de preços para obter ganhos sem exposição ao risco de mercado, nas condições do modelo;
+- a estratégia *cash-and-carry* pode ser utilizada quando o preço a termo está excessivamente alto;
+- a estratégia *reverse cash-and-carry* pode ser utilizada quando o preço a termo está excessivamente baixo;
+- para um ativo sem renda, em um mercado sem oportunidade de arbitragem,
+
+$$
+\boxed{F_0=S_0(1+r)^T};
+$$
+
+- quando o ativo gera renda, a relação precisa ser ajustada;
+- o preço a termo não deve ser confundido com uma previsão do preço futuro do ativo;
+- a relação entre preço à vista, custo de carregamento e preço a termo é uma das aplicações fundamentais do princípio de não arbitragem;
+- contratos a termo e contratos futuros possuem a mesma lógica econômica básica, mas diferem em sua organização institucional, padronização e mecanismos de liquidação.
+
+::: {.callout-important}
+## Ideia central
+
+**O preço a termo não precisa ser previsto. Ele pode ser determinado pela lógica de não arbitragem.**
+
+Essa ideia será fundamental para o estudo dos demais derivativos.
+:::
+
+# Próximo capítulo
+
+No próximo capítulo responderemos à seguinte pergunta:
+
+> **Como uma empresa ou investidor pode utilizar contratos futuros para reduzir a sua exposição a riscos de mercado?**
+
+Isso nos levará ao estudo dos **mercados futuros e das estratégias de hedge**.

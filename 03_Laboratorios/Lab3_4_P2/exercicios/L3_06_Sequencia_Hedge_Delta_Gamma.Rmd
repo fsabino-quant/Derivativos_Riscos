@@ -1,0 +1,74 @@
+
+```{r data_generation, echo = FALSE, results = "hide"}
+library(exams)
+
+banco_itens <- c(
+  "O ativo-objeto pode ser usado para ajustar o Delta agregado.",
+  "Uma posição no ativo-objeto, isoladamente, não neutraliza Gamma.",
+  "Uma opção adicional pode ser escolhida para ajustar Gamma.",
+  "A opção usada para ajustar Gamma também altera o Delta da carteira.",
+  "Após ajustar Gamma com uma opção, pode ser necessário reajustar Delta.",
+  "O hedge Delta-Gamma exige uma opção adicional e o ativo-objeto para neutralizar simultaneamente Delta e Gamma.",
+  "Comprar ou vender o ativo-objeto altera o Gamma da carteira.",
+  "Uma opção adicional altera o Gamma, mas nunca altera o Delta.",
+  "Neutralizar Delta garante que Gamma também seja zero.",
+  "O Delta-Gamma hedge pode ser feito sempre apenas com o ativo-objeto.",
+  "Ao ajustar Gamma se torna desnecessário recalcular o Delta.",
+  "Uma posição comprada no ativo-objeto apresenta Vega positivo, enquanto uma posição vendida apresenta Vega negativo."
+)
+
+banco_gabarito <- c(
+  TRUE, TRUE, TRUE, TRUE, TRUE, TRUE,
+  FALSE, FALSE, FALSE, FALSE, FALSE, FALSE
+)
+
+idx <- sample(seq_along(banco_itens), size = 6, replace = FALSE)
+
+itens <- banco_itens[idx]
+gabarito <- banco_gabarito[idx]
+
+exsolution <- paste(as.integer(gabarito), collapse = "")
+```
+
+Question
+========
+
+Julgue as afirmações sobre a sequência de um hedge Delta-Gamma.
+
+A quantidade de afirmações verdadeiras é aleatória, podendo variar entre zero e seis. Foram programadas seis afirmações verdadeiras e seis falsas, das quais seis são sorteadas.
+
+Marque todas as afirmações que considerar verdadeiras.
+
+```{r, echo=FALSE, results="asis"}
+answerlist(itens, markup = "markdown")
+```
+
+Solution
+========
+
+As classificações abaixo seguem a mesma ordem das afirmações apresentadas no enunciado.
+
+```{r, echo=FALSE, results="asis"}
+answerlist(
+  ifelse(gabarito, "Verdadeira", "Falsa"),
+  markup = "markdown"
+)
+```
+
+O hedge Delta-Gamma envolve duas etapas.
+
+Primeiro, utiliza-se uma opção adicional para neutralizar o Gamma da carteira. Entretanto, essa opção também altera o Delta agregado.
+
+Em seguida, utiliza-se o ativo-objeto para ajustar o Delta novamente. Como o ativo-objeto apresenta Gamma igual a zero, esse ajuste não altera o Gamma previamente neutralizado.
+
+Portanto, a estratégia exige recalcular o Delta após o ajuste do Gamma.
+
+Uma posição comprada ou vendida no ativo-objeto altera o Delta da carteira, mas não modifica seu Gamma nem seu Vega.
+
+Meta-information
+================
+exname: L3_06_Sequencia_Hedge_Delta_Gamma
+extype: mchoice
+exsolution: `r exsolution`
+expoints: 1
+exshuffle: TRUE

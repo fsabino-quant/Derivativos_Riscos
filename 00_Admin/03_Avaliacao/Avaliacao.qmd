@@ -1,7 +1,7 @@
 ---
 title: "Critérios de Avaliação da Disciplina"
 author: "Fernando A. Boeira Sabino"
-date: last-modified
+# date: last-modified
 
 format:
   html:

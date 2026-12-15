@@ -1,7 +1,7 @@
 ---
 title: "Bem-vindo"
 author: "Fernando A. Boeira Sabino"
-date: last-modified
+# date: last-modified
 
 format:
   html:
@@ -172,20 +172,20 @@ Entretanto, espera-se que todas as respostas entregues reflitam a compreensão d
 
 2.  Explore o site da B3 e escolha um contrato derivativo.
 
-3.  Responda ao diagnóstico inicial disponível no Moodle.
+<!-- 3.  Responda ao diagnóstico inicial disponível no Moodle. -->
 
-4.  Traga um notebook para as aulas sempre que possível.
+3.  Traga um notebook para as aulas sempre que possível.
 :::
 
-::: callout-note
-## Diagnóstico Inicial
+<!-- ::: callout-note -->
+<!-- ## Diagnóstico Inicial -->
 
-Durante a primeira semana você responderá a um breve questionário no Moodle.
+<!-- Durante a primeira semana você responderá a um breve questionário no Moodle. -->
 
-Ele não vale nota.
+<!-- Ele não vale nota. -->
 
-O objetivo é apenas conhecer a turma e acompanhar como a compreensão sobre derivativos evolui ao longo do semestre.
-:::
+<!-- O objetivo é apenas conhecer a turma e acompanhar como a compreensão sobre derivativos evolui ao longo do semestre. -->
+<!-- ::: -->
 
 ------------------------------------------------------------------------
 

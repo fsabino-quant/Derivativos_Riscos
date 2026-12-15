@@ -1,0 +1,1860 @@
+---
+title: "Mercados de previsão e precificação de eventos"
+subtitle: "Derivativos e Riscos"
+format:
+  html:
+    toc: true
+    number-sections: true
+  pdf:
+    toc: true
+    number-sections: true
+---
+
+# Objetivos da aula
+
+Ao final da aula, o estudante deverá ser capaz de:
+
+- distinguir **pesquisa eleitoral**, **agregador de pesquisas** e **mercado de previsão**;
+- interpretar o preço de um contrato binário como uma **probabilidade implícita de mercado**, com as devidas ressalvas;
+- relacionar um contrato de evento com o payoff de uma **opção digital** (uma opção cujo pagamento no vencimento é essencialmente tudo ou nada);
+- recuperar a lógica de **não arbitragem**, **probabilidade neutra ao risco** e **valor presente**;
+- entender como a árvore binomial estudada anteriormente aparece como uma ponte para a precificação de eventos;
+- discutir risco de modelo, liquidez, spread, custos e regras de liquidação;
+- comparar uma estimativa estatística com um preço de mercado (probabilidade implícita) sem assumir previamente que uma delas é "a correta".
+
+> **Ideia central**
+>
+> Até agora, usamos derivativos para transformar expectativas sobre preços de ativos em contratos com payoffs definidos.
+>
+> Hoje vamos fazer o movimento inverso: partir de um **evento futuro** e perguntar como ele pode ser transformado em um contrato cujo preço incorpora informação sobre a probabilidade desse evento.
+
+$$
+\boxed{
+\text{pesquisas}
+\;\longrightarrow\;
+\text{agregador}
+\;\longrightarrow\;
+\text{probabilidade}
+\;\longrightarrow\;
+\text{preço de mercado}
+}
+$$
+$$
+\boxed{
+\;\longrightarrow\;
+\text{payoff contingente}
+}
+$$
+
+# Da estrutura a termo aos contratos de evento
+
+Antes de entrar nas eleições, vale recuperar a sequência que já construímos na disciplina.
+
+Nos **contratos a termo e futuros**, o payoff depende da diferença entre o preço futuro do ativo e o preço contratado.
+
+Para uma posição comprada em um contrato a termo com preço $K$:
+
+$$
+\Pi_T=S_T-K.
+$$
+
+Para uma posição vendida:
+
+$$
+\Pi_T=K-S_T.
+$$
+
+Temos, portanto, um payoff **linear** no estado futuro $S_T$.
+
+Nas opções, vimos que o payoff deixa de ser linear.
+
+Para uma call:
+
+$$
+C_T=\max(S_T-K,0).
+$$
+
+Para uma put:
+
+$$
+P_T=\max(K-S_T,0).
+$$
+
+Agora aparece uma terceira estrutura:
+
+$$
+X_T=\mathbf{1}_{\{E\}}.
+$$
+
+O payoff depende de um **evento**, e não de uma distância contínua entre $S_T$ e $K$.
+
+Podemos pensar em uma sequência:
+
+$$
+\boxed{
+\begin{array}{c}
+\text{Termo/Futuro}\\
+S_T-K
+\end{array}
+\quad\longrightarrow\quad
+\begin{array}{c}
+\text{Opção}\\
+\max(S_T-K,0)
+\end{array}
+\quad\longrightarrow\quad
+\begin{array}{c}
+\text{Contrato binário}\\
+\mathbf{1}_{\{E\}}
+\end{array}
+}
+$$
+
+Essa sequência é importante porque mostra que o objeto central continua sendo o mesmo:
+
+> **um contrato cujo payoff depende do estado futuro da economia.**
+
+O que muda é a forma desse payoff.
+
+## Linear, não linear e binário
+
+| Instrumento | Payoff no vencimento | Estrutura |
+|---|---|---|
+| Termo/futuro comprado | $S_T-K$ | linear |
+| Call | $\max(S_T-K,0)$ | não linear |
+| Put | $\max(K-S_T,0)$ | não linear |
+| Contrato binário | $\mathbf{1}_{\{E\}}$ | discreto |
+
+A árvore binomial é uma ponte natural para o tema.
+
+Na árvore, primeiro definimos os **estados possíveis** e depois perguntamos:
+
+$$
+\text{quanto vale hoje um payoff em cada estado?}
+$$
+
+Para uma eleição, os estados podem ser simplesmente:
+
+$$
+E=\{\text{evento ocorre}\}
+$$
+
+e
+
+$$
+E^c=\{\text{evento não ocorre}\}.
+$$
+
+O contrato passa a ter:
+
+$$
+X_E=1,
+\qquad
+X_{E^c}=0.
+$$
+
+> **Observação importante:** nem todo mercado de previsão deve ser tratado como um "derivativo". Um instrumento pode ter um payoff contingente a um evento e, dependendo de como é estruturado, negociado e regulado, não ser juridicamente classificado como um contrato derivativo. A estrutura econômica que nos interessa aqui é mais específica: o **payoff contingente a um evento** (um pagamento futuro depende da realização de um evento) e sua relação com preço, probabilidade, risco e não arbitragem.
+
+# Três coisas diferentes: pesquisa, agregador e mercado
+
+## Pesquisa eleitoral
+
+Uma pesquisa observa uma **amostra de eleitores** e produz uma estimativa da intenção de voto em determinado momento.
+
+Uma pesquisa não é uma cotação de mercado. Ela é uma observação estatística sujeita a erro amostral, não amostral, desenho da amostra, questionário, coleta e outros componentes.
+
+Como exemplo atual, diferentes levantamentos divulgados no fim de setembro de 2026 apresentaram resultados diferentes para a eleição presidencial brasileira. Isso ilustra a heterogeneidade que motiva a agregação estatística.
+
+## Agregador de pesquisas
+
+Um agregador tenta combinar vários levantamentos em uma estimativa:
+
+$$
+\hat p_t
+=
+f\left(
+p_{1,t},p_{2,t},\ldots,p_{J,t};
+\text{precisão};
+\text{recência};
+\text{instituto};
+\text{modelo}
+\right).
+$$
+
+Não existe uma única fórmula de agregação.
+
+O **PollingData**, por exemplo, descreve seu processo como um agregador que combina diferentes levantamentos em uma única estimativa e informa utilizar o universo de pesquisas publicadas e registradas no TSE, após verificação.
+
+> **Pesquisa:** observa uma amostra.
+>
+> **Agregador:** combina pesquisas.
+>
+> **Mercado:** agrega ordens, preços e expectativas dos participantes.
+
+## Mercado de previsão
+
+Em um mercado de previsão, o objeto negociado é um contrato cujo resultado depende de um evento futuro.
+
+Exemplo abstrato:
+
+> "O evento $E$ ocorrerá?"
+
+O contrato pode pagar:
+
+$$
+X_T =
+\begin{cases}
+1, & \text{se }E\text{ ocorrer},\\
+0, & \text{se }E\text{ não ocorrer}.
+\end{cases}
+$$
+
+Esse payoff é matematicamente igual ao de uma opção digital binária, embora o contrato de evento não seja necessariamente classificado juridicamente como um derivativo.
+
+# Kalshi, Polymarket e Betfair: estruturas diferentes
+
+Existem diferentes estruturas de mercado.
+
+## Kalshi
+
+A Kalshi descreve seus contratos como contratos sobre eventos, nos quais o preço reflete a visão dos participantes sobre a ocorrência do evento. Um contrato "Yes" paga US$ 1 se o evento ocorrer e US$ 0 caso contrário.
+
+Isso produz uma estrutura próxima de:
+
+$$
+\text{preço em dólares}
+\approx
+\text{probabilidade implícita}.
+$$
+
+Mas o sinal $\approx$ é importante. Preço de mercado não é automaticamente uma probabilidade real ou "verdadeira".
+
+## Polymarket
+
+A Polymarket também utiliza contratos associados a eventos. No mercado presidencial brasileiro, a plataforma apresenta contratos separados para candidatos e seus respectivos preços de "Yes" e "No".
+
+Hoje **30/09/2026**, a página mostrava aproximadamente 62% para Flávio Bolsonaro e 43% para Luiz Inácio Lula da Silva no contrato geral da eleição presidencial. Esses valores são **cotações de mercado naquele momento**, não resultados eleitorais nem previsões garantidas, e podem mudar continuamente.
+
+> Um mercado de "vencedor da eleição" e um mercado de "vencedor do primeiro turno" são contratos diferentes. A definição do evento e a regra de liquidação fazem parte do derivativo.
+
+## Betfair Exchange
+
+A Betfair tem uma estrutura diferente. Trata-se de uma **betting exchange**, em que participantes podem fazer *back* e *lay*, isto é, assumir posições a favor ou contra determinado resultado.
+
+As apostas são combinadas entre os participantes, e a plataforma cobra comissão sobre ganhos líquidos em vez de simplesmente funcionar como uma casa tradicional que fixa todas as cotações.
+
+Isso permite a seguinte analogia:
+
+$$
+\text{back}
+\quad\leftrightarrow\quad
+\text{posição favorável ao evento}
+$$
+
+$$
+\text{lay}
+\quad\leftrightarrow\quad
+\text{posição contrária ao evento}.
+$$
+
+Na Betfair, a cotação é apresentada em **odds decimais**. Uma conversão simplificada é:
+
+$$
+p_{\text{implícita}}=\frac{1}{O}.
+$$
+
+Essa conversão deve ser interpretada com cuidado por causa de spread, comissão, liquidez e da estrutura do mercado.
+
+# O contrato binário
+
+Vamos esquecer política por um minuto.
+
+Considere:
+
+> "A ação X terminará acima de R$ 100 no vencimento?"
+
+O payoff é:
+
+$$
+X_T =
+\mathbf{1}_{\{S_T>100\}}
+=
+\begin{cases}
+1,&S_T>100,\\
+0,&S_T\le 100.
+\end{cases}
+$$
+
+Esse é o payoff de uma **opção digital**.
+
+Compare:
+
+## Call europeia
+
+$$
+C_T=\max(S_T-K,0)
+$$
+
+## Digital
+
+$$
+D_T=\mathbf{1}_{\{S_T>K\}}.
+$$
+
+A diferença é fundamental:
+
+- a call paga um valor que cresce com $S_T$;
+- a digital paga apenas **0 ou 1**.
+
+Os mercados de previsão transformam um evento em um payoff contingente simples.
+
+# Da árvore binomial ao contrato de evento
+
+Considere uma árvore de um período:
+
+$$
+S_0=100,
+\qquad
+S_u=120,
+\qquad
+S_d=80.
+$$
+
+Agora não queremos precificar uma call.
+
+Queremos precificar:
+
+> "O ativo terminará acima de R$ 100?"
+
+Então:
+
+$$
+D_u=1,
+\qquad
+D_d=0.
+$$
+
+A probabilidade neutra ao risco é:
+
+$$
+q=
+\frac{(1+r_f)^{\Delta t}-d}{u-d}.
+$$
+
+O preço do contrato é:
+
+$$
+D_0
+=
+\frac{qD_u+(1-q)D_d}
+{(1+r_f)^{\Delta t}}.
+$$
+
+Como $D_u=1$ e $D_d=0$:
+
+$$
+\boxed{
+D_0=
+\frac{q}{(1+r_f)^{\Delta t}}
+}
+$$
+
+> **O mesmo mecanismo que usamos para precificar uma opção pode ser usado para precificar um payoff associado a um evento.**
+
+# Probabilidade real não é probabilidade neutra ao risco
+
+Aqui precisamos tomar cuidado.
+
+Na estatística, podemos ter uma probabilidade real:
+
+$$
+P(E)=p.
+$$
+
+Na precificação por não arbitragem, aparece uma probabilidade neutra ao risco:
+
+$$
+Q(E)=q.
+$$
+
+Em um modelo simples, com taxa livre de risco determinística:
+
+$$
+V_0=e^{-rT}Q(E).
+$$
+
+Para um contrato que paga exatamente R$ 1 se $E$ ocorrer:
+
+$$
+\boxed{
+V_0=e^{-rT}q
+}
+$$
+
+Não devemos concluir automaticamente que:
+
+$$
+q=P(E).
+$$
+
+Essa distinção é central em finanças.
+
+Em mercados de previsão, é comum interpretar o preço de um contrato binário de US$ 1 como uma **probabilidade implícita de mercado**. Essa interpretação é útil, mas não elimina spread, custos, liquidez, taxas, risco e outras fricções.
+
+# Exemplo: preço, payoff e resultado
+
+Suponha um contrato que paga R$ 1 se um determinado evento ocorrer.
+
+O mercado está negociando o contrato a:
+
+$$
+P_0=0,58.
+$$
+
+Uma interpretação imediata é:
+
+$$
+p_{\text{mercado}}\approx58\%.
+$$
+
+Se o evento ocorrer:
+
+$$
+X_T=1.
+$$
+
+Se não ocorrer:
+
+$$
+X_T=0.
+$$
+
+Uma posição comprada a R$ 0,58 terá resultado bruto:
+
+## Evento ocorre
+
+$$
+1-0,58=0,42.
+$$
+
+## Evento não ocorre
+
+$$
+0-0,58=-0,58.
+$$
+
+Logo:
+
+$$
+\Pi_T=
+\begin{cases}
+0,42,&E,\\
+-0,58,&E^c.
+\end{cases}
+$$
+
+
+# Valor esperado não é preço de mercado
+
+Suponha que você tenha uma estimativa estatística independente:
+
+$$
+\hat p=0,65.
+$$
+
+O valor esperado do payoff, sob essa probabilidade, seria:
+
+$$
+E[X_T]
+=
+0,65(1)+0,35(0)
+=
+0,65.
+$$
+
+Mas o mercado está negociando a:
+
+$$
+P_0=0,58.
+$$
+
+Temos:
+
+$$
+\boxed{
+\hat p_{\text{modelo}}-p_{\text{mercado}}
+=
+0,65-0,58
+=
+0,07
+}
+$$
+
+Ou seja, existe uma diferença de **7 pontos percentuais** entre as duas estimativas.
+
+Isso **não significa automaticamente que o mercado esteja errado**.
+
+Pode haver:
+
+- erro no modelo estatístico;
+- erro de estimação;
+- informação incorporada ao mercado e não ao modelo (conjunto de informações diferente);
+- liquidez insuficiente;
+- spread (bid, ask);
+- custos de transação;
+- diferenças na definição do evento{*};
+- risco de modelo;
+- diferenças entre probabilidade real e probabilidade implícita.
+
+Por isso, nesta aula vamos chamar:
+
+$$
+\boxed{\text{diferença modelo--mercado}}
+$$
+
+e não simplesmente "mispricing".
+
+## Definição do evento
+
+Suponha que o nosso modelo esteja estimando:
+
+> “A vence o **segundo turno**.”
+
+Mas o mercado esteja negociando:
+
+> “A será o **vencedor da eleição presidencial**.”
+
+À primeira vista, parecem ser o mesmo evento. Mas podem não ser.
+
+O contrato pode estabelecer regras específicas para situações como:
+
+- desistência de um candidato;
+- adiamento da eleição;
+- contestação do resultado;
+- realização ou não de segundo turno;
+- definição oficial do vencedor.
+
+Portanto, antes de comparar:
+
+$$
+P_{\text{modelo}}
+\quad\text{vs.}\quad
+P_{\text{mercado}},
+$$
+
+precisamos verificar se ambos estão associados **exatamente ao mesmo evento**.
+
+> **Antes de comparar probabilidades, precisamos comparar as definições dos eventos.**
+
+# Uma eleição como exemplo de payoff contingente
+
+Agora podemos voltar às eleições.
+
+Considere:
+
+$$
+E=
+\{\text{candidato X vence a eleição}\}.
+$$
+
+Um contrato binário poderia ser:
+
+$$
+X_T=
+\mathbf{1}_{\{E\}}.
+$$
+
+O payoff continua sendo:
+
+$$
+0\quad\text{ou}\quad1.
+$$
+
+A eleição é apenas o **evento de liquidação**.
+
+Isso é importante:
+
+> O derivativo não precisa ter uma ação, commodity ou taxa de juros como ativo-objeto.
+>
+> O estado da natureza pode ser um evento discreto.
+
+## Comparação com uma opção tradicional
+
+Em uma opção tradicional:
+
+$$
+S_T
+\longrightarrow
+f(S_T).
+$$
+
+Em um contrato de evento:
+
+$$
+E
+\longrightarrow
+\mathbf{1}_{\{E\}}.
+$$
+
+Em ambos:
+
+$$
+\boxed{\text{estado futuro}\longrightarrow\text{payoff contingente}}
+$$
+
+# Pesquisas e mercados respondem perguntas diferentes
+
+| Objeto | Pergunta principal | Saída |
+|---|---|---|
+| Pesquisa | "Em quem o entrevistado diz que votará?" | proporções amostrais |
+| Agregador | "Como combinar os levantamentos?" | estimativa agregada |
+| Mercado de previsão | "A que preço os participantes negociam o evento?" | preço |
+| Contrato binário | "Quanto vale o payoff contingente?" | valor |
+| Modelo de precificação | "Qual seria o valor sob determinadas hipóteses?" | preço teórico |
+
+A mesma eleição pode aparecer em várias camadas:
+
+$$
+\boxed{
+\text{pesquisa}
+\rightarrow
+\text{agregação estatística}
+\rightarrow
+\text{probabilidade estimada}
+}
+$$
+
+e, em paralelo:
+
+$$
+\boxed{
+\text{mercado}
+\rightarrow
+\text{preço}
+\rightarrow
+\text{probabilidade implícita}
+}
+$$
+
+# Por que o preço muda?
+
+Imagine que um contrato esteja em:
+
+$$
+P_t=0,45.
+$$
+
+Uma nova informação chega ao mercado.
+
+O preço passa para:
+
+$$
+P_{t+1}=0,52.
+$$
+
+A variação foi:
+
+$$
+\Delta P=0,07.
+$$
+
+Se interpretarmos o preço como probabilidade implícita:
+
+$$
+\Delta p\approx7\text{ p.p.}
+$$
+
+Podemos então perguntar:
+
+1. houve uma nova pesquisa?
+2. houve uma notícia?
+3. houve mudança na liquidez?
+4. houve entrada de novos participantes?
+5. o spread mudou?
+6. houve mudança na definição ou na interpretação do evento?
+7. o mercado simplesmente incorporou uma nova informação?
+
+Isso é muito parecido com a análise de movimentos de preços em mercados financeiros.
+
+# Odds, preço e probabilidade
+
+Para contratos binários em que o preço está entre 0 e 1:
+
+$$
+p_{\text{mercado}}\approx P.
+$$
+
+Para odds decimais:
+
+$$
+p_{\text{implícita}}\approx\frac{1}{O}.
+$$
+
+Exemplo:
+
+$$
+O=2,00
+\quad\Rightarrow\quad
+p\approx50\%.
+$$
+
+Se:
+
+$$
+O=1,50,
+$$
+
+então:
+
+$$
+p\approx66,67\%.
+$$
+
+Se:
+
+$$
+O=4,00,
+$$
+
+então:
+
+$$
+p\approx25\%.
+$$
+
+Na Betfair Exchange, porém, existem preços de *back* e *lay*, liquidez disponível e comissão. Portanto, uma única conversão $1/O$ não descreve toda a estrutura do livro de ofertas.
+
+# O papel da liquidez
+
+Uma pergunta importante:
+
+> Um preço de mercado sempre representa uma informação precisa?
+
+Não necessariamente.
+
+Imagine:
+
+| Mercado | Preço | Liquidez |
+|---|---:|---:|
+| A | 0,60 | alta |
+| B | 0,60 | baixa |
+
+O preço observado é o mesmo.
+
+Mas a informação econômica pode ser diferente.
+
+Em um mercado líquido:
+
+- há mais ordens;
+- spreads tendem a ser menores;
+- posições maiores podem ser negociadas;
+- o preço pode reagir rapidamente a novas informações.
+
+Em um mercado pouco líquido:
+
+- pequenas ordens podem mover o preço;
+- o spread pode ser grande;
+- a última cotação pode não representar o preço de uma transação grande.
+
+Na Betfair, uma aposta só é efetivamente realizada quando há correspondência entre ordens de participantes; ordens podem permanecer não correspondidas.
+
+# Risco de um contrato binário
+
+Se:
+
+$$
+X_T\sim Bernoulli(p),
+$$
+
+então:
+
+$$
+E[X_T]=p
+$$
+
+e:
+
+$$
+Var(X_T)=p(1-p).
+$$
+
+Logo:
+
+$$
+\boxed{
+\sigma_X=\sqrt{p(1-p)}
+}
+$$
+
+A variância é máxima em:
+
+$$
+p=0,5.
+$$
+
+Um evento quase certo, com $p\approx0$ ou $p\approx1$, possui pouca incerteza binária.
+
+Um evento próximo de $p=0,5$ possui maior incerteza.
+
+# Ligação com Black-Scholes
+
+A call europeia tem payoff:
+
+$$
+C_T=\max(S_T-K,0).
+$$
+
+Uma opção digital tem:
+
+$$
+D_T=\mathbf{1}_{\{S_T>K\}}.
+$$
+
+Black-Scholes precifica a call:
+
+$$
+C_0
+=
+S_0N(d_1)-Ke^{-rT}N(d_2).
+$$
+
+A digital tem uma estrutura diferente, mas continua sendo um derivativo cujo payoff depende do estado futuro.
+
+A ideia conceitual é:
+
+$$
+\boxed{
+\text{Black-Scholes}
+\quad\longrightarrow\quad
+\text{payoff contingente}
+}
+$$
+
+e os mercados de previsão dão um exemplo extremamente simples:
+
+$$
+\boxed{
+\text{evento}
+\quad\longrightarrow\quad
+\text{payoff 0/1}
+}
+$$
+
+# Da árvore binomial ao mercado de previsão
+
+Resumo.
+
+## Passo 1 - estados futuros
+
+$$
+u,\ d.
+$$
+
+## Passo 2 - payoff
+
+$$
+X_u,\ X_d.
+$$
+
+## Passo 3 - probabilidade neutra ao risco
+
+$$
+q=
+\frac{R-d}{u-d}.
+$$
+
+## Passo 4 - preço
+
+$$
+X_0
+=
+\frac{qX_u+(1-q)X_d}{R}.
+$$
+
+## Passo 5 - evento binário
+
+Se:
+
+$$
+X_u=1,\qquad X_d=0,
+$$
+
+então:
+
+$$
+X_0=\frac{q}{R}.
+$$
+
+Portanto:
+
+$$
+\boxed{
+\text{mercado de previsão}
+\;\text{pode ser estudado como um caso de payoff contingente binário}
+}
+$$
+
+# Exercício 1 - árvore binomial e evento
+
+Considere:
+
+$$
+S_0=100,
+\qquad
+S_u=120,
+\qquad
+S_d=80,
+$$
+
+com:
+
+$$
+r_f=5\%
+$$
+
+por período.
+
+Considere um contrato que paga R$ 1 se o estado "up" ocorrer e R$ 0 se o estado "down" ocorrer.
+
+## Perguntas
+
+1. Calcule $u$ e $d$.
+2. Calcule a probabilidade neutra ao risco $q$.
+3. Calcule o preço do contrato.
+4. Compare o resultado com o valor esperado sob uma probabilidade real $p=0,60$.
+5. Explique por que $q$ e $p$ não precisam ser iguais.
+
+# Exercício 2 - modelo versus mercado
+
+Suponha que um agregador produza:
+
+$$
+\hat p=0,62.
+$$
+
+Um contrato binário correspondente está sendo negociado a:
+
+$$
+P=0,55.
+$$
+
+## Perguntas
+
+1. Qual é a diferença modelo--mercado?
+2. Se o contrato paga R$ 1 no evento, qual é o payoff?
+3. Qual é o resultado de uma posição comprada a R$ 0,55 se o evento ocorrer?
+4. E se não ocorrer?
+5. Liste pelo menos quatro razões pelas quais a diferença entre 62% e 55% pode existir.
+6. Essa diferença, sozinha, prova que existe arbitragem? Justifique.
+
+# Exercício 3 - Betfair e odds
+
+Considere uma cotação decimal hipotética:
+
+$$
+O=2,40.
+$$
+
+## Perguntas
+
+1. Qual é a probabilidade implícita simples?
+2. O que significa *back*?
+3. O que significa *lay*?
+4. Por que a probabilidade implícita de $1/O$ não deve ser tratada automaticamente como a probabilidade verdadeira?
+5. Como comissão e spread alteram a interpretação?
+
+# Exercício 4 - acompanhar um mercado
+
+Escolha um mercado de evento disponível publicamente.
+
+Registre, em três momentos:
+
+| Momento | Preço/odd | Probabilidade implícita | Observação |
+|---|---:|---:|---|
+| $t_1$ | | | |
+| $t_2$ | | | |
+| $t_3$ | | | |
+
+Depois:
+
+1. calcule a variação da probabilidade implícita;
+2. identifique alguma informação pública relevante que tenha surgido entre os momentos;
+3. discuta se é possível afirmar causalidade apenas observando o preço;
+4. registre a liquidez ou o spread, quando disponível;
+5. descreva a regra de liquidação do contrato.
+
+> **Objetivo:** estudar a mecânica do mercado, não recomendar apostas ou posições.
+
+# Exercício 5 - pesquisa, agregador e mercado
+
+Imagine que, no mesmo dia, tenhamos:
+
+$$
+\hat p_{\text{pesquisa}}=0,54
+$$
+
+$$
+p_{\text{agregador}}=0,57
+$$
+
+e um contrato de mercado em:
+
+$$
+p_{\text{mercado}}=0,61.
+$$
+
+1. Por que os três números podem ser diferentes?
+2. Qual deles é uma estimativa estatística?
+3. Qual deles é uma cotação?
+4. Qual deles depende diretamente de ordens de mercado?
+5. O que seria necessário para testar empiricamente qual método é melhor calibrado?
+
+# Backtest: como comparar modelos?
+
+A comparação séria não deve ser feita olhando apenas para um dia.
+
+Suponha que tenhamos probabilidades estimadas para vários eventos históricos:
+
+| Evento | Probabilidade estimada $(p_i)$ | Resultado $(y_i)$ |
+|---|---:|---:|
+| 1 | 0,70 | 1 |
+| 2 | 0,55 | 0 |
+| 3 | 0,40 | 0 |
+| 4 | 0,80 | 1 |
+| 5 | 0,35 | 1 |
+
+Podemos utilizar o **Brier Score**:
+
+$$
+BS
+=
+\frac{1}{N}
+\sum_{i=1}^N
+(p_i-y_i)^2.
+$$
+
+Quanto menor o Brier Score, menor o erro quadrático médio das probabilidades.
+
+Também podemos estudar:
+
+- calibração;
+- log loss;
+- erro absoluto;
+- discriminação;
+- estabilidade temporal;
+- sensibilidade a novas informações.
+
+Essa é uma aplicação natural do **backtesting**.
+
+# Uma ideia de pesquisa
+
+Temos três objetos:
+
+$$
+\hat p_{\text{pesquisas}},
+\qquad
+\hat p_{\text{agregador}},
+\qquad
+p_{\text{mercado}}.
+$$
+
+Podemos perguntar:
+
+> **Qual deles apresenta melhor calibração histórica?**
+
+Para cada data $t$, podemos registrar:
+
+$$
+(p_t,y_t)
+$$
+
+e calcular:
+
+$$
+BS=
+\frac{1}{T}
+\sum_{t=1}^{T}(p_t-y_t)^2.
+$$
+
+Também podemos separar por horizonte:
+
+$$
+D-30,\ D-15,\ D-7,\ D-1.
+$$
+
+Assim, a pergunta deixa de ser:
+
+> "Quem acertou a eleição?"
+
+e passa a ser:
+
+> **"Como as probabilidades se comportam quando avaliadas como previsões probabilísticas?"**
+
+Essa é uma pergunta estatística e financeira muito mais interessante.
+
+# Atividade no R
+
+Uma atividade simples pode usar uma base histórica contendo:
+
+- data da estimativa;
+- fonte;
+- candidato/evento;
+- probabilidade;
+- resultado final.
+
+Um cálculo simples do Brier Score:
+
+```{r}
+library(tidyverse)
+
+dados <- tibble(
+  evento = 1:5,
+  p = c(0.70, 0.55, 0.40, 0.80, 0.35),
+  y = c(1, 0, 0, 1, 1)
+)
+
+brier <- mean((dados$p - dados$y)^2)
+
+brier
+```
+
+Comparando dois modelos:
+
+```{r}
+comparacao <- tibble(
+  modelo = c("Agregador", "Mercado"),
+  brier = c(
+    mean((c(0.70, 0.55, 0.40, 0.80, 0.35) -
+          c(1, 0, 0, 1, 1))^2),
+    mean((c(0.65, 0.60, 0.45, 0.75, 0.30) -
+          c(1, 0, 0, 1, 1))^2)
+  )
+)
+
+comparacao
+```
+
+O objetivo é avaliar **qualidade probabilística** usando dados históricos.
+
+# O que aprendemos?
+
+A sequência completa pode ser resumida assim:
+
+$$
+\boxed{
+\text{informação}
+\rightarrow
+\text{probabilidade}
+\rightarrow
+\text{contrato}
+\rightarrow
+\text{preço}
+}
+$$
+
+Uma pesquisa fornece uma medida estatística.
+
+Um agregador combina informações.
+
+Um mercado transforma expectativas dos participantes em preços.
+
+Um derivativo transforma estados futuros em payoffs.
+
+E a teoria de não arbitragem fornece uma linguagem para conectar essas ideias.
+
+## A conexão com o curso
+
+Vocês já estudaram:
+
+$$
+\boxed{
+\text{Futuros}
+\rightarrow
+\text{Opções}
+\rightarrow
+\text{Árvore binomial}
+\rightarrow
+\text{Black-Scholes}
+}
+$$
+
+Agora podemos acrescentar:
+
+$$
+\boxed{
+\text{derivativos de eventos}
+\rightarrow
+\text{contratos binários}
+\rightarrow
+\text{mercados de previsão}
+}
+$$
+
+A matemática básica continua sendo:
+
+$$
+\boxed{
+\text{payoff contingente + probabilidade + desconto + não arbitragem}
+}
+$$
+
+# Fechamento para discussão
+
+> **Se duas pessoas possuem probabilidades diferentes para o mesmo evento, como um mercado transforma essas opiniões diferentes em um único preço?**
+
+A partir daí, podemos discutir:
+
+- formação de preços;
+- oferta e demanda;
+- informação privada;
+- liquidez;
+- arbitragem;
+- risco;
+- market makers;
+- vieses (comportamentais);
+- calibração;
+- eficiência de mercado;
+- e, finalmente, a diferença entre **preço**, **probabilidade** e **previsão**.
+
+## Oferta, demanda e formação do preço
+
+Quando participantes possuem opiniões diferentes sobre o mesmo evento,
+essas opiniões se manifestam por meio de ordens de compra e venda.
+
+O preço de mercado emerge do encontro entre oferta e demanda.
+
+![Oferta e demanda na formação do preço](oferta_demanda_equilibrio.png)
+
+Nesse exemplo, o ponto de interseção entre as curvas de oferta e demanda
+representa o equilíbrio de mercado.
+
+Uma mudança na demanda pode deslocar o equilíbrio, alterando
+simultaneamente o preço e a quantidade negociada.
+---
+
+# Gabarito
+
+## Exercício 1 - árvore binomial e evento
+
+Considere:
+
+$$
+S_0=100,
+\qquad
+S_u=120,
+\qquad
+S_d=80,
+\qquad
+r_f=5\%.
+$$
+
+O contrato paga R$ 1 se ocorrer o estado *up* e R$ 0 caso ocorra *down*.
+
+### Calcule $u$ e $d$
+
+Os fatores de alta e baixa são:
+
+$$
+u=\frac{S_u}{S_0}
+=\frac{120}{100}
+=1,20
+$$
+
+e
+
+$$
+d=\frac{S_d}{S_0}
+=\frac{80}{100}
+=0,80.
+$$
+
+Portanto:
+
+$$
+\boxed{u=1,20,\qquad d=0,80}
+$$
+
+### Calcule a probabilidade neutra ao risco $q$
+
+Na árvore binomial:
+
+$$
+q=\frac{(1+r_f)-d}{u-d}.
+$$
+
+Substituindo:
+
+$$
+q=
+\frac{1,05-0,80}{1,20-0,80}
+=
+\frac{0,25}{0,40}
+=
+0,625.
+$$
+
+Portanto:
+
+$$
+\boxed{q=62,5\%}
+$$
+
+### Calcule o preço do contrato
+
+O payoff é:
+
+$$
+X_u=1,
+\qquad
+X_d=0.
+$$
+
+O preço hoje é o valor esperado descontado sob a medida neutra ao risco:
+
+$$
+V_0=
+\frac{qX_u+(1-q)X_d}{1+r_f}.
+$$
+
+Logo:
+
+$$
+V_0=
+\frac{0,625(1)+0,375(0)}{1,05}
+=
+\frac{0,625}{1,05}
+\approx0,5952.
+$$
+
+Portanto:
+
+$$
+\boxed{V_0\approx R\$0,5952}
+$$
+
+ou aproximadamente **R$ 0,60**.
+
+### Compare com o valor esperado sob uma probabilidade real $p=0,60$
+
+Sob a probabilidade real:
+
+$$
+P(up)=0,60.
+$$
+
+O valor esperado do payoff no vencimento é:
+
+$$
+E_P[X_T]
+=
+0,60(1)+0,40(0)
+=
+0,60.
+$$
+
+Portanto:
+
+$$
+\boxed{E_P[X_T]=R\$0,60}
+$$
+
+Se descontarmos esse valor a uma taxa de 5%:
+
+$$
+\frac{0,60}{1,05}
+\approx0,5714.
+$$
+
+Assim:
+
+$$
+\boxed{\text{valor presente descontado sob }P\approx R\$0,5714}
+$$
+
+enquanto o preço de não arbitragem obtido com a medida neutra ao risco é:
+
+$$
+\boxed{V_0\approx R\$0,5952}.
+$$
+
+### Explique por que $q$ e $p$ não precisam ser iguais
+
+Temos:
+
+$$
+p=60\%
+$$
+
+e
+
+$$
+q=62,5\%.
+$$
+
+A probabilidade $p$ representa a probabilidade real ou estatística atribuída ao evento.
+
+Já $q$ é a probabilidade neutra ao risco utilizada para obter o preço por não arbitragem.
+
+Portanto:
+
+$$
+\boxed{P(E)\neq Q(E)\quad\text{em geral}.}
+$$
+
+A medida $Q$ é construída para que os preços dos ativos possam ser obtidos como expectativas descontadas, e não necessariamente para representar a frequência real dos eventos.
+
+---
+
+## Exercício 2 - modelo versus mercado
+
+Temos:
+
+$$
+\hat p=0,62
+$$
+
+e:
+
+$$
+P=0,55.
+$$
+
+### Qual é a diferença modelo--mercado?
+
+$$
+\Delta p
+=
+\hat p-P
+$$
+
+$$
+\Delta p=0,62-0,55=0,07.
+$$
+
+Portanto:
+
+$$
+\boxed{\Delta p=7\text{ p.p.}}
+$$
+
+O modelo atribui uma probabilidade 7 pontos percentuais maior que a cotação de mercado.
+
+### Se o contrato paga R$ 1 no evento, qual é o payoff?
+
+$$
+X_T=
+\begin{cases}
+1,&\text{se o evento ocorrer},\\
+0,&\text{caso contrário}.
+\end{cases}
+$$
+
+Portanto:
+
+$$
+\boxed{X_T\in\{0,1\}}
+$$
+
+dependendo da realização do evento.
+
+### Resultado de uma posição comprada a R$ 0,55 se o evento ocorrer
+
+O comprador paga:
+
+$$
+R\$0,55.
+$$
+
+Se o evento ocorrer, recebe:
+
+$$
+R\$1,00.
+$$
+
+Logo, o resultado líquido é:
+
+$$
+1-0,55=0,45.
+$$
+
+Portanto:
+
+$$
+\boxed{+\text{R\$0,45}}
+$$
+
+### E se o evento não ocorrer?
+
+O contrato vale zero.
+
+O comprador perde o valor pago:
+
+$$
+0-0,55=-0,55.
+$$
+
+Portanto:
+
+$$
+\boxed{-\text{R\$0,55}}
+$$
+
+### Razões para a diferença entre 62% e 55%
+
+A diferença pode decorrer de vários fatores:
+
+1. erro de especificação do modelo estatístico;
+2. erro de estimação;
+3. informação incorporada ao mercado que ainda não está no modelo;
+4. baixa liquidez;
+5. spread entre compra e venda;
+6. custos de transação;
+7. diferenças na definição ou regra de liquidação do evento;
+8. risco de modelo;
+9. diferenças entre probabilidade estatística e probabilidade implícita de mercado.
+
+### A diferença prova que existe arbitragem?
+
+**Não.**
+
+A diferença:
+
+$$
+62\%-55\%=7\text{ p.p.}
+$$
+
+não é suficiente para concluir que existe arbitragem.
+
+É necessário verificar, entre outras coisas:
+
+- se os dois contratos representam exatamente o mesmo evento;
+- se é possível negociar nas cotações observadas;
+- o spread;
+- a liquidez;
+- os custos de transação;
+- as regras de liquidação;
+- a possibilidade de montar uma estratégia que elimine o risco.
+
+Portanto:
+
+$$
+\boxed{\text{diferença de preço}\neq\text{arbitragem automaticamente}}
+$$
+
+---
+
+## Exercício 3 - Betfair e odds
+
+Considere:
+
+$$
+O=2,40.
+$$
+
+### Qual é a probabilidade implícita simples?
+
+Para uma odd decimal:
+
+$$
+p_{\text{implícita}}=\frac{1}{O}.
+$$
+
+Logo:
+
+$$
+p_{\text{implícita}}
+=
+\frac{1}{2,40}
+=
+0,4167.
+$$
+
+Portanto:
+
+$$
+\boxed{p_{\text{implícita}}\approx41,67\%}
+$$
+
+### O que significa *back*?
+
+**Back** significa apostar a favor de determinado resultado.
+
+Se o resultado ocorrer, o apostador recebe o retorno correspondente à cotação negociada.
+
+### O que significa *lay*?
+
+**Lay** significa assumir uma posição contra determinado resultado.
+
+Quem faz *lay* aceita a posição de contraparte de quem está apostando a favor.
+
+De forma simplificada:
+
+> *Back*: apostar a favor.
+
+> *Lay*: apostar contra.
+
+### Por que $1/O$ não deve ser tratado automaticamente como a probabilidade verdadeira?
+
+Porque:
+
+$$
+\frac{1}{O}
+$$
+
+é uma **probabilidade implícita na cotação**, e não uma observação direta da probabilidade verdadeira do evento.
+
+Ela pode refletir:
+
+- margem;
+- comissão;
+- liquidez;
+- spread;
+- comportamento dos participantes;
+- informação disponível;
+- condições de mercado.
+
+Portanto:
+
+$$
+\boxed{
+p_{\text{implícita}}
+\neq
+p_{\text{verdadeira}}
+\quad\text{necessariamente}.
+}
+$$
+
+### Como comissão e spread alteram a interpretação?
+
+O preço disponível para comprar pode ser diferente do preço disponível para vender.
+
+Assim, podemos ter:
+
+$$
+Bid<Ask.
+$$
+
+Além disso, uma comissão reduz o retorno líquido de uma operação.
+
+Portanto, a transformação:
+
+$$
+p=\frac{1}{O}
+$$
+
+é uma forma simples de interpretar a cotação, mas não representa necessariamente a probabilidade líquida que o participante efetivamente enfrenta.
+
+---
+
+## Exercício 4 - acompanhar um mercado
+
+Este exercício é empírico e, portanto, não possui uma única resposta numérica.
+
+Um exemplo de preenchimento seria:
+
+| Momento | Preço/odd | Probabilidade implícita | Observação |
+|---|---:|---:|---|
+| $t_1$ | 0,52 | 52% | Situação inicial |
+| $t_2$ | 0,58 | 58% | Nova informação divulgada |
+| $t_3$ | 0,55 | 55% | Movimento posterior |
+
+### Calcule a variação da probabilidade implícita
+
+Entre $t_1$ e $t_2$:
+
+$$
+58\%-52\%=6\text{ p.p.}
+$$
+
+Entre $t_2$ e $t_3$:
+
+$$
+55\%-58\%=-3\text{ p.p.}
+$$
+
+### Identifique uma informação pública relevante
+
+- divulgação de pesquisa;
+- declaração de candidato;
+- notícia econômica;
+- evento político;
+- mudança relevante nas condições do evento.
+
+### Podemos afirmar causalidade apenas observando o preço?
+
+**Não.**
+
+Podemos observar uma associação temporal entre uma informação e uma mudança no preço, mas isso, isoladamente, não demonstra causalidade.
+
+Podem existir outras informações ou acontecimentos simultâneos.
+
+### Registre a liquidez ou o spread
+
+Quando disponível, registre:
+
+$$
+Bid,\qquad Ask
+$$
+
+e, eventualmente:
+
+$$
+Spread=Ask-Bid.
+$$
+
+Quanto menor a liquidez, maior pode ser a dificuldade de interpretar um preço isolado como uma estimativa precisa.
+
+### Descreva a regra de liquidação
+
+É necessário descrever **exatamente quando o contrato paga 1 e quando paga 0**.
+
+Essa questão é fundamental:
+
+$$
+\boxed{
+\text{evento bem definido}
+\rightarrow
+\text{payoff bem definido}
+}
+$$
+
+---
+
+## Exercício 5 - pesquisa, agregador e mercado
+
+Imagine que, no mesmo dia, tenhamos:
+
+$$
+\hat p_{\text{pesquisa}}=0,54
+$$
+
+$$
+p_{\text{agregador}}=0,57
+$$
+
+e:
+
+$$
+p_{\text{mercado}}=0,61.
+$$
+
+### Por que os três números podem ser diferentes?
+
+Porque eles representam objetos diferentes.
+
+A pesquisa é uma estimativa baseada em uma **amostra de entrevistados**.
+
+O agregador combina pesquisas e utiliza um **modelo estatístico**.
+
+O mercado produz uma **cotação resultante das negociações entre participantes**.
+
+Além disso, podem existir diferenças de:
+
+- informação;
+- metodologia;
+- momento de observação;
+- liquidez;
+- custos;
+- definição do evento;
+- modelo estatístico.
+
+### Qual deles é uma estimativa estatística?
+
+As duas primeiras:
+
+$$
+\boxed{\hat p_{\text{pesquisa}}=0,54}
+$$
+
+e
+
+$$
+\boxed{p_{\text{agregador}}=0,57}.
+$$
+
+A pesquisa estima a proporção na população a partir de uma amostra, enquanto o agregador produz uma estimativa baseada em várias pesquisas e em um modelo.
+
+### Qual deles é uma cotação?
+
+$$
+\boxed{p_{\text{mercado}}=0,61}
+$$
+
+é uma **cotação de mercado**, e não uma estimativa estatística no mesmo sentido das anteriores.
+
+### Qual deles depende diretamente de ordens de mercado?
+
+O terceiro:
+
+$$
+\boxed{p_{\text{mercado}}=0,61}.
+$$
+
+Ele resulta das condições de negociação, incluindo ordens de compra e venda, liquidez e formação de preços.
+
+### O que seria necessário para testar qual método é melhor calibrado?
+
+Precisamos de **muitos eventos e previsões feitas antes da realização dos eventos**.
+
+Podemos comparar:
+
+$$
+\hat p_{\text{pesquisa},t},
+\qquad
+\hat p_{\text{agregador},t},
+\qquad
+p_{\text{mercado},t}
+$$
+
+com o resultado efetivamente observado:
+
+$$
+Y_t\in\{0,1\}.
+$$
+
+Depois podemos avaliar a **calibração**.
+
+Por exemplo, se um conjunto de previsões atribui aproximadamente 60% de probabilidade a vários eventos, queremos verificar se esses eventos ocorrem aproximadamente 60% das vezes.
+
+Também podemos utilizar métricas como o **Brier Score**:
+
+$$
+BS=
+\frac{1}{T}
+\sum_{t=1}^{T}
+(\hat p_t-Y_t)^2.
+$$
+
+Quanto menor o Brier Score, melhor o desempenho preditivo segundo essa métrica.
+
+Também podemos analisar:
+
+- calibração;
+- *log loss*;
+- Brier Score;
+- erro absoluto;
+- desempenho fora da amostra.
+
+O ponto fundamental é que **não basta comparar 54%, 57% e 61% em um único momento**. Para avaliar qual método apresenta melhor calibração, precisamos observar **previsões repetidas e resultados realizados**.
+
+## Referências e fontes
+
+- Kalshi. *How are prices determined?*  
+  https://help.kalshi.com/en/articles/13823836-how-are-prices-determined
+
+- Kalshi. *What are prediction markets?*  
+  https://help.kalshi.com/en/articles/13823766-what-are-prediction-markets
+
+- Polymarket. *Brazil Presidential Election.*  
+  https://polymarket.us/event/pres-bra-2026-10-04
+
+- Betfair Exchange. *What is the Betfair Exchange?*  
+  https://betting.betfair.com/how-to-use-betfair-exchange/beginner-guides/what-is-the-betfair-exchange-010819-51.html
+
+- Betfair Support. *Back and Lay.*  
+  https://support.betfair.com/app/answers/detail/417/exchange-what-does-the-term-lay-mean-and-what-is-a-lay-bet/
+
+- PollingData. *Agregador de Pesquisas.*  
+  https://flex.pollingdata.com.br/pdvoto
+
+- Wikipedia *Pesquisas para presidente - 2026.*  
+  https://pt.wikipedia.org/wiki/Pesquisas_de_opini%C3%A3o_para_a_elei%C3%A7%C3%A3o_presidencial_no_Brasil_em_2026

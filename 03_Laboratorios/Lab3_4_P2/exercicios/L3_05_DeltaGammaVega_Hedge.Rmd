@@ -1,0 +1,93 @@
+
+```{r data_generation, echo = FALSE, results = "hide"}
+library(exams)
+
+# Quantidade de calls vendidas
+nC <- -sample(c(80, 100, 120, 150), 1)
+
+# Gregas da call vendida
+deltaC <- sample(c(0.75, 0.80, 0.85, 0.90), 1)
+gammaC <- sample(c(0.15, 0.20, 0.25, 0.30), 1)
+
+# Gregas da opção utilizada para neutralizar Gamma
+delta2 <- sample(c(0.25, 0.30, 0.35, 0.40), 1)
+gamma2 <- sample(c(0.30, 0.35, 0.40, 0.45), 1)
+
+# 1. Quantidade da opção 2 para neutralizar Gamma
+n2 <- -nC * gammaC / gamma2
+
+# 2. Quantidade do ativo-objeto para neutralizar Delta
+ns <- -(nC * deltaC + n2 * delta2)
+
+# Respostas numéricas para o Moodle
+solucoes <- paste(
+  sprintf("%.4f", n2),
+  sprintf("%.4f", ns),
+  sep = "|"
+)
+```
+
+Question
+========
+
+Um investidor vendeu `r abs(nC)` calls e deseja proteger sua carteira contra variações no preço do ativo-objeto, utilizando uma segunda opção e o próprio ativo.
+
+A carteira apresenta as seguintes características:
+
+| Instrumento | Quantidade | Delta | Gamma |
+|---|---:|---:|---:|
+| Calls vendidas | `r nC` | `r deltaC` | `r gammaC` |
+| Opção de hedge | A determinar | `r delta2` | `r gamma2` |
+| Ativo-objeto | A determinar | 1,00 | 0,00 |
+
+**Etapa 1 – Neutralização do Gamma**
+
+Determine a quantidade da segunda opção necessária para neutralizar o Gamma da carteira.
+
+Resposta: ##ANSWER1##
+
+**Etapa 2 – Neutralização do Delta**
+
+Após neutralizar o Gamma, determine a quantidade do ativo-objeto necessária para neutralizar o Delta da carteira.
+
+Resposta: ##ANSWER2##
+
+Solution
+========
+
+A primeira etapa consiste em neutralizar o Gamma da carteira:
+
+$$
+n_C\Gamma_C+n_2\Gamma_2=0
+$$
+
+Logo,
+
+$$
+n_2=-\frac{n_C\Gamma_C}{\Gamma_2}
+$$
+
+Substituindo os valores da questão, obtemos a quantidade da segunda opção.
+
+Na segunda etapa, utilizamos a quantidade encontrada para neutralizar o Delta:
+
+$$
+n_C\Delta_C+n_2\Delta_2+n_s=0
+$$
+
+Logo,
+
+$$
+n_s=-(n_C\Delta_C+n_2\Delta_2)
+$$
+
+As quantidades calculadas representam posições compradas quando positivas e vendidas quando negativas.
+
+Meta-information
+================
+exname: L3_05_DeltaGamma_Hedge
+extype: cloze
+exclozetype: num|num
+exsolution: `r solucoes`
+extol: 0.01|0.01
+expoints: 1|1

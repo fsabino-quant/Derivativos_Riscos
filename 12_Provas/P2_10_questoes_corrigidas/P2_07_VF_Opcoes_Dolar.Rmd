@@ -1,0 +1,62 @@
+```{r data_generation, echo = FALSE, results = "hide"}
+library(exams)
+
+banco_itens <- c(
+  "Uma empresa exportadora que receberá dólares no futuro pode proteger-se contra a queda da taxa de câmbio (R$/US$) comprando uma opção de venda (put) sobre dólar.",
+  "O payoff de uma put europeia no vencimento é $max(K−S_T,0)$ por unidade do ativo.",
+  "O resultado líquido de uma posição comprada em opções corresponde ao resultado do exercício ou da liquidação, descontado o prêmio pago pela opção.",
+  "A volatilidade implícita é o valor da volatilidade que, inserido no modelo de precificação adotado, reproduz o preço de mercado da opção.",
+  "A paridade put-call para opções europeias é válida quando as opções de compra e venda possuem o mesmo ativo-objeto, preço de exercício e vencimento, além de condições contratuais compatíveis.",
+  "Mantidos constantes os demais fatores, o aumento da volatilidade do ativo-objeto eleva o valor de uma opção de compra e de uma opção de venda.",
+  "O payoff de uma put comprada aumenta quando $S_T$ fica acima de K.",
+  "O prêmio pago por uma opção comprada é recuperado automaticamente no vencimento.",
+  "Volatilidade implícita é uma estimativa histórica calculada exclusivamente a partir de retornos passados.",
+  "A relação clássica de paridade put-call pode ser aplicada, sem ajustes, a opções americanas em qualquer situação.",
+  "Uma opção fora do dinheiro tem necessariamente prêmio igual a zero antes do vencimento.",
+  "O valor temporal de uma opção é sempre negativo."
+)
+banco_gabarito <- c(TRUE, TRUE, TRUE, TRUE, TRUE, TRUE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE)
+
+# Sorteia seis afirmações sem reposição; a ordem sorteada é mantida
+idx <- sample(seq_along(banco_itens), size = 6, replace = FALSE)
+itens <- banco_itens[idx]
+gabarito <- banco_gabarito[idx]
+exsolution <- paste(as.integer(gabarito), collapse = "")
+
+# Uma linha de solução para cada uma das seis afirmações apresentadas
+solucao_itens <- ifelse(
+  gabarito,
+  paste0("Verdadeira - ", itens),
+  paste0("Falsa - ", itens)
+)
+```
+
+Question
+========
+
+Julgue as afirmações sobre opções sobre dólar. Assinale todas as verdadeiras.
+As opções são selecionadas aleatoriamente de um banco de doze itens (com 6V e 6F). O número de afirmações verdadeiras pode variar entre 0 e 6.
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(itens, markup = "markdown")
+```
+
+Solution
+========
+
+O gabarito desta versão é apresentado abaixo. Cada classificação
+corresponde, na mesma ordem, a uma das seis afirmações exibidas
+no enunciado.
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(solucao_itens, markup = "markdown")
+```
+
+Meta-information
+================
+
+exname: P2_07_VF_Opcoes_Dolar
+extype: mchoice
+exsolution: `r exsolution`
+expoints: 1
+exshuffle: FALSE

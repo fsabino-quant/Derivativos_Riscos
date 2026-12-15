@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.26">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Estratégias com Opções</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="Estrategia_com_Opcoes_files/libs/clipboard/clipboard.min.js"></script>
+<script src="Estrategia_com_Opcoes_files/libs/quarto-html/quarto.js" type="module"></script>
+<script src="Estrategia_com_Opcoes_files/libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="Estrategia_com_Opcoes_files/libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="Estrategia_com_Opcoes_files/libs/quarto-html/popper.min.js"></script>
+<script src="Estrategia_com_Opcoes_files/libs/quarto-html/tippy.umd.min.js"></script>
+<script src="Estrategia_com_Opcoes_files/libs/quarto-html/anchor.min.js"></script>
+<link href="Estrategia_com_Opcoes_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="Estrategia_com_Opcoes_files/libs/quarto-html/quarto-syntax-highlighting-587c61ba64f3a5504c4d52d930310e48.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="Estrategia_com_Opcoes_files/libs/bootstrap/bootstrap.min.js"></script>
+<link href="Estrategia_com_Opcoes_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="Estrategia_com_Opcoes_files/libs/bootstrap/bootstrap-9e3ffae467580fdb927a41352e75a2e0.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="quarto-light">
+
+<div id="quarto-content" class="page-columns page-rows-contents page-layout-article">
+<div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+  <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#objetivos-da-aula" id="toc-objetivos-da-aula" class="nav-link active" data-scroll-target="#objetivos-da-aula"><span class="header-section-number">1</span> Objetivos da aula</a>
+  <ul class="collapse">
+  <li><a href="#estratégias-com-opções" id="toc-estratégias-com-opções" class="nav-link" data-scroll-target="#estratégias-com-opções"><span class="header-section-number">1.1</span> Estratégias com opções</a></li>
+  <li><a href="#borboleta" id="toc-borboleta" class="nav-link" data-scroll-target="#borboleta"><span class="header-section-number">1.2</span> Borboleta</a></li>
+  <li><a href="#straddle" id="toc-straddle" class="nav-link" data-scroll-target="#straddle"><span class="header-section-number">1.3</span> Straddle</a>
+  <ul class="collapse">
+  <li><a href="#compra-de-straddle" id="toc-compra-de-straddle" class="nav-link" data-scroll-target="#compra-de-straddle"><span class="header-section-number">1.3.1</span> Compra de straddle</a></li>
+  <li><a href="#venda-de-straddle" id="toc-venda-de-straddle" class="nav-link" data-scroll-target="#venda-de-straddle"><span class="header-section-number">1.3.2</span> Venda de straddle</a></li>
+  </ul></li>
+  </ul></li>
+  </ul>
+<div class="quarto-alternate-formats"><h2>Other Formats</h2><ul><li><a href="Estrategia_com_Opcoes.pdf"><i class="bi bi-file-pdf"></i>PDF</a></li></ul></div></nav>
+</div>
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Estratégias com Opções</h1>
+<p class="subtitle lead">Derivativos e Riscos</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="objetivos-da-aula" class="level1" data-number="1">
+<h1 data-number="1"><span class="header-section-number">1</span> Objetivos da aula</h1>
+<p>Ao final desta aula, o aluno deverá ser capaz de:</p>
+<ul>
+<li>interpretar estratégias básicas com opções.</li>
+</ul>
+<section id="estratégias-com-opções" class="level2" data-number="1.1">
+<h2 data-number="1.1" class="anchored" data-anchor-id="estratégias-com-opções"><span class="header-section-number">1.1</span> Estratégias com opções</h2>
+<p>As opções podem ser combinadas para construir diferentes perfis de risco e retorno.</p>
+<p>As estratégias podem ser usadas para:</p>
+<ul>
+<li>proteção (<em>hedge</em>);</li>
+<li>geração de renda;</li>
+<li>especulação;</li>
+<li>exposição à volatilidade;</li>
+<li>limitar ganhos e perdas.</li>
+</ul>
+</section>
+<section id="borboleta" class="level2" data-number="1.2">
+<h2 data-number="1.2" class="anchored" data-anchor-id="borboleta"><span class="header-section-number">1.2</span> Borboleta</h2>
+<p>Uma <strong>borboleta</strong> combina opções com três preços de exercício e produz um perfil de payoff concentrado em torno de uma determinada região (limita as perdas e ganhos).</p>
+<p>Uma forma clássica com calls é:</p>
+<p><span class="math display">\[
++\text{Call}(X_1)-2\text{Call}(X_2)+\text{Call}(X_3)
+\]</span></p>
+<p>com:</p>
+<p><span class="math display">\[X_1&lt;X_2&lt;X_3\]</span></p>
+<p>A estratégia representa uma aposta em <strong>baixa volatilidade</strong>, com ganho concentrado próximo ao strike intermediário.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="imagens/butterfly.png" class="img-fluid figure-img"></p>
+<figcaption>Butterfly</figcaption>
+</figure>
+</div>
+<p>Obs: podem aparecer alguns pequenos erros nos desenhos gerados pela IA.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="imagens/butterfly_long.png" class="img-fluid figure-img"></p>
+<figcaption>Butterfly</figcaption>
+</figure>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="imagens/butterfly_payoff.png" class="img-fluid figure-img"></p>
+<figcaption>Butterfly</figcaption>
+</figure>
+</div>
+</section>
+<section id="straddle" class="level2" data-number="1.3">
+<h2 data-number="1.3" class="anchored" data-anchor-id="straddle"><span class="header-section-number">1.3</span> Straddle</h2>
+<p>O <strong>straddle</strong> combina uma call e uma put com o mesmo strike e vencimento.</p>
+<section id="compra-de-straddle" class="level3" data-number="1.3.1">
+<h3 data-number="1.3.1" class="anchored" data-anchor-id="compra-de-straddle"><span class="header-section-number">1.3.1</span> Compra de straddle</h3>
+<p><span class="math display">\[
++\text{Call}(X)+\text{Put}(X)
+\]</span></p>
+<p>O investidor aposta que o ativo terá uma <strong>grande movimentação</strong>, para cima ou para baixo.</p>
+<p>Se o ativo permanecer próximo de <span class="math inline">\(X\)</span>, as opções podem perder grande parte do valor pago.</p>
+</section>
+<section id="venda-de-straddle" class="level3" data-number="1.3.2">
+<h3 data-number="1.3.2" class="anchored"><span class="header-section-number">1.3.2</span> Venda de straddle</h3>
+<p><span class="math display">\[
+-\text{Call}(X)-\text{Put}(X)
+\]</span></p>
+<p>É uma posição que se beneficia de uma baixa movimentação do ativo, mas assume risco elevado caso ocorra uma grande oscilação.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Note
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>É útil pensar no straddle como uma estratégia de <strong>compra ou venda de volatilidade</strong>. A direção do ativo é menos importante do que o tamanho da movimentação.</p>
+<p><img src="imagens/straddle.png" class="img-fluid" alt="Straddle"> <img src="imagens/long_straddle.png" class="img-fluid" alt="Long Straddle"> <img src="imagens/short_straddle.png" class="img-fluid" alt="Short Straddle"></p>
+<section id="vídeo-complementar-straddle-e-risco" class="level2" data-number="1.4">
+<h2 data-number="1.4" class="anchored" data-anchor-id="vídeo-complementar-straddle-e-risco"><span class="header-section-number">1.4</span> Vídeo complementar — Straddle e risco</h2>
+<p>Assista ao vídeo:</p>
+<p><a href="https://www.youtube.com/watch?v=aEm236v_T7s&amp;t=1623s"><strong>Derivativos: Como um Trader Quebrou um Banco Centenário</strong></a></p>
+<p>O vídeo apresenta um caso relacionado ao <strong>straddle</strong> e ajuda a entender, em uma situação real, como a combinação de opções pode produzir exposições importantes a risco.</p>
+<p><img src="imagens/nick_leeson.png" class="img-fluid" alt="Straddle"> <img src="imagens/nikkei_1995.png" class="img-fluid" alt="Nikkei 225 - 1995"> <img src="imagens/nick_leeson2.png" class="img-fluid" alt="Nikkei 225 - 1995"></p>
+</section>
+<section id="filme---rogue-trader" class="level2" data-number="1.5">
+<h2 data-number="1.5" class="anchored" data-anchor-id="filme---rogue-trader"><span class="header-section-number">1.5</span> Filme - <em>Rogue Trader</em></h2>
+<p>Como complemento a discussão sobre derivativos, risco e controle de posições, assista ao filme:</p>
+<p><a href="https://www.youtube.com/watch?v=7qhyfLzJ320"><strong>Rogue Trader (1999)</strong></a></p>
+<p>O filme apresenta o caso de Nick Leeson e ajuda a oservar, em um caso aplicado, como posições em derivativos podem gerar perdas/riscos muito maiores quando combinadas com <strong>alavancagem e falhas de controle de risco</strong>.</p>
+</section>
+<section id="outras-estratégias-com-opções" class="level2" data-number="1.6">
+<h2 data-number="1.6" class="anchored" data-anchor-id="outras-estratégias-com-opções"><span class="header-section-number">1.6</span> Outras estratégias com opções</h2>
+<p>As opções podem ser combinadas para construir estratégias com diferentes perfis de risco e retorno.</p>
+<p>Existem diversas estratégias estruturadas, como:</p>
+<ul>
+<li>protective put;</li>
+<li>covered call;</li>
+<li>travas de alta e de baixa;</li>
+<li>straddle;</li>
+<li>strangle;</li>
+<li>butterfly;</li>
+<li>entre outras.</li>
+</ul>
+<p>Não é necessário estudar todas essas estratégias neste momento. O princípio geral é sempre o mesmo:</p>
+<blockquote class="blockquote">
+<p><strong>uma estratégia de opções pode ser analisada somando os payoffs das posições que a compõem.</strong></p>
+</blockquote>
+<!-- Neste curso, vamos destacar uma combinação particularmente importante para a compreensão de **não arbitragem e paridade put-call**: o **Box Spread**. -->
+</section>
+<section id="box-de-quatro-pontas-box-spread" class="level2" data-number="1.7">
+<h2 data-number="1.7" class="anchored" data-anchor-id="box-de-quatro-pontas-box-spread"><span class="header-section-number">1.7</span> Box de quatro pontas (Box Spread)</h2>
+<p>O <strong>Box Spread</strong> é uma estratégia formada por quatro opções, utilizando dois preços de exercício:</p>
+<p><span class="math display">\[
+X_1&lt;X_2
+\]</span></p>
+<p>A estrutura combina:</p>
+<ul>
+<li>uma trava de alta com calls (compra de uma call com strike baixo <span class="math inline">\(X_1\)</span> e venda de uma call com strike alto <span class="math inline">\(X_2\)</span>).</li>
+<li>uma trava de baixa com puts (compra de uma put com strike alto <span class="math inline">\(X_2\)</span> e venda de uma put com strike baixo <span class="math inline">\(X_1\)</span>).</li>
+</ul>
+<p>A posição é:</p>
+<p><span class="math display">\[
++\text{Call}(X_1)
+-\text{Call}(X_2)
++\text{Put}(X_2)
+-\text{Put}(X_1)
+\]</span></p>
+<p>Essa combinação é chamada de <strong>box de quatro pontas</strong> porque envolve quatro posições em opções.</p>
+</section>
+<section id="payoff-no-vencimento" class="level2" data-number="1.8">
+<h2 data-number="1.8" class="anchored" data-anchor-id="payoff-no-vencimento"><span class="header-section-number">1.8</span> Payoff no vencimento</h2>
+<p>Podemos analisar o payoff considerando três regiões para o preço do ativo.</p>
+<section id="caso-1---s_tleq-x_1" class="level3" data-number="1.8.1">
+<h3 data-number="1.8.1" class="anchored" data-anchor-id="caso-1---s_tleq-x_1"><span class="header-section-number">1.8.1</span> Caso 1 - <span class="math inline">\(S_T\leq X_1\)</span></h3>
+<p>As duas calls estão fora do dinheiro (OTM) e:</p>
+<p><span class="math display">\[
+\text{Call}(X_1)=\text{Call}(X_2)=0
+\]</span></p>
+<p>As duas puts produzem:</p>
+<p><span class="math display">\[
+(X_2-S_T)-(X_1-S_T)
+\]</span></p>
+<p>Logo:</p>
+<p><span class="math display">\[
+X_2-X_1
+\]</span></p>
+</section>
+<section id="caso-2---x_1s_tx_2" class="level3" data-number="1.8.2">
+<h3 data-number="1.8.2" class="anchored" data-anchor-id="caso-2---x_1s_tx_2"><span class="header-section-number">1.8.2</span> Caso 2 - <span class="math inline">\(X_1&lt;S_T&lt;X_2\)</span></h3>
+<p>A call com strike <span class="math inline">\(X_1\)</span> está dentro do dinheiro (ITM):</p>
+<p><span class="math display">\[
+S_T-X_1
+\]</span></p>
+<p>A put com strike <span class="math inline">\(X_2\)</span> também está dentro do dinheiro (ITM):</p>
+<p><span class="math display">\[
+X_2-S_T
+\]</span></p>
+<p>Somando:</p>
+<p><span class="math display">\[
+(S_T-X_1)+(X_2-S_T)=X_2-X_1
+\]</span></p>
+</section>
+<section id="caso-3---s_tgeq-x_2" class="level3" data-number="1.8.3">
+<h3 data-number="1.8.3" class="anchored" data-anchor-id="caso-3---s_tgeq-x_2"><span class="header-section-number">1.8.3</span> Caso 3 - <span class="math inline">\(S_T\geq X_2\)</span></h3>
+<p>As duas puts estão fora do dinheiro.</p>
+<p>As calls produzem:</p>
+<p><span class="math display">\[
+(S_T-X_1)-(S_T-X_2)
+\]</span></p>
+<p>Portanto:</p>
+<p><span class="math display">\[
+X_2-X_1
+\]</span></p>
+<p>Em qualquer situação:</p>
+<p><span class="math display">\[
+\boxed{\text{Payoff do Box}=X_2-X_1}
+\]</span></p>
+<p>O resultado é, portanto, <strong>independente do preço do ativo no vencimento</strong>. Podemos pensar nele como algo semelhante a uma operação de renda fixa prefixada: você sabe de antemão quanto receberá no vencimento.</p>
+</section>
+</section>
+<section id="exemplo" class="level2" data-number="1.9">
+<h2 data-number="1.9" class="anchored" data-anchor-id="exemplo"><span class="header-section-number">1.9</span> Exemplo</h2>
+<p>Considere:</p>
+<p><span class="math display">\[
+X_1=100,\qquad X_2=110
+\]</span></p>
+<p>O payoff do Box será:</p>
+<p><span class="math display">\[
+X_2-X_1=110-100=10
+\]</span></p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: right;"><span class="math inline">\(S_T\)</span></th>
+<th style="text-align: right;">Calls</th>
+<th style="text-align: right;">Puts</th>
+<th style="text-align: right;">Payoff do Box</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">80</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">10</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">10</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">105</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">10</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">110</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">10</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">130</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">10</td>
+</tr>
+</tbody>
+</table>
+<p>O Box transforma quatro opções em um <strong>payoff determinístico</strong>:</p>
+<p><span class="math display">\[
+\boxed{\text{Payoff futuro}=X_2-X_1}
+\]</span></p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="imagens/Four_Leg_Options_Box.png" class="img-fluid figure-img"></p>
+<figcaption>Box 4 pontas ou Box Spread</figcaption>
+</figure>
+</div>
+</section>
+<section id="box-e-não-arbitragem" class="level2" data-number="1.10">
+<h2 data-number="1.10" class="anchored" data-anchor-id="box-e-não-arbitragem"><span class="header-section-number">1.10</span> Box e não arbitragem</h2>
+<p>Se o Box garante um pagamento de <span class="math inline">\(X_2-X_1\)</span> no vencimento, seu preço hoje deve ser compatível com o valor presente desse pagamento.</p>
+<p>Com uma taxa livre de risco contínua:</p>
+<p><span class="math display">\[
+\boxed{
+B_0=(X_2-X_1)e^{-rT}
+}
+\]</span></p>
+<p>Com capitalização discreta:</p>
+<p><span class="math display">\[
+\boxed{
+B_0=\frac{X_2-X_1}{(1+r)^T}
+}
+\]</span></p>
+<p>A ideia é a mesma utilizada em outros argumentos de <strong>não arbitragem</strong>:</p>
+<p><span class="math display">\[
+\boxed{
+\text{mesmo payoff futuro}
+\quad\Longrightarrow\quad
+\text{mesmo preço hoje}
+}
+\]</span></p>
+<p>Se o preço observado do Box estiver suficientemente distante desse valor teórico, depois de considerar custos de transação e outras fricções, pode existir uma oportunidade de arbitragem.</p>
+</section>
+<section id="relação-com-a-paridade-put-call" class="level2" data-number="1.11">
+<h2 data-number="1.11" class="anchored" data-anchor-id="relação-com-a-paridade-put-call"><span class="header-section-number">1.11</span> Relação com a paridade put-call</h2>
+<p>O Box Spread também ajuda a entender por que a <strong>paridade put-call</strong> é uma relação de não arbitragem.</p>
+<p>Ao combinar calls e puts com diferentes strikes, podemos construir uma posição cujo payoff é conhecido antecipadamente.</p>
+<p>Assim, a paridade put-call não é apenas uma fórmula para calcular o preço de uma opção. Ela é uma consequência da ideia mais geral de <strong>replicação e não arbitragem</strong>.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Note
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>O Box Spread é uma estratégia de quatro pontas cujo payoff no vencimento é constante. Ela ilustra a relação entre <strong>combinação de opções, replicação, valor presente e não arbitragem</strong>.</p>
+</div>
+</div>
+</section>
+<section id="outras-estratégias-e-perfis-de-risco" class="level2" data-number="1.12">
+<h2 data-number="1.12" class="anchored" data-anchor-id="outras-estratégias-e-perfis-de-risco"><span class="header-section-number">1.12</span> Outras estratégias e perfis de risco</h2>
+<p>De acordo com o perfil de risco desejado, um investidor pode combinar opções e outros ativos para construir estratégias com diferentes características de:</p>
+<ul>
+<li>proteção contra perdas;</li>
+<li>participação em altas ou quedas;</li>
+<li>geração de receita;</li>
+<li>limitação de ganhos ou perdas;</li>
+<li>exposição à volatilidade;</li>
+<li>assimetria entre ganhos e perdas.</li>
+</ul>
+<p>Entre as estratégias conhecidas estão o <strong>protective put</strong>, <strong>covered call</strong>, <strong>travas</strong>, <strong>straddle</strong>, <strong>strangle</strong> e <strong>butterfly</strong>.</p>
+<p>Neste curso, não é necessário estudar detalhadamente todas essas estruturas. O princípio fundamental permanece:</p>
+<p><span class="math display">\[
+\boxed{
+\text{Payoff da estratégia}
+=
+\sum \text{Payoffs das posições}
+}
+\]</span></p>
+<p>A partir dessa regra, praticamente qualquer estratégia pode ser analisada.</p>
+</section>
+</div>
+</div>
+</section>
+</section>
+</section>
+
+</main>
+<!-- /main column -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

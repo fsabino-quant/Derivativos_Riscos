@@ -1,0 +1,23 @@
+GABARITO E CRITÉRIOS - LABORATÓRIOS 3 E 4
+
+LABORATÓRIO 3
+1. BSM com choque de spot: recalcular C(S0+1)-C(S0), mantendo K, r, sigma e T fixos. O efeito predominante é Delta; a diferença entre reprecificação exata e Delta isolado decorre da convexidade e de termos de ordem superior.
+2. Taylor: dV = Delta*dS + 0.5*Gamma*dS^2. Separar os dois termos e somar.
+3. Moneyness: call ITM se S>K; ATM se S aproximadamente K; OTM se S<K. Delta da call cresce de perto de 0 para perto de 1; Gamma costuma ser maior perto do dinheiro.
+4. Delta hedge: verdadeiro que hedge estático não acompanha mudanças de Delta; rebalanceamento reduz, mas não elimina, custos, saltos, slippage, Gamma entre ajustes e volatilidade.
+5. Hedge D-G-V: resolver [Gamma_A Gamma_B; Vega_A Vega_B] [x;y] = [-Gamma_p;-Vega_p]. Quantidade negativa significa posição vendida. Depois ajustar Delta residual com o ativo.
+6. Sequência D-G: ativo altera Delta, não Gamma; opção adicional altera Gamma e também Delta; fazer ajuste final de Delta.
+
+LABORATÓRIO 4
+1. Ponta cambial = N[(F/S)(1+c*DC/360)-1].
+2. Ponta DI = N[(1+DI)^(DU/252)-1].
+3. Cupom para VPL zero, na simplificação de igualdade das pontas:
+c = {[(1+DI)^(DU/252)/(F/S)] - 1} * 360/DC.
+4. CDS: spread decimal = bps/10000; prêmio anual aproximado = N*spread; LGD=1-RR; proteção simplificada=N*LGD.
+5. CDO cash lastreado em ativos; estruturas sintéticas/CSO usam CDS. AIG pode enfrentar colateral após deterioração/rebaixamentos, antes do default final. Distinguir referência CDS vendido pela AIG de CDS com AIG como entidade de referência.
+6. VaR paramétrico = -V(mu-z*sigma).
+7. VaR empírico: nearest-rank ceil((1-alpha)n); ES aqui é a média das perdas estritamente acima do VaR.
+8. Para X,Y independentes com perda L de probabilidade p, P(X+Y>0)=1-(1-p)^2.
+9. VaR é quantil, não perda máxima; pode não ser subaditivo. ES mede severidade na cauda. Janela móvel/EWMA/GARCH lidam com volatilidade variável.
+
+Observação: os resultados numéricos são recalculados dentro de cada instância R/exams. Consulte a solução exibida pelo R/exams para os valores sorteados.

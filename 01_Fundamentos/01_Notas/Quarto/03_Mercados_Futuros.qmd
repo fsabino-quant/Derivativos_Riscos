@@ -1,0 +1,1655 @@
+---
+title: "Capítulo 3 - Mercados futuros, DI1 e cupom cambial"
+author: "Fernando A. Boeira Sabino"
+format:
+  html:
+    toc: true
+    toc-depth: 2
+    number-sections: true
+    theme: cosmo
+    code-copy: true
+    smooth-scroll: true
+  pdf:
+    toc: true
+    number-sections: false
+---
+
+# Por que negociar contratos futuros em vez de contratos a termo?
+
+No capítulo anterior estudamos os contratos a termo e vimos como a **não arbitragem** pode determinar o seu preço.
+
+Agora passamos aos **mercados futuros**.
+
+A lógica econômica básica permanece:
+
+> duas partes assumem exposições opostas a um preço ou taxa para uma data futura.
+
+A diferença está principalmente na **organização institucional** do contrato.
+
+Nos mercados futuros, a padronização, a margem, o ajuste diário e a compensação tornam possível negociar essas exposições em um mercado organizado.
+
+# Contratos futuros
+
+Um contrato futuro é um contrato padronizado para comprar ou vender determinado ativo, índice, moeda, taxa ou commodity em uma data futura.
+
+A padronização estabelece previamente características como:
+
+- ativo ou variável de referência;
+- tamanho do contrato;
+- vencimentos;
+- forma de cotação;
+- regras de liquidação;
+- critérios de ajuste.
+
+A bolsa disponibiliza diversos contratos padronizados, normalmente com diferentes vencimentos. O participante escolhe qual contrato deseja negociar e define sua posição (compra ou venda) e a quantidade de contratos.
+
+## Forward versus futuro
+
+| Característica | Contrato a termo | Contrato futuro |
+|:--|:--|:--|
+| Mercado | Normalmente OTC | Bolsa/mercado organizado |
+| Padronização | Baixa | Alta |
+| Quantidade | Negociada entre as partes | Padronizada |
+| Vencimento | Customizado | Padronizado |
+| Garantias | Contratualmente definidas | Margem e regras da bolsa |
+| Ajuste | Em geral no vencimento | Diário |
+| Compensação e liquidação | Relação direta entre as partes | Câmara/estrutura de compensação |
+| Liquidez | Pode ser menor | Em geral maior |
+| Flexibilidade | Maior | Menor |
+
+::: {.callout-important}
+## A diferença fundamental
+
+**Forward e futuro possuem a mesma lógica econômica básica, mas são instrumentos organizados de maneira diferente.**
+
+O *forward* privilegia a **customização**.
+
+O futuro privilegia:
+
+- padronização;
+- negociação organizada;
+- margem;
+- ajuste diário;
+- liquidez;
+- compensação.
+:::
+
+# Posição comprada e posição vendida
+
+Considere inicialmente um futuro sobre uma ação ou commodity.
+
+Se o preço do contrato sobe:
+
+$$
+\text{posição comprada} \longrightarrow \text{ganho}
+$$
+
+e
+
+$$
+\text{posição vendida} \longrightarrow \text{perda}.
+$$
+
+Se o preço cai, ocorre o contrário.
+
+A regra é simples, mas ficará mais importante quando estudarmos contratos nos quais a variável negociada é uma **taxa de juros**, como o DI1.
+
+# Margem e ajuste diário
+
+Nos mercados futuros, os participantes depositam garantias para assegurar o cumprimento das obrigações.
+
+A **margem de garantia**:
+
+- não é o preço do ativo;
+- não precisa ser igual ao valor nocional;
+- funciona como garantia financeira da posição.
+
+A existência de margem permite assumir uma exposição econômica maior que o capital inicialmente depositado.
+
+Nos mercados futuros, o participante não precisa desembolsar o valor total da exposição nocional (o valor de referência da exposição associada ao contrato). Ele deposita uma margem de garantia. Isso permite assumir uma exposição econômica maior que o capital inicialmente depositado e, portanto, gera alavancagem. 
+
+## Alavancagem
+
+A alavancagem aumenta tanto o potencial de ganho quanto o potencial de perda em relação ao capital utilizado como margem.
+
+> **Alavancagem não significa apenas ganhar mais; significa também poder perder mais rapidamente em relação ao capital empregado.**
+
+## O que é o preço de ajuste?
+
+Ao final de cada pregão, a bolsa determina um **preço de ajuste** para cada contrato futuro.
+
+Esse preço funciona como uma **referência oficial para calcular os ganhos e as perdas do dia**.
+
+O preço de ajuste é determinado segundo uma **metodologia previamente definida para cada contrato**, utilizando informações de negociação do pregão.
+
+> **Importante:** o preço de ajuste não é necessariamente o último preço negociado.
+
+::: {.callout-note}
+### Como ele é determinado?
+
+A metodologia depende do contrato. Em alguns casos, pode envolver o **VWAP** (*Volume-Weighted Average Price*), isto é, o preço médio ponderado pela quantidade negociada em determinado período.
+:::
+
+## Ajuste diário
+
+Ao final de cada pregão, o **preço de ajuste** é utilizado para calcular os ganhos e as perdas das posições futuras.
+
+A diferença entre o preço de ajuste de hoje e a referência anterior da posição gera um crédito ou débito financeiro.
+
+O valor é creditado na conta de quem ganhou e debitado da conta de quem perdeu.
+
+```text
+Referência anterior
+       ↓
+Preço de ajuste de hoje
+       ↓
+Diferença
+       ↓
+Crédito ou débito
+       ↓
+Nova referência
+
+O ajuste diário reduz a acumulação de perdas e ganhos até o vencimento e contribui para reduzir o risco de contraparte.
+```
+
+::: {.callout-note}
+## Ajuste diário não elimina risco de mercado
+
+A câmara de compensação e os mecanismos de margem reduzem o risco de contraparte.
+
+Eles não eliminam o risco de mercado.
+
+Uma posição futura ainda pode produzir perdas relevantes.
+:::
+
+# Encerramento da posição antes do vencimento
+
+Uma posição futura pode ser encerrada antes do vencimento por meio de uma **operação de sentido contrário no mesmo contrato e na mesma quantidade**.
+
+Por exemplo:
+
+- quem está **comprado** encerra a posição **vendendo** a mesma quantidade;
+- quem está **vendido** encerra a posição **comprando** a mesma quantidade.
+
+Assim, a posição líquida passa a ser zero.
+
+```text
+Posição inicial
+      ↓
+Operação de sentido contrário
+      ↓
+Mesma quantidade de contratos
+      ↓
+Posição líquida = 0
+```
+
+
+
+
+# Hedger, especulador e arbitrador
+
+Os mesmos contratos podem ser utilizados por agentes com objetivos diferentes.
+
+## Hedger
+
+Utiliza o derivativo para reduzir uma exposição existente.
+
+## Especulador
+
+Assume uma exposição porque acredita que uma variável financeira se moverá em determinada direção.
+
+## Arbitrador
+
+Procura explorar inconsistências de preços entre instrumentos ou mercados relacionados.
+
+::: {.callout-note}
+## A posição não determina o objetivo
+
+Comprar um futuro não significa necessariamente especular.
+
+A mesma posição pode ser:
+
+- hedge para um agente;
+- especulação para outro;
+- parte de uma arbitragem para um terceiro.
+
+O objetivo depende da **exposição econômica que o agente já possui**.
+:::
+
+# A lógica do hedge
+
+Um bom hedge começa pela exposição, não pelo contrato.
+
+Devemos perguntar:
+
+1. Qual é a exposição?
+2. Qual variável gera o risco?
+3. Qual contrato está relacionado a essa variável?
+4. Qual posição tende a compensar a exposição?
+5. Quantos contratos são necessários?
+
+A lógica pode ser representada por:
+
+```text
+Exposição
+    ↓
+Identificar a variável de risco
+    ↓
+Escolher instrumento relacionado
+    ↓
+Criar exposição de sinal oposto
+    ↓
+Reduzir o risco
+```
+
+Podemos aplicar essa lógica a:
+
+| Exposição | Contrato | Risco |
+|:--|:--|:--|
+| Dívida pós-fixada | DI1 | Alta dos juros |
+| Recebimento em dólar | Dólar futuro | Queda do dólar |
+| Carteira de ações | Ibovespa futuro | Queda do mercado |
+| Exposição cambial de prazo longo | DDI/FRA + DI | Variação cambial/cupom |
+
+# Introdução ao DI1
+
+O **DI1** é o contrato futuro de Taxa Média de Depósitos Interfinanceiros de um dia negociado na B3.
+
+Ele é um dos principais instrumentos utilizados no mercado brasileiro para negociar e fazer hedge de exposições à taxa de juros.
+
+No DI1, a variável que aparece na negociação é uma **taxa de juros prefixada**, mas a transferência financeira associada à posição ocorre por meio do **preço unitário (PU)**.
+
+Essa relação entre taxa e PU é fundamental para entender o contrato.
+
+## Taxa pré e Taxa DI
+
+É importante distinguir duas taxas.
+
+A **taxa pré**, denotada por $i$, é a taxa negociada no contrato futuro. Ela é conhecida no momento em que a posição é estabelecida.
+
+A **Taxa DI**, por outro lado, é uma taxa pós-fixada. O seu comportamento ao longo do período ainda não é conhecido no momento da negociação.
+
+Podemos pensar, portanto, em duas referências:
+
+```text
+Taxa pré
+   ↓
+negociada hoje
+
+Taxa DI
+   ↓
+observada ao longo do tempo
+```
+
+O resultado econômico do contrato está relacionado justamente à comparação entre essas duas exposições.
+
+---
+
+## Taxa e preço unitário
+
+O contrato possui um valor de referência de R$ 100.000 no vencimento.
+
+A partir da taxa negociada e do número de dias úteis até o vencimento, podemos obter o preço unitário:
+
+$$
+\boxed{
+PU =
+\frac{100.000}
+{\left(1+\frac{i}{100}\right)^{n/252}}
+}
+$$
+
+onde:
+
+- $i$ é a taxa negociada, em percentual ao ano;
+- $n$ é o número de dias úteis até o vencimento;
+- $252$ é a convenção de dias úteis utilizada na capitalização da taxa.
+
+O PU pode ser interpretado como o **valor presente dos R$ 100.000 do vencimento**, descontados pela taxa negociada.
+
+Por isso, a relação entre taxa e PU é inversa:
+
+$$
+i \uparrow
+\quad\Longrightarrow\quad
+PU \downarrow
+$$
+
+e
+
+$$
+i \downarrow
+\quad\Longrightarrow\quad
+PU \uparrow.
+$$
+
+A taxa e o PU são duas formas de expressar a mesma posição no DI1. 
+Como a relação entre eles é inversa:
+
+> **Comprar taxa = ganhar quando a taxa sobe = equivale a vender PU.**
+
+Analogamente:
+
+> **Vender taxa = ganhar quando a taxa cai = equivale a comprar PU.**
+
+---
+
+## Exemplo: da taxa para o PU
+
+Suponha uma taxa negociada de $4,50\%$ ao ano e 21 dias úteis até o vencimento.
+
+Então:
+
+$$
+PU =
+\frac{100.000}
+{(1+0,045)^{21/252}}
+$$
+
+obtendo aproximadamente:
+
+$$
+\boxed{PU \approx 99.633,86}
+$$
+
+O exemplo mostra por que taxa e PU caminham em sentidos opostos.
+
+Se a taxa utilizada para descontar os R$ 100.000 aumenta, o valor presente diminui.
+
+---
+
+## O PU transforma a taxa em dinheiro
+
+A taxa de juros é uma percentagem. Para calcular o resultado financeiro de uma posição futura, precisamos representar essa exposição em termos monetários. O PU cumpre esse papel.
+
+Podemos visualizar a relação da seguinte forma:
+
+```text
+Taxa negociada
+      ↓
+      PU
+      ↓
+Valor financeiro
+      ↓
+Resultado da posição
+```
+
+Assim, embora o mercado fale em **comprar ou vender taxa**, os ajustes financeiros da posição são calculados a partir do PU.
+
+---
+
+# DI1 e uma dívida pós-fixada
+
+Considere agora uma empresa que possui uma dívida remunerada a **100% da Taxa DI**.
+
+A empresa está exposta à variação da taxa:
+
+```text
+Dívida pós-fixada
+        ↓
+    DI sobe
+        ↓
+Custo financeiro sobe
+        ↓
+  Resultado piora
+```
+
+Portanto, o principal risco da empresa é:
+
+> **uma alta da Taxa DI.**
+
+Se a empresa deseja reduzir essa exposição, pode utilizar o contrato futuro de DI para fazer um hedge.
+
+---
+
+## Hedge: comprar taxa
+
+A empresa deseja assumir uma posição que tenha resultado positivo quando a Taxa DI subir.
+
+No DI1, isso significa:
+
+$$
+\boxed{
+\text{Comprar taxa}
+=
+\text{Vender PU}
+}
+$$
+
+A lógica econômica é:
+
+```text
+Dívida em DI
+      │
+      │ DI ↑
+      ▼
+Custo da dívida ↑
+      │
+      │ perda
+      ▼
+    HEDGE
+      │
+      │ comprar taxa
+      │ vender PU
+      ▼
+DI ↑ → taxa ↑ → PU ↓
+      │
+      ▼
+ganho no DI1
+```
+
+
+Considere uma empresa com dívida remunerada a 100% do DI.
+
+![](imagens/hedge_di1.png)
+
+A exposição econômica da empresa é a alta da taxa DI.
+
+Assim, temos exposições em sentidos opostos:
+
+$$
+\boxed{
+\text{perda na dívida}
++
+\text{ganho no DI1}
+}
+$$
+
+O objetivo não é necessariamente eliminar todo o risco, mas **reduzir a exposição da empresa à variação da Taxa DI**.
+
+---
+
+# O que significa "comprar taxa"?
+
+A expressão **comprar taxa** pode causar confusão inicialmente.
+
+A empresa não está simplesmente pagando uma taxa hoje.
+
+Ela está estabelecendo uma posição no contrato futuro associada a uma **taxa prefixada negociada hoje**.
+
+Essa taxa será comparada, ao longo do tempo, com a Taxa DI efetivamente observada.
+
+Podemos representar:
+
+```text
+Taxa pré negociada hoje
+          │
+          ▼
+     posição no DI1
+          │
+          │ comparação
+          ▼
+     Taxa DI realizada
+```
+
+Por isso, no mercado é comum ouvir:
+
+> "Comprei taxa."
+
+ou, de forma equivalente:
+
+> "Vendi PU."
+
+---
+
+# Quantidade de contratos
+
+Depois de determinar a direção do hedge, precisamos determinar seu tamanho.
+
+Uma primeira aproximação é:
+
+$$
+\boxed{
+N =
+\frac{\text{valor da dívida}}
+{PU_{\text{inicial}}}
+}
+$$
+
+onde:
+
+- $N$ é a quantidade de contratos;
+- o valor da dívida representa a exposição que queremos proteger;
+- $PU_{\text{inicial}}$ é o PU no momento da contratação.
+
+Por exemplo, para uma dívida de R$ 45 milhões e um PU próximo de R$ 100.000:
+
+$$
+N \approx
+\frac{45.000.000}{100.000}
+=
+450
+$$
+
+contratos.
+
+Essa é uma primeira aproximação da quantidade necessária. Na prática, o hedge pode não ser perfeito devido ao tamanho dos contratos, arredondamentos, diferenças de prazo e outras características da exposição.
+
+---
+
+# O mecanismo que precisamos acompanhar
+
+A partir daqui, o foco passa a ser entender como a posição é atualizada financeiramente ao longo do tempo.
+
+A cadeia é:
+
+```text
+Taxa negociada
+      ↓
+     PU
+      ↓
+Posição no DI1
+      ↓
+Preço de ajuste
+      ↓
+Fator de correção
+      ↓
+PU atualizado
+      ↓
+Ajuste diário
+      ↓
+Resultado acumulado
+      ↓
+Resultado do hedge
+```
+
+O ponto fundamental é que o contrato futuro **não espera até o vencimento para reconhecer todo o ganho ou toda a perda**.
+
+Os resultados são transferidos diariamente por meio do mecanismo de ajuste.
+
+---
+
+# Fator de correção e ajuste diário
+
+Nos dias seguintes à contratação, a referência da posição é atualizada de acordo com a Taxa DI.
+
+De forma simplificada:
+
+```text
+Preço de ajuste anterior
+          ↓
+   correção pela DI
+          ↓
+    PU atualizado
+          ↓
+comparação com o novo
+preço de ajuste
+          ↓
+     ajuste diário
+```
+
+O fator de correção é importante porque a referência anterior precisa ser atualizada pela taxa DI antes de ser comparada com o novo preço de ajuste.
+
+Assim, o cálculo do ajuste diário não deve ser entendido simplesmente como a diferença entre dois preços de ajuste consecutivos.
+
+A mecânica do contrato considera a atualização da referência anterior pela Taxa DI.
+
+---
+
+# Ponta ativa e ponta passiva
+
+Para acompanhar o resultado econômico do hedge, vamos utilizar duas expressões:
+
+> **Ponta ativa = aquilo que recebemos.**
+
+> **Ponta passiva = aquilo que pagamos.**
+
+No caso da empresa:
+
+```text
+Ponta passiva
+      ↓
+Dívida
+      ↓
+aquilo que a empresa precisa pagar
+
+
+Ponta ativa
+      ↓
+Resultado do hedge
+      ↓
+aquilo que a empresa recebe
+```
+
+O resultado combinado dessas duas pontas será o que nos permitirá avaliar se o hedge conseguiu transformar a exposição pós-fixada em uma exposição mais previsível.
+
+---
+
+# Exemplo com cinco dias úteis
+
+Para entender a mecânica completa, vamos utilizar a planilha `Futuro_DI1.xlsx`.
+
+Consideraremos um contrato com **cinco dias úteis até o vencimento**.
+
+A cada dia observaremos:
+
+- a Taxa DI;
+- o preço de ajuste;
+- o PU atualizado;
+- o ajuste diário;
+- o resultado acumulado.
+
+A sequência será:
+
+```text
+Dia 0
+  ↓
+PU inicial
+  ↓
+Dia 1
+  ↓
+correção pela DI
+  ↓
+PU atualizado
+  ↓
+preço de ajuste
+  ↓
+ajuste diário
+  ↓
+Dia 2
+  ↓
+correção pela DI
+  ↓
+...
+  ↓
+Vencimento
+```
+
+A planilha permite visualizar concretamente como a posição é atualizada dia a dia.
+
+---
+
+# Interpretação econômica do PU atualizado
+
+Uma forma útil de interpretar o mecanismo é imaginar duas posições.
+
+De um lado:
+
+> uma taxa prefixada, estabelecida no início da operação;
+
+do outro:
+
+> uma posição que evolui de acordo com a Taxa DI realizada.
+
+O PU atualizado representa a evolução da referência associada à Taxa DI.
+
+Assim, ao longo do tempo, estamos comparando:
+
+$$
+\boxed{
+\text{Taxa prefixada negociada}
+\quad\text{versus}\quad
+\text{Taxa DI realizada}
+}
+$$
+
+Essa comparação gera os ganhos e perdas da posição no DI1.
+
+---
+
+# Se a Taxa DI subir
+
+Suponha que a empresa tenha comprado taxa.
+
+Se a Taxa DI subir:
+
+$$
+DI\uparrow
+$$
+
+a taxa de mercado tende a subir:
+
+$$
+i\uparrow
+$$
+
+e, como a relação entre taxa e PU é inversa:
+
+$$
+PU\downarrow.
+$$
+
+Como a empresa está vendida em PU:
+
+$$
+PU\downarrow
+\quad\Longrightarrow\quad
+\text{ganho no DI1}.
+$$
+
+Ao mesmo tempo:
+
+$$
+DI\uparrow
+\quad\Longrightarrow\quad
+\text{aumento do custo da dívida}.
+$$
+
+Portanto:
+
+```text
+                 DI ↑
+                  │
+          ┌───────┴───────┐
+          │               │
+          ▼               ▼
+      Dívida ↑         Taxa ↑
+          │               │
+          ▼               ▼
+        perda            PU ↓
+                          │
+                          ▼
+                    ganho no DI1
+```
+
+Esse é o mecanismo fundamental do hedge.
+
+---
+
+# O que acontece no vencimento?
+
+Quando chegamos ao vencimento:
+
+$$
+n=0.
+$$
+
+Logo:
+
+$$
+PU =
+\frac{100.000}{(1+i)^0}
+=
+100.000.
+$$
+
+Portanto:
+
+$$
+\boxed{PU_{\text{vencimento}}=100.000}
+$$
+
+O PU converge para o valor de referência do contrato.
+
+A sequência de ajustes diários distribui financeiramente os ganhos e perdas ao longo da vida da posição.
+
+---
+
+# Resultado conjunto do hedge
+
+No final, não devemos analisar apenas o resultado do DI1.
+
+Precisamos considerar:
+
+$$
+\boxed{
+\text{Resultado da dívida}
++
+\text{Resultado do DI1}
+}
+$$
+
+O objetivo do hedge é fazer com que essa combinação seja mais previsível.
+
+Em uma situação idealizada:
+
+$$
+\boxed{
+\text{Dívida pós-fixada}
++
+\text{Hedge}
+\approx
+\text{Dívida prefixada}
+}
+$$
+
+Portanto, o derivativo não existe para gerar lucro isoladamente.
+
+Ele é utilizado para **alterar a exposição ao risco**.
+
+---
+
+# Encerramento da posição
+
+Uma posição futura pode ser encerrada antes do vencimento por meio de uma operação oposta.
+
+Se o investidor está comprado:
+
+$$
+\text{comprado}
+\quad\longrightarrow\quad
+\text{vender mesma quantidade}
+$$
+
+Se está vendido:
+
+$$
+\text{vendido}
+\quad\longrightarrow\quad
+\text{comprar mesma quantidade}
+$$
+
+Assim, a posição líquida passa a ser zero.
+
+```text
+Posição comprada
+       ↓
+Venda da mesma quantidade
+       ↓
+Posição encerrada
+```
+
+---
+
+# Laboratório: Futuro_DI1.xlsx
+
+Agora vamos utilizar a planilha para acompanhar a mecânica completa do contrato.
+
+O objetivo é observar, dia a dia:
+
+1. a taxa DI;
+2. o PU inicial;
+3. o preço de ajuste;
+4. o fator de correção;
+5. o PU atualizado;
+6. o ajuste diário;
+7. o resultado acumulado;
+8. a quantidade de contratos;
+9. o resultado da dívida;
+10. o resultado conjunto do hedge.
+
+A pergunta central será:
+
+> **Como uma empresa com uma dívida pós-fixada em DI utiliza o DI1 para reduzir a sua exposição à alta da taxa de juros?**
+
+A partir da planilha, deixamos a interpretação conceitual e passamos para a **mecânica numérica do contrato**.
+
+![](imagens/futuro_di1a.png)
+
+![](imagens/futuro_di1b.png)
+
+
+
+
+
+
+# O DI1 como fonte de informação
+
+Os contratos futuros não servem apenas para hedge e especulação.
+
+Os preços também contêm informação sobre as condições esperadas para as taxas de juros.
+
+A estrutura de vencimentos do DI1 pode ser utilizada para construir **taxas a termo**, isto é, taxas de juros implícitas para períodos futuros.
+
+## Da estrutura a termo à taxa a termo
+
+Imagine que, em determinado momento, o mercado apresente as seguintes taxas:
+
+| Prazo | Taxa implícita |
+|---|---:|
+| 6 meses | 12,0% a.a. |
+| 12 meses | 13,0% a.a. |
+
+Podemos utilizar essas duas taxas para calcular a taxa implícita entre o mês 6 e o mês 12.
+
+A ideia é simples:
+
+> Qual deve ser a taxa aplicada entre o sexto e o décimo segundo mês para que investir durante os 12 meses seja equivalente a investir durante os primeiros 6 meses e, depois, reinvestir durante os 6 meses seguintes?
+
+### Cálculo
+
+Se utilizarmos capitalização composta, temos:
+
+$$
+(1+R_{12})^{1}
+=
+(1+R_6)^{1/2}(1+f_{6,12})^{1/2}
+$$
+
+onde:
+
+- $R_6$ = taxa à vista para 6 meses;
+- $R_{12}$ = taxa à vista para 12 meses;
+- $f_{6,12}$ = taxa a termo entre os meses 6 e 12.
+
+Isolando a taxa a termo:
+
+$$
+f_{6,12}
+=
+\left[
+\frac{(1+R_{12})}
+{(1+R_6)^{1/2}}
+\right]^2-1
+$$
+
+Substituindo os valores:
+
+$$
+f_{6,12}
+=
+\left[
+\frac{1{,}13}
+{(1{,}12)^{1/2}}
+\right]^2-1
+$$
+
+Portanto,
+
+$$
+\boxed{f_{6,12}\approx 14{,}01\%\text{ a.a.}}
+$$
+
+Ou seja, a estrutura de taxas de 12% para 6 meses e 13% para 12 meses é consistente, sob essa convenção, com uma taxa anualizada de aproximadamente **14,0% para o período entre o sexto e o décimo segundo mês**.
+
+::: {.callout-note}
+## O que significa essa taxa?
+
+A taxa de 14,0% não significa necessariamente que o mercado **prevê** uma taxa de juros de 14,0% daqui a seis meses.
+
+Ela é uma **taxa implícita nos preços de mercado**.
+
+Para entender por quê, precisamos distinguir:
+
+$$
+\text{taxa a termo}
+\neq
+\text{expectativa pura}
+$$
+
+A taxa observada no mercado pode incorporar diferentes componentes, como:
+
+- expectativas sobre as taxas de juros;
+- prêmio de risco;
+- liquidez;
+- condições de financiamento;
+- demanda e oferta pelos contratos;
+- outros fatores específicos do mercado.
+
+:::
+
+## O papel do prêmio de risco
+
+Considere uma situação hipotética em que os participantes do mercado esperem que a taxa de juros futura seja aproximadamente 13%.
+
+Mesmo assim, a taxa a termo pode estar em 14%.
+
+Uma possível explicação é a existência de um **prêmio de risco**.
+
+De forma simplificada:
+
+$$
+\text{taxa a termo}
+\approx
+\text{taxa esperada}
++
+\text{prêmio de risco}
+$$
+
+Por exemplo:
+
+$$
+14\%
+\approx
+13\%
++
+1\%
+$$
+
+Nesse caso, os 14% observados no mercado não representariam uma expectativa de 14%. Parte da taxa seria uma compensação pelo risco.
+
+::: {.callout-warning}
+## Atenção: não confunda preço e previsão
+
+Uma das interpretações equivocadas mais comuns é afirmar:
+
+> "O DI está precificando uma taxa de 14%, portanto o mercado espera que a taxa futura seja 14%."
+
+Isso pode ser **excessivamente forte**.
+
+O que podemos afirmar diretamente é:
+
+> **Os preços dos contratos DI são consistentes com determinada estrutura de taxas e, a partir dela, podemos calcular taxas a termo.**
+
+A interpretação dessas taxas como expectativas exige hipóteses adicionais sobre prêmio de risco, liquidez e funcionamento do mercado.
+:::
+
+## Por que olhar vários vencimentos?
+
+O exemplo anterior utiliza apenas dois vencimentos.
+
+Na prática, podemos observar vários contratos DI1:
+
+| Vencimento | Taxa implícita |
+|---|---:|
+| 1 mês | 11,8% |
+| 3 meses | 12,0% |
+| 6 meses | 12,4% |
+| 9 meses | 12,8% |
+| 12 meses | 13,0% |
+| 18 meses | 13,2% |
+| 24 meses | 13,4% |
+
+A sequência dessas taxas constitui a **estrutura a termo das taxas de juros**.
+
+A partir dela, podemos calcular diversas taxas a termo:
+
+$$
+f_{1,3},\quad
+f_{3,6},\quad
+f_{6,9},\quad
+f_{9,12},\quad \ldots
+$$
+
+Isso permite analisar não apenas o nível das taxas, mas também **como o mercado está precificando diferentes períodos futuros**.
+
+## Uma interpretação econômica
+
+Suponha que a curva apresente:
+
+$$
+R_6 < R_{12}
+$$
+
+Isso significa que a taxa para um horizonte de 12 meses é superior à taxa para 6 meses.
+
+Nesse caso, a taxa a termo para o período entre 6 e 12 meses será superior às taxas dos primeiros períodos.
+
+Isso pode ser compatível com uma expectativa de **elevação das taxas de juros**, mas não prova que o mercado espere uma alta.
+
+Da mesma forma, uma estrutura decrescente:
+
+$$
+R_6 > R_{12}
+$$
+
+pode ser compatível com expectativas de redução das taxas futuras, mas também pode refletir outros componentes incorporados aos preços.
+
+::: {.callout-note}
+## A mensagem principal
+
+A estrutura de vencimentos do DI1 permite transformar preços de mercado em **informações sobre taxas implícitas e taxas a termo**.
+
+Essas informações são extremamente úteis para analisar o que o mercado está precificando.
+
+Mas devemos separar duas afirmações:
+
+**Afirmação 1 - diretamente observável:**
+
+> O mercado negocia contratos a determinados preços, dos quais podemos extrair taxas implícitas e a termo.
+
+**Afirmação 2 - interpretação econômica:**
+
+> Essas taxas representam aquilo que o mercado espera que aconteça com os juros.
+
+A segunda afirmação é mais forte e exige hipóteses adicionais.
+
+$$
+\boxed{
+\text{Preço de mercado}
+\rightarrow
+\text{Taxa implícita}
+\rightarrow
+\text{Taxa a termo}
+\rightarrow
+\text{Interpretação econômica}
+}
+$$
+
+À medida que avançamos, passamos do que é **diretamente observado no mercado** para uma **interpretação econômica** que depende de hipóteses adicionais.
+:::
+
+# Do DI1 ao dólar futuro
+
+A mesma lógica de **não arbitragem** que utilizamos nos contratos a termo aparece no mercado cambial.
+
+Considere duas alternativas economicamente equivalentes para obter dólares no futuro:
+
+1. comprar dólares hoje, financiar a posição em reais e carregar os dólares até o vencimento;
+2. contratar hoje a compra dos dólares para uma data futura.
+
+Se os preços fossem muito diferentes, seria possível montar uma estratégia de arbitragem comprando a alternativa mais barata e vendendo a mais cara. Portanto, em equilíbrio, o preço futuro deve ser compatível com o custo de carregar a moeda até o vencimento.
+
+## Paridade de juros
+
+Em uma representação simplificada, podemos escrever:
+
+$$
+\boxed{
+F_0
+=
+S_0
+\frac{(1+r_{BR})^T}{(1+r_{US})^T}
+}
+$$
+
+onde:
+
+- $F_0$ = preço futuro determinado hoje para o dólar;
+- $S_0$ = preço do dólar à vista (spot);
+- $r_{BR}$ = taxa de juros doméstica;
+- $r_{US}$ = taxa de juros em dólares;
+- $T$ = prazo da operação.
+
+Interpretação econômica:
+
+> **o preço futuro do dólar é determinado pelo dólar à vista e pelo diferencial de remuneração entre reais e dólares.**
+
+Se a remuneração em reais aumenta, tudo o mais constante, o dólar futuro tende a aumentar. Se a remuneração em dólares aumenta, o efeito é o oposto.
+
+## Convenção brasileira
+
+No mercado brasileiro, a relação é expressa pelas convenções específicas dos contratos de DI1, DDI e dólar futuro. Uma representação simplificada é:
+
+$$
+\boxed{
+F_t
+=
+PTAX_{t-1}
+\frac{(1+DI1_t)^{du/252}}
+{1+DDI_t\,dc/360}
+}
+$$
+
+onde:
+
+- $PTAX_{t-1}$ = PTAX do dia útil anterior, conforme a convenção utilizada;
+- $DI1_t$ = taxa do futuro de DI;
+- $du$ = dias úteis até o vencimento;
+- $DDI_t$ = taxa do futuro de cupom cambial;
+- $dc$ = dias corridos até o vencimento.
+
+A diferença entre as bases de contagem é importante: o DI1 utiliza **252 dias úteis**, enquanto o DDI utiliza **360 dias corridos** na convenção apresentada.
+
+::: {.callout-important}
+### Ideia econômica
+
+A fórmula pode ser lida como:
+
+$$
+\boxed{
+\text{Dólar futuro}
+=
+\text{PTAX}
+\times
+\frac{\text{remuneração em reais}}{\text{remuneração em dólares}}
+}
+$$
+
+Não é uma fórmula isolada do mercado de câmbio. Ela conecta **câmbio, DI1 e DDI** por meio da não arbitragem.
+:::
+
+## A imagem que resume a relação
+
+
+![Formação do preço do dólar futuro: paridade de juros e convenção brasileira.](imagens/formacao_dolar_futuro.png){width=90% fig-align="center"}
+![Formação do preço do dólar futuro: paridade de juros e convenção brasileira.](imagens/formacao_dolar_futuro_v2.png){width=90% fig-align="center"}
+## Consequências imediatas
+
+Da relação acima, mantendo os demais componentes constantes:
+
+$$
+DI1\uparrow
+\quad\Longrightarrow\quad
+F_t\uparrow
+$$
+
+e
+
+$$
+DDI\uparrow
+\quad\Longrightarrow\quad
+F_t\downarrow.
+$$
+
+Isso cria uma ponte direta entre os mercados:
+
+```text
+                 DI1
+                  │
+            juros em reais
+                  │
+                  ▼
+PTAX ───────► DÓLAR FUTURO ◄────── DDI
+                  ▲                  │
+                  │                  │
+             câmbio            cupom cambial
+```
+
+> **É essa conexão que queremos entender antes de estudar a mecânica do DDI.**
+
+# O que é o cupom cambial?
+
+O **cupom cambial** pode ser entendido, de forma econômica, como a remuneração em dólares associada a uma aplicação em reais, levando em conta a variação cambial.
+
+Uma forma intuitiva de entender a operação é começar com dólares.
+
+Imagine um investidor estrangeiro que possui dólares e deseja aplicar recursos no Brasil.
+
+A sequência é:
+
+```text
+Dólares
+   ↓
+Conversão para reais
+   ↓
+Aplicação no Brasil
+   ↓
+Remuneração em DI
+   ↓
+Conversão de volta para dólares
+```
+
+O retorno final em dólares depende simultaneamente:
+
+- da taxa de juros em reais;
+- da taxa de câmbio;
+- da remuneração em dólares.
+
+Por isso, o cupom cambial é uma variável central na relação entre **juros e câmbio**.
+
+# Exemplo intuitivo de cupom cambial
+
+Suponha um investidor com:
+
+$$
+R\$100.000.
+$$
+
+A taxa de câmbio inicial é:
+
+$$
+S_0=R\$5,50/\text{US\$}.
+$$
+
+Então ele compra aproximadamente:
+
+$$
+\frac{100.000}{5,50}
+=
+US\$18.181,82.
+$$
+
+Suponha que aplique os dólares a 1% ao ano.
+
+Após um ano:
+
+$$
+18.181,82(1,01)
+=
+US\$18.363,64.
+$$
+
+Se a taxa de câmbio no final do período for:
+
+$$
+S_1=R\$5,80/\text{US\$},
+$$
+
+a conversão de volta para reais produzirá aproximadamente:
+
+$$
+18.363,64\times5,80
+=
+R\$106.509,09.
+$$
+
+O investimento produziu aproximadamente 6,51% em reais.
+
+A relação entre a remuneração em dólares e a variação cambial ajuda a entender o conceito de **cupom cambial**.
+
+::: {.callout-important}
+**Ideia central**
+
+O cupom cambial representa, de forma intuitiva, o **custo de financiamento em dólares no mercado brasileiro**.
+
+Uma forma simplificada de pensar nele é como a diferença entre a taxa de juros doméstica e a variação do câmbio. Porém, **essa diferença é apenas uma aproximação intuitiva**: o cálculo efetivo precisa considerar o prazo e colocar as taxas em uma base comparável, pois elas podem ser expressas com diferentes formas de capitalização e seguem convenções específicas do mercado.
+
+:::
+
+# Cupom cambial e DDI
+
+Na B3, o contrato futuro de **DDI** permite negociar exposição ao cupom cambial.
+
+O DDI é frequentemente apresentado como futuro de **cupom cambial sujo**, em contraste com operações estruturadas de cupom cambial limpo, como o FRA.
+
+A lógica econômica do DDI pode ser representada por:
+
+$$
+PU_{DDI}
+=
+\frac{100.000}
+{1+CC\frac{dc}{360}}
+$$
+
+em uma representação simplificada.
+
+Assim, podemos converter PU em taxa:
+
+$$
+\boxed{
+CC=
+\left(
+\frac{100.000}{PU_{DDI}}-1
+\right)
+\frac{360}{dc}
+}
+$$
+
+A convenção exata deve seguir as especificações do contrato negociado. A ideia, porém, é a mesma do DI1: **taxa e PU têm relação inversa**. Assim, comprar taxa DDI equivale a vender PU DDI, enquanto vender taxa DDI equivale a comprar PU DDI.
+
+## DI1 e DDI: a mesma lógica, variáveis diferentes
+
+| | DI1 | DDI |
+|:--|:--|:--|
+| Variável econômica | Juros em reais | Cupom cambial |
+| Cotação | Taxa | Taxa |
+| Unidade financeira | PU | PU |
+| Base de contagem | 252 dias úteis | 360 dias corridos |
+| Relação taxa × PU | Inversa | Inversa |
+
+O ponto importante é que o DDI não deve aparecer como uma fórmula nova e isolada. Ele é a peça que representa, no mercado brasileiro, a remuneração cambial usada na formação do dólar futuro.
+
+# DDI, DI1 e dólar futuro
+
+Uma das conexões mais interessantes do mercado brasileiro é:
+
+```text
+                 DI1
+                  │
+            taxa em reais
+                  │
+                  ▼
+PTAX ───────► Dólar futuro ◄────── Cupom cambial
+                  ▲
+                  │
+                 DDI
+```
+
+A relação de não arbitragem permite combinar:
+
+- PTAX/dólar à vista;
+- DI1;
+- DDI/cupom cambial;
+
+para obter uma referência para o dólar futuro.
+
+Em uma forma simplificada:
+
+$$
+\boxed{
+F_0
+=
+S_0
+\frac{(1+DI)^{du/252}}
+{(1+CC)^{dc/360}}
+}
+$$
+
+Isso mostra por que o mercado cambial brasileiro não deve ser estudado isoladamente do mercado de juros.
+
+# Dólar futuro e hedge cambial
+
+Considere uma empresa brasileira que receberá:
+
+$$
+US\$10\text{ milhões}
+$$
+
+daqui a três meses.
+
+Seu problema é a conversão desse recebimento para reais.
+
+Se o dólar cair:
+
+```text
+Dólar ↓
+   ↓
+Valor em reais do recebimento ↓
+   ↓
+Resultado da empresa piora
+```
+
+A empresa pode vender dólar futuro para criar uma exposição que tenda a compensar a queda do dólar.
+
+```text
+Recebimento em dólar
+        +
+posição vendida em dólar futuro
+        ↓
+redução da exposição cambial
+```
+
+# Por que o cupom cambial é importante?
+
+O cupom cambial permite conectar três mercados:
+
+$$
+\boxed{
+\text{Juros em reais}
+\leftrightarrow
+\text{Câmbio}
+\leftrightarrow
+\text{Juros em dólares}
+}
+$$
+
+Isso é importante para:
+
+- precificação de dólar futuro;
+- hedge cambial;
+- análise de arbitragem;
+- operações de financiamento;
+- análise de fluxos internacionais de capital.
+
+Além disso, ajuda a explicar por que o custo de proteção cambial pode variar mesmo quando o dólar à vista permanece relativamente estável.
+
+# Exercício aplicado - reconstruindo o dólar futuro
+
+Considere os seguintes dados:
+
+- PTAX do dia útil anterior;
+- PU do DI1;
+- PU do DDI;
+- dias úteis até o vencimento;
+- dias corridos até o vencimento.
+
+Calcule:
+
+1. a taxa DI implícita;
+2. o cupom cambial;
+3. o dólar futuro implícito;
+4. compare com o preço observado no mercado;
+5. discuta se existe uma diferença de preço compatível com arbitragem.
+
+A lógica do exercício é:
+
+$$
+PU_{DI1}
+\rightarrow
+DI
+$$
+
+e
+
+$$
+PU_{DDI}
+\rightarrow
+CC
+$$
+
+e finalmente:
+
+$$
+DI+CC+PTAX
+\rightarrow
+F_{\text{dólar}}.
+$$
+
+::: {.callout-tip}
+### Objetivo do exercício
+
+Não queremos apenas calcular uma fórmula.
+
+Queremos entender como diferentes mercados se conectam por meio da **não arbitragem**.
+:::
+
+# O que precisamos dominar ao final deste capítulo?
+
+O aluno deve conseguir explicar:
+
+1. O que diferencia um futuro de um contrato a termo?
+2. Qual é a função da margem?
+3. O que é o ajuste diário?
+4. Como uma posição futura é encerrada?
+5. Qual é a diferença entre long e short?
+6. O que significa comprar taxa no DI1?
+7. Por que taxa e PU se movem em sentidos opostos?
+8. Como o DI1 pode ser utilizado em um hedge?
+9. O que é uma taxa a termo?
+10. Por que uma taxa a termo não deve ser interpretada automaticamente como previsão?
+11. O que é cupom cambial?
+12. Qual é a relação entre DI, cupom cambial e dólar futuro?
+13. O que é o DDI?
+14. Como PTAX, DI1 e DDI podem ser combinados para reconstruir o dólar futuro?
+
+# Exercícios
+
+## Exercício 1 - Long e short
+
+Um contrato futuro apresenta os seguintes preços de ajuste:
+
+$$
+100,\quad 102,\quad 99,\quad 101.
+$$
+
+Calcule o resultado acumulado de:
+
+a) uma posição comprada;
+
+b) uma posição vendida.
+
+## Exercício 2 - DI1
+
+Considere:
+
+$$
+i=5\%,\qquad n=30.
+$$
+
+Calcule o PU aproximado.
+
+Depois explique por que um aumento da taxa reduz o PU.
+
+## Exercício 3 - Hedge
+
+Uma empresa possui dívida pós-fixada em DI.
+
+a) Qual é o risco?
+
+b) A empresa quer ganhar ou perder quando o DI sobe?
+
+c) Deve comprar ou vender taxa no DI1?
+
+d) Qual é a posição correspondente em PU?
+
+## Exercício 4 - Cupom cambial
+
+Considere:
+
+$$
+S_0=5,50,
+\qquad
+S_1=5,80,
+\qquad
+i_{US}=1\%.
+$$
+
+Repita o exemplo dos R\$ 100.000 e calcule o retorno aproximado em reais.
+
+## Exercício 5 - Dólar futuro
+
+Considere:
+
+$$
+S_0=5,50,
+\qquad
+DI=13\%,
+\qquad
+CC=5\%.
+$$
+
+Calcule uma aproximação para o dólar futuro para um horizonte de um ano, usando convenções compatíveis.
+
+Discuta economicamente por que o resultado depende tanto do DI quanto do cupom cambial.
+
+# Resumo
+
+Neste capítulo aprendemos que:
+
+- contratos futuros são padronizados e negociados em mercados organizados;
+- margem e ajuste diário são componentes fundamentais da estrutura;
+- futuros podem ser utilizados para hedge, especulação e arbitragem;
+- no DI1, a taxa negociada e o PU possuem relação inversa;
+- uma dívida pós-fixada em DI possui exposição à alta da taxa;
+- a estrutura de vencimentos do DI1 pode fornecer informação de mercado sobre a trajetória das taxas;
+- o dólar futuro depende do dólar à vista e do diferencial de remuneração entre reais e dólares;
+- o cupom cambial conecta os mercados de juros e câmbio;
+- o DDI permite negociar exposição ao cupom cambial;
+- DI1, DDI e PTAX podem ser combinados para analisar a formação do dólar futuro;
+- a relação entre esses mercados é uma aplicação concreta do princípio de não arbitragem.
+
+::: {.callout-important}
+## Ideia central
+
+**Os mercados futuros não devem ser estudados como mercados isolados.**
+
+O DI1, o DDI e o dólar futuro estão conectados.
+
+A partir da não arbitragem, podemos escrever a cadeia:
+
+$$
+\boxed{
+PTAX
++
+DI1
++
+DDI
+\longrightarrow
+Dólar\ futuro
+}
+$$
+
+Essa conexão será a base para os próximos capítulos sobre hedge de juros e câmbio.
+:::
+
+# Atividade - *Rogue Trader*
+
+Como complemento ao estudo dos mercados futuros, assista ao filme:
+
+> **_Rogue Trader_ (1999)** - *A Fraude*
+
+O filme conta a história de **Nick Leeson**, operador do Barings Bank, e permite observar, em um caso real, como operações com derivativos podem gerar perdas muito grandes quando combinadas com **alavancagem, posições especulativas e falhas de controle de risco**.
+
+::: {.callout-note}
+### O que observar durante o filme?
+
+Não é necessário memorizar detalhes da história. Procure identificar:
+
+1. Qual era a posição/exposição de Nick Leeson?
+2. Ele estava fazendo hedge ou especulando?
+3. Como as perdas foram aumentando?
+4. Por que a alavancagem tornou o problema maior?
+5. Quais mecanismos de controle de risco falharam?
+6. Por que esconder as perdas agravou o problema?
+7. O que a história ensina sobre a importância de limites, margem, controles e segregação de funções?
+:::
+
+## Para discussão em aula
+
+Após assistir ao filme, pense na seguinte pergunta:
+
+> **Em que momento uma operação que deu errado deixa de ser apenas um problema de mercado e passa a ser um problema de gestão de riscos?**
+
+A discussão será retomada quando estudarmos **hedge, alavancagem e gestão de riscos com derivativos**.
+

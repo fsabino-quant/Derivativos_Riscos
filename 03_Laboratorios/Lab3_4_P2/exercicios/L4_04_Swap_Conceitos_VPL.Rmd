@@ -1,0 +1,74 @@
+
+```{r data_generation, echo = FALSE, results = "hide"}
+library(exams)
+
+banco_itens <- c(
+  "O cupom cambial pode ser calibrado impondo VPL igual a zero.",
+  "Fluxos em datas diferentes devem ser comparados em valor presente.",
+  "O VPL depende das convenções de prazo e capitalização adotadas.",
+  "A ponta DI pode usar DU/252 na convenção indicada.",
+  "A ponta cambial pode usar DC/360 na convenção indicada.",
+  "VPL inicial zero não elimina a exposição futura do swap.",
+  "A soma simples de fluxos em datas diferentes é sempre o VPL.",
+  "VPL inicial zero significa ausência de risco futuro.",
+  "A ponta DI usa necessariamente dias corridos sobre 360.",
+  "A ponta cambial usa necessariamente dias úteis sobre 252.",
+  "A calibração do cupom torna o valor das duas pontas invariável no tempo.",
+  "O sinal do VPL independe de qual ponta é recebida e qual é paga."
+)
+
+banco_gabarito <- c(
+  TRUE, TRUE, TRUE, TRUE, TRUE, TRUE,
+  FALSE, FALSE, FALSE, FALSE, FALSE, FALSE
+)
+
+idx <- sample(seq_along(banco_itens), size = 6, replace = FALSE)
+
+itens <- banco_itens[idx]
+gabarito <- banco_gabarito[idx]
+
+exsolution <- paste(as.integer(gabarito), collapse = "")
+```
+
+Question
+========
+
+Julgue as afirmações sobre calibração do cupom cambial e valor presente.
+
+A quantidade de afirmações verdadeiras é aleatória, podendo variar entre zero e seis. Foram programadas seis afirmações verdadeiras e seis falsas, das quais seis são sorteadas.
+
+Marque todas as afirmações que considerar verdadeiras.
+
+```{r, echo=FALSE, results="asis"}
+answerlist(itens, markup = "markdown")
+```
+
+Solution
+========
+
+As classificações abaixo seguem a mesma ordem das afirmações apresentadas no enunciado.
+
+```{r, echo=FALSE, results="asis"}
+answerlist(
+  ifelse(gabarito, "Verdadeira", "Falsa"),
+  markup = "markdown"
+)
+```
+
+A calibração do cupom cambial pode ser realizada impondo que o valor presente líquido (VPL) inicial do swap seja igual a zero.
+
+Fluxos financeiros que ocorrem em datas diferentes precisam ser trazidos a uma mesma data de referência para serem comparados. O cálculo depende das convenções de prazo e capitalização utilizadas.
+
+Na convenção adotada, a ponta DI utiliza dias úteis sobre 252, enquanto a ponta cambial utiliza dias corridos sobre 360.
+
+Um VPL inicial igual a zero não significa ausência de risco futuro. Alterações nas taxas de juros, no câmbio e nas condições de mercado podem modificar o valor econômico das pontas do swap.
+
+Além disso, o sinal do VPL depende da perspectiva adotada, isto é, de quais fluxos são recebidos e quais são pagos.
+
+Meta-information
+================
+exname: L4_04_Swap_Conceitos_VPL
+extype: mchoice
+exsolution: `r exsolution`
+expoints: 1
+exshuffle: TRUE

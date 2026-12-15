@@ -1,0 +1,1294 @@
+---
+title: "Opções"
+subtitle: "Derivativos e Riscos"
+format:
+  html:
+    toc: true
+    number-sections: true
+  pdf:
+    toc: true
+    number-sections: true
+---
+
+# Objetivos da aula
+
+Ao final desta aula, o aluno deverá ser capaz de:
+
+- interpretar estratégias básicas com opções;
+- entender a lógica da árvore binomial;
+- compreender a ideia central do modelo Black-Scholes.
+
+## Árvore binomial
+
+A árvore binomial fornece uma forma intuitiva de precificar opções a partir de
+**não arbitragem e replicação**.
+
+A ideia central é muito simples: em cada período, admitimos que o preço do
+ativo pode assumir dois valores possíveis.
+
+Se hoje o ativo vale $S_0$, ao final de um período podemos ter:
+
+$$
+S_u=S_0u
+$$
+
+ou
+
+$$
+S_d=S_0d,
+$$
+
+onde:
+
+- $u$ = fator de alta;
+- $d$ = fator de queda.
+
+A formulação clássica está associada ao modelo de **Cox, Ross e Rubinstein
+(1979)**. O modelo é particularmente útil porque torna explícita a relação
+entre **replicação, arbitragem e preço da opção**.
+
+### O que significa replicar uma opção?
+
+**Replicar uma opção** significa construir uma carteira que produza
+**exatamente os mesmos payoffs da opção nos diferentes estados possíveis do
+mercado**.
+
+No caso mais simples, podemos combinar:
+
+- uma quantidade $\Delta$ do ativo-objeto;
+- uma posição em um ativo livre de risco.
+
+Escolhemos essas posições de modo que a carteira produza o mesmo payoff da
+opção tanto no cenário de alta quanto no cenário de queda.
+
+Essa ideia está diretamente relacionada à **paridade put-call** que vimos
+anteriormente. Naquele caso, mostramos que duas carteiras que produzem os
+mesmos payoffs no vencimento devem ter o mesmo valor hoje.
+
+Agora vamos usar exatamente a mesma ideia de outra forma: temos o payoff de uma
+opção e queremos descobrir **qual combinação da ação e do ativo livre de risco
+consegue reproduzir esse payoff**.
+
+Por exemplo, para uma call:
+
+$$
+\text{Call}
+\quad\longleftrightarrow\quad
+\Delta\text{ ações}+B\text{ no ativo livre de risco}.
+$$
+
+Queremos encontrar $\Delta$ e $B$ de modo que a carteira produza exatamente o
+mesmo payoff da call nos dois estados possíveis:
+
+
+
+$$
+\Delta S_u+B(1+r_f)^{\Delta t}=C_u
+$$
+
+e
+
+$$
+\Delta S_d+B(1+r_f)^{\Delta t}=C_d.
+$$
+
+
+Se a carteira e a opção produzem exatamente os mesmos fluxos de caixa futuros,
+elas devem ter o mesmo valor hoje. Caso contrário, seria possível comprar a
+alternativa mais barata e vender a mais cara, criando uma oportunidade de
+arbitragem.
+
+Assim, a lógica da árvore pode ser resumida como:
+
+$$
+\boxed{
+\text{replicar o payoff}
+\;\longrightarrow\;
+\text{não arbitragem}
+\;\longrightarrow\;
+\text{preço da opção}
+}
+$$
+
+Vamos ver primeiro como isso funciona em uma árvore de **um período**.
+
+
+## Modelo binomial de um período
+
+Considere:
+
+$$S_0=100$$
+
+e suponha que, ao final do período:
+
+$$S_u=120$$
+
+e
+
+$$S_d=80.$$
+
+Podemos representar a dinâmica do ativo por:
+
+```text
+                 120
+                /
+      100 -----<
+                \
+                 80
+```
+
+Considere uma call europeia com:
+
+$$K=100.$$
+
+Os payoffs no vencimento são:
+
+$$C_u=\max(120-100,0)=20$$
+
+e
+
+$$C_d=\max(80-100,0)=0.$$
+
+A árvore da call é:
+
+```text
+                  20
+                 /
+       C_0 -----<
+                 \
+                   0
+```
+
+O problema de precificação consiste em descobrir o valor $C_0$ hoje.
+
+## Carteira replicante
+
+A ideia fundamental é construir uma carteira com:
+
+- $\Delta$ unidades do ativo;
+- $B$ investido em um ativo livre de risco.
+
+Queremos que essa carteira produza exatamente o mesmo payoff da call em
+qualquer um dos dois estados futuros.
+
+No estado de alta:
+
+$$
+\Delta S_u+B(1+r_f)^{\Delta t}=C_u.
+$$
+
+No estado de baixa:
+
+$$
+\Delta S_d+B(1+r_f)^{\Delta t}=C_d.
+$$
+
+Subtraindo as duas equações:
+
+$$
+\Delta(S_u-S_d)=C_u-C_d.
+$$
+
+Portanto:
+
+$$
+\boxed{
+\Delta=
+\frac{C_u-C_d}{S_u-S_d}
+}
+$$
+
+No nosso exemplo:
+
+$$
+\Delta=
+\frac{20-0}{120-80}
+=0{,}5.
+$$
+
+Ou seja, a carteira replicante contém **0,5 unidade do ativo**.
+
+Agora podemos encontrar a posição no ativo livre de risco:
+
+$$
+B=
+\frac{C_d-\Delta S_d}
+{(1+r_f)^{\Delta t}}.
+$$
+
+Se $r_f=5\%$ no período e $\Delta t=1$:
+
+$$
+B=
+\frac{0-0{,}5(80)}
+{1{,}05}
+=-38{,}095.
+$$
+
+O valor negativo de $B$ significa que, em vez de investir no ativo livre de
+risco, **tomamos emprestados R\$ 38,095 hoje**.
+
+Esse empréstimo crescerá para:
+
+$$
+38{,}095(1{,}05)=40
+$$
+
+no vencimento.
+
+Assim, a carteira replicante consiste em:
+
+- comprar 0,5 unidade do ativo, com custo de R\$ 50;
+- tomar emprestados R\$ 38,095;
+- investimento líquido hoje:
+
+$$
+50-38{,}095=11{,}905.
+$$
+
+Portanto, o valor atual da carteira replicante é:
+
+$$
+C_0=\Delta S_0+B.
+$$
+
+Logo:
+
+$$
+C_0=0{,}5(100)-38{,}095
+$$
+
+$$
+\boxed{C_0=11{,}905}
+$$
+
+Agora podemos verificar se a carteira realmente replica a call.
+
+### Estado de alta
+
+$$
+0{,}5(120)-38{,}095(1{,}05)
+=60-40
+=20.
+$$
+
+Como o payoff da call no estado de alta é $C_u=20$:
+
+$$
+\boxed{\text{Payoff da carteira}=C_u}
+$$
+
+### Estado de baixa
+
+$$
+0{,}5(80)-38{,}095(1{,}05)
+=40-40
+=0.
+$$
+
+Como o payoff da call no estado de baixa é $C_d=0$:
+
+$$
+\boxed{\text{Payoff da carteira}=C_d}
+$$
+
+Portanto, a carteira produz exatamente os mesmos payoffs da call nos dois
+estados.
+
+Esse é o significado de **replicar** uma opção.
+
+O preço da call, portanto, deve ser igual ao custo de montar essa carteira:
+
+$$
+\boxed{C_0=11{,}905}
+$$
+
+Esse é o preço da call consistente com a ausência de arbitragem.
+
+::: {.callout-important}
+A lógica é:
+
+$$
+\boxed{
+\text{mesmos payoffs futuros}
+\Longrightarrow
+\text{mesmo preço hoje}
+}
+$$
+
+Se duas carteiras geram exatamente os mesmos payoffs em todos os estados
+possíveis, elas não podem ter preços diferentes sem criar uma oportunidade
+de arbitragem.
+
+:::
+
+## Probabilidade neutra ao risco
+
+Já encontramos o preço da call construindo uma **carteira replicante**.
+
+Existe, porém, uma segunda forma de escrever exatamente o mesmo resultado.
+
+Em vez de construir explicitamente a carteira com $\Delta$ unidades do ativo e
+uma posição no ativo livre de risco, podemos atribuir pesos aos dois estados
+possíveis da árvore.
+
+Chamaremos esses pesos de:
+
+- $q$: peso atribuído ao estado de alta;
+- $1-q$: peso atribuído ao estado de baixa.
+
+Escolhemos $q$ de modo que o retorno esperado do ativo, usando esses pesos,
+seja exatamente igual ao retorno do ativo livre de risco:
+
+$$
+qS_u+(1-q)S_d
+=
+S_0(1+r_f)^{\Delta t}.
+$$
+
+Dividindo por $S_0$ e usando
+
+$$
+u=\frac{S_u}{S_0},
+\qquad
+d=\frac{S_d}{S_0},
+$$
+
+obtemos:
+
+$$
+qu+(1-q)d=(1+r_f)^{\Delta t}.
+$$
+
+Resolvendo para $q$:
+
+$$
+\boxed{
+q=
+\frac{(1+r_f)^{\Delta t}-d}{u-d}
+}
+$$
+
+No nosso exemplo:
+
+$$
+u=\frac{120}{100}=1{,}20,
+\qquad
+d=\frac{80}{100}=0{,}80.
+$$
+
+Com $r_f=5\%$ e $\Delta t=1$:
+
+$$
+q=
+\frac{1{,}05-0{,}80}{1{,}20-0{,}80}
+=0{,}625.
+$$
+
+Portanto:
+
+$$
+q=0{,}625,
+\qquad
+1-q=0{,}375.
+$$
+
+Esses pesos permitem calcular o preço da opção como o **valor presente do
+payoff esperado sob a medida neutra ao risco**:
+
+$$
+\boxed{
+C_0=
+\frac{
+qC_u+(1-q)C_d
+}{
+(1+r_f)^{\Delta t}
+}
+}
+$$
+
+No nosso exemplo:
+
+$$
+C_0=
+\frac{0{,}625(20)+0{,}375(0)}
+{1{,}05}
+$$
+
+$$
+\boxed{C_0=11{,}905}
+$$
+
+Chegamos exatamente ao mesmo preço obtido pela carteira replicante.
+
+Isso não é coincidência: as duas abordagens são formas diferentes de aplicar o
+mesmo princípio de **não arbitragem**.
+
+::: {.callout-note}
+A probabilidade $q$ **não é necessariamente a probabilidade real** de o ativo
+subir.
+
+Ela é uma **probabilidade neutra ao risco**, construída de modo que o preço
+calculado seja consistente com a ausência de arbitragem.
+:::
+
+### Replicação e probabilidade neutra ao risco são duas faces da mesma ideia
+
+No modelo binomial de um período, podemos pensar na precificação de duas
+formas:
+
+| Abordagem | Ideia |
+|---|---|
+| **Carteira replicante** | Construir uma carteira de ativo + ativo livre de risco que reproduza o payoff |
+| **Probabilidade neutra ao risco** | Calcular o valor esperado do payoff sob $q$ e descontar à taxa livre de risco |
+
+As duas abordagens produzem o mesmo preço porque estão fundamentadas no
+mesmo princípio de **não arbitragem**.
+
+### Put no modelo binomial
+
+A mesma lógica vale para uma put.
+
+No nosso exemplo:
+
+$$P_u=\max(100-120,0)=0$$
+
+e
+
+$$P_d=\max(100-80,0)=20.$$
+
+Pela probabilidade neutra ao risco:
+
+$$
+P_0=
+\frac{
+qP_u+(1-q)P_d
+}{1+r_f}.
+$$
+
+Logo:
+
+$$
+P_0=
+\frac{
+0{,}625(0)+0{,}375(20)
+}{1{,}05}
+$$
+
+$$
+\boxed{P_0=7{,}143}
+$$
+
+A put pode também ser obtida pela carteira replicante, exatamente como a
+call.
+
+### Vários períodos: backward induction
+
+Com vários períodos, a árvore passa a ter vários nós.
+
+A lógica é:
+
+1. construir os preços possíveis do ativo;
+2. calcular os payoffs da opção na data de vencimento;
+3. voltar um período;
+4. calcular o valor da opção em cada nó;
+5. repetir até chegar ao período inicial.
+
+Esse procedimento é chamado de **backward induction**.
+
+Em um nó qualquer:
+
+$$
+\boxed{
+C_t=
+\frac{
+qC_u+(1-q)C_d
+}{
+(1+r_f)^{\Delta t}
+}
+}
+$$
+
+para uma opção europeia.
+
+A grande vantagem pedagógica da árvore binomial é permitir visualizar como o
+valor da opção hoje depende dos diferentes estados possíveis do ativo no
+futuro.
+
+### Opções americanas na árvore
+
+A árvore binomial permite tratar opções americanas de maneira natural porque,
+em cada nó anterior ao vencimento, podemos comparar:
+
+\text{valor do exercício imediato}
+
+com
+
+\text{valor de continuação}.
+
+Para uma call:
+
+$$
+\boxed{
+C_t=
+\max\left[
+S_t-K,\,
+\frac{qC_u+(1-q)C_d}
+{(1+r_f)^{\Delta t}}
+\right]
+}
+$$
+
+Para uma put:
+
+$$
+\boxed{
+P_t=
+\max\left[
+K-S_t,\,
+\frac{qP_u+(1-q)P_d}
+{(1+r_f)^{\Delta t}}
+\right]
+}
+$$
+
+Essa possibilidade de comparar exercício imediato e continuação é uma das
+principais vantagens da árvore para opções americanas.
+
+No vencimento, não há mais decisão de continuar: calcula-se simplesmente o
+payoff. Para uma call:
+
+$$C_T=\max(S_T-K,0).$$
+
+Para uma put:
+
+$$P_T=\max(K-S_T,0).$$
+
+Nos períodos anteriores ao vencimento, a diferença entre os estilos aparece
+na indução para trás:
+
+| Opção europeia | Opção americana |
+|---|---|
+| apenas valor de continuação | máximo entre continuação e exercício imediato |
+| $V_t=\dfrac{qV_u+(1-q)V_d}{(1+r_f)^{\Delta t}}$ | $V_t=\max\left(\text{continuação},\text{exercício}
+\right)$ |
+
+Portanto, na opção europeia a decisão de exercício não entra antes do
+vencimento. Na americana, ela é avaliada em cada nó.
+
+### Construindo a árvore a partir da volatilidade
+
+Para construir uma árvore com vários períodos, dividimos o prazo até o
+vencimento em $n$ intervalos:
+
+$$
+\boxed{\Delta t=\frac{T}{n}}
+$$
+
+No modelo de Cox, Ross e Rubinstein (CRR), uma especificação comum é:
+
+$$
+\boxed{u=e^{\sigma\sqrt{\Delta t}}}
+$$
+
+e
+$$
+\boxed{d=\frac{1}{u}=e^{-\sigma\sqrt{\Delta t}}}
+$$
+
+onde:
+
+- $\sigma$ = volatilidade do ativo;
+- $\Delta t$ = tamanho de cada intervalo de tempo;
+- $T$ = prazo até o vencimento;
+- $n$ = número de períodos.
+
+Quando usamos a taxa livre de risco em capitalização contínua, o fator de
+crescimento do ativo livre de risco em cada período é:
+
+$$R=e^{r_f\Delta t}.$$
+
+Assim, a probabilidade neutra ao risco é:
+
+$$
+\boxed{
+q=\frac{e^{r_f\Delta t}-d}{u-d}
+}
+$$
+
+Essa é a forma utilizada na parametrização contínua da árvore. Ela é equivalente à expressão anterior quando a taxa é escrita
+na convenção correspondente de capitalização.
+
+A volatilidade determina os fatores $u$ e $d$, isto é, o tamanho dos
+movimentos de alta e de baixa da árvore:
+
+$$
+u=e^{\sigma\sqrt{\Delta t}},
+\qquad
+d=e^{-\sigma\sqrt{\Delta t}}.
+$$
+
+A probabilidade neutra ao risco é então escolhida de modo que o preço do ativo,
+sob essa probabilidade, cresça à taxa livre de risco:
+
+$$
+q u+(1-q)d=e^{r_f\Delta t}.
+$$
+
+### Da árvore binomial ao Black-Scholes
+
+A árvore trabalha com:
+
+- tempo discreto;
+- número finito de estados;
+- movimentos de alta e baixa.
+
+Quando aumentamos o número de períodos e reduzimos o tamanho de cada
+intervalo, a árvore pode ser usada para aproximar um modelo de tempo
+contínuo.
+
+No limite, sob a parametrização adequada, a precificação binomial converge
+para o modelo **Black-Scholes**.
+
+Essa conexão é importante:
+
+$$
+\boxed{
+\text{Árvore binomial}
+\quad
+\xrightarrow[\Delta t\to0]{}
+\quad
+\text{Black-Scholes}
+}
+$$
+
+O artigo de Cox, Ross e Rubinstein mostra explicitamente essa relação entre o
+modelo binomial e o limite contínuo do Black-Scholes.
+
+---
+
+## Introdução ao modelo Black-Scholes
+
+O modelo **Black-Scholes** leva a lógica de precificação por não arbitragem
+para um ambiente de tempo contínuo e fornece uma fórmula fechada para o
+preço de opções europeias sob determinadas hipóteses.
+
+Para uma **call europeia sobre um ativo que não distribui dividendos**:
+
+$$
+\boxed{
+C_0=
+S_0N(d_1)-Ke^{-rT}N(d_2)
+}
+$$
+
+Para uma **put europeia**:
+
+$$
+\boxed{
+P_0=
+Ke^{-rT}N(-d_2)-S_0N(-d_1)
+}
+$$
+
+onde:
+
+$$
+\boxed{
+d_1=
+\frac{
+\ln(S_0/K)+(r+\sigma^2/2)T
+}{
+\sigma\sqrt{T}
+}
+}
+$$
+
+e:
+
+$$
+\boxed{
+d_2=d_1-\sigma\sqrt{T}
+}
+$$
+
+Aqui:
+
+- $S_0$ = preço à vista do ativo;
+- $K$ = preço de exercício;
+- $r$ = taxa livre de risco, com capitalização contínua;
+- $T$ = tempo até o vencimento;
+- $\sigma$ = volatilidade do ativo;
+- $N(\cdot)$ = função de distribuição acumulada da normal padrão.
+
+::: {.callout-important}
+A fórmula de Black-Scholes não deve ser vista como uma fórmula isolada.
+
+A sequência conceitual é:
+
+$$
+\boxed{
+\text{payoff}
+\rightarrow
+\text{replicação}
+\rightarrow
+\text{não arbitragem}
+\rightarrow
+\text{árvore binomial}
+\rightarrow
+\text{tempo contínuo}
+\rightarrow
+\text{Black-Scholes}
+}
+$$
+:::
+
+### O que está por trás da fórmula?
+
+A fórmula de Black-Scholes pode ser entendida como o resultado de levar a lógica
+da árvore binomial para um número cada vez maior de períodos.
+
+Na árvore:
+
+$$
+S_{t+\Delta t}\in
+\{S_tu,S_td\}.
+$$
+
+À medida que o número de períodos aumenta e
+
+$$
+\Delta t\rightarrow0,
+$$
+
+a árvore converge para uma representação de tempo contínuo do comportamento
+do preço do ativo.
+
+Sob as hipóteses do modelo, o preço do ativo segue um processo de movimento
+browniano geométrico e, consequentemente, o preço futuro do ativo tem
+distribuição lognormal.
+
+O resultado da precificação pode ser escrito em termos da distribuição normal
+padrão.
+
+Por isso aparecem na fórmula:
+
+$$
+N(d_1)
+\quad\text{e}\quad
+N(d_2).
+$$
+
+Nesta aula, o objetivo é compreender a **estrutura econômica e matemática**
+da fórmula e sua conexão com a árvore binomial.
+
+A derivação completa, que envolve cálculo estocástico, o lema de Itô e a
+equação diferencial de Black-Scholes, está além do objetivo desta aula.
+
+### Interpretação de $d_1$ e $d_2$
+
+Os termos $d_1$ e $d_2$ condensam em duas quantidades as informações sobre:
+
+- preço atual do ativo;
+- strike;
+- taxa de juros;
+- volatilidade;
+- tempo até o vencimento.
+
+Temos:
+
+$$
+d_1=
+\frac{
+\ln(S_0/K)+(r+\sigma^2/2)T
+}{
+\sigma\sqrt T
+}
+$$
+
+e:
+
+$$
+d_2=d_1-\sigma\sqrt T.
+$$
+
+A diferença entre eles é:
+
+$$
+\boxed{
+d_1-d_2=\sigma\sqrt T
+}
+$$
+
+O termo $\sigma\sqrt T$ mostra a importância conjunta da volatilidade e do
+tempo para a dispersão dos preços possíveis.
+
+### Exemplo numérico
+
+Considere:
+
+$$S_0=100,\qquad K=100,$$
+
+$$
+r=5\%=0{,}05,
+\qquad
+\sigma=20\%=0{,}20,
+\qquad
+T=1.
+$$
+
+Então:
+
+$$
+d_1=
+\frac{
+\ln(100/100)+(0{,}05+0{,}20^2/2)(1)
+}{
+0{,}20\sqrt1
+}
+$$
+
+$$d_1=0{,}35.$$
+
+Logo:
+
+$$d_2=0{,}35-0{,}20=0{,}15.$$
+
+Usando a distribuição normal padrão:
+
+$$N(d_1)\approx0{,}6368$$
+
+e
+
+$$N(d_2)\approx0{,}5596.$$
+
+Assim:
+
+$$
+C_0=
+100(0{,}6368)
+-
+100e^{-0{,}05}(0{,}5596)
+$$
+
+$$
+\boxed{C_0\approx10{,}45}
+$$
+
+Para a put:
+
+$$
+P_0=
+100e^{-0{,}05}(1-0{,}5596)
+-
+100(1-0{,}6368)
+$$
+
+$$
+\boxed{P_0\approx5{,}57}
+$$
+
+### O que determina o preço da opção?
+
+A fórmula mostra que o valor depende principalmente de:
+
+$$
+\boxed{
+S_0,\ K,\ r,\ T,\ \sigma
+}
+$$
+
+Mantidos os demais fatores constantes:
+
+| Variável | Efeito sobre call | Efeito sobre put |
+|---|---|---|
+| $S_0\uparrow$ | tende a aumentar | tende a diminuir |
+| $K\uparrow$ | tende a diminuir | tende a aumentar |
+| $T\uparrow$ | geralmente aumenta | geralmente aumenta |
+| $\sigma\uparrow$ | aumenta | aumenta |
+| $r\uparrow$ | aumenta | diminui |
+
+A volatilidade merece atenção especial.
+
+Quanto maior a volatilidade, maior a dispersão dos possíveis preços futuros do
+ativo. Como o payoff de uma opção é assimétrico, maior volatilidade tende a
+aumentar o valor tanto de calls quanto de puts.
+
+### Black-Scholes e a árvore binomial
+
+Os dois modelos partem da mesma ideia econômica fundamental:
+
+$$
+\boxed{\text{ausência de arbitragem}}
+$$
+
+A diferença está na forma de representar a dinâmica do ativo.
+
+| Árvore binomial | Black-Scholes |
+|---|---|
+| Tempo discreto | Tempo contínuo |
+| Dois movimentos possíveis em cada período | Evolução contínua do preço |
+| Precificação por indução para trás | Fórmula fechada |
+| Trata opções americanas naturalmente | Fórmula básica para opções europeias |
+| Permite visualizar os diferentes estados do ativo | Resume a precificação em uma expressão analítica |
+
+A árvore binomial é especialmente útil para entender **como** a precificação
+funciona.
+
+O Black-Scholes é especialmente útil para obter rapidamente o preço teórico
+de uma opção europeia.
+
+### Hipóteses básicas do Black-Scholes
+
+Na formulação introdutória utilizada nesta aula, consideramos:
+
+- opção europeia;
+- ativo-objeto sem dividendos;
+- taxa livre de risco constante;
+- volatilidade constante;
+- negociação contínua;
+- ausência de custos de transação;
+- possibilidade de tomar emprestado ou aplicar à taxa livre de risco;
+- ausência de oportunidades de arbitragem.
+
+Essas hipóteses são importantes porque delimitam o ambiente em que a fórmula
+é interpretada.
+
+::: {.callout-note}
+As **Greeks**, a volatilidade implícita e o **delta hedge** serão tratados em
+uma aula posterior. Aqui, o objetivo é estabelecer a ligação entre a
+precificação por árvore e a fórmula de Black-Scholes.
+:::
+
+### Paridade put-call e Black-Scholes
+
+A paridade put-call continua válida para as opções europeias sob as mesmas condições de ausência de arbitragem:
+
+$$
+\boxed{
+C_0+Ke^{-rT}=P_0+S_0
+}
+$$
+
+As fórmulas de Black-Scholes para call e put são consistentes com essa relação.
+
+Portanto, a paridade não é uma alternativa ao Black-Scholes.
+
+Ela é uma **restrição de não arbitragem** que deve ser respeitada pelos preços das opções europeias.
+
+## Estratégias com opções
+
+As opções podem ser combinadas para construir diferentes perfis de risco e retorno.
+
+As estratégias podem ser usadas para:
+
+- proteção (*hedge*);
+- geração de renda;
+- especulação;
+- exposição à volatilidade;
+- limitar ganhos e perdas.
+
+## Referências complementares
+
+- **Rochman, Ricardo.** *Derivativos: Avaliação de Opções com o Modelo de
+  Árvore Binomial.* **Incrédulo Financeiro**.
+  YouTube. [Assistir a aula no YouTube](https://www.youtube.com/watch?v=K1h8kpTcDqs&utm_source=chatgpt.com)
+
+- **Rochman, Ricardo.** *Derivativos: Exemplo
+  apreçamento de opções pelo modelo binomial.*
+  [Assistir a aula no YouTube](https://www.youtube.com/watch?v=MMAa4lJ4aTY&utm_source=chatgpt.com)
+  
+
+## Estratégias com opções
+
+As opções podem ser combinadas para construir diferentes perfis de risco e retorno.
+
+As estratégias podem ser usadas para:
+
+- proteção (*hedge*);
+- geração de renda;
+- especulação;
+- exposição à volatilidade;
+- limitar ganhos e perdas.
+
+
+## Borboleta
+
+Uma **borboleta** combina opções com três preços de exercício e produz um perfil de payoff concentrado em torno de uma determinada região (limita as perdas e ganhos).
+
+Uma forma clássica com calls é:
+
+$$
++\text{Call}(K_1)-2\text{Call}(K_2)+\text{Call}(K_3)
+$$
+
+com:
+
+$$K_1<K_2<K_3$$
+
+A estratégia representa uma aposta em **baixa volatilidade**, com ganho concentrado próximo ao strike intermediário.
+
+![Butterfly](imagens/butterfly.png)
+![Butterfly](imagens/butterfly_long.png)
+![Butterfly](imagens/butterfly_payoff.png)
+
+## Straddle
+
+O **straddle** combina uma call e uma put com o mesmo strike e vencimento.
+
+### Compra de straddle
+
+$$
++\text{Call}(K)+\text{Put}(K)
+$$
+
+O investidor aposta que o ativo terá uma **grande movimentação**, para cima ou para baixo.
+
+Se o ativo permanecer próximo de $K$, as opções podem perder grande parte do valor pago.
+
+### Venda de straddle
+
+$$
+-\text{Call}(K)-\text{Put}(K)
+$$
+
+É uma posição que se beneficia de uma baixa movimentação do ativo, mas assume risco elevado caso ocorra uma grande oscilação.
+
+::: {.callout-note}
+É útil pensar no straddle como uma estratégia de **compra ou venda de volatilidade**. A direção do ativo é menos importante do que o tamanho da movimentação.
+
+![Straddle](imagens/straddle.png)
+![Long Straddle](imagens/long_straddle.png)
+![Short Straddle](imagens/short_straddle.png)
+
+
+## Vídeo complementar — Straddle e risco
+
+Assista ao vídeo:
+
+[**Derivativos: Como um Trader Quebrou um Banco Centenário**](https://www.youtube.com/watch?v=aEm236v_T7s&t=1623s)
+
+O vídeo apresenta um caso relacionado ao **straddle** e ajuda a entender, em uma situação real, como a combinação de opções pode produzir exposições importantes a risco.
+
+![Straddle](imagens/nick_leeson.png)
+![Nikkei 225 - 1995](imagens/nikkei_1995.png)
+![Nikkei 225 - 1995](imagens/nick_leeson2.png)
+
+## Filme — *Rogue Trader*
+
+Como complemento a discussão sobre derivativos, risco e controle de posições, assista ao filme:
+
+[**Rogue Trader (1999)**](https://www.youtube.com/watch?v=7qhyfLzJ320)
+
+O filme apresenta o caso de Nick Leeson e ajuda a oservar, em um caso aplicado, como posições em derivativos podem gerar perdas/riscos muito maiores quando combinadas com **alavancagem e falhas de controle de risco**.
+
+## Outras estratégias com opções
+
+As opções podem ser combinadas para construir estratégias com diferentes perfis de risco e retorno.
+
+Existem diversas estratégias estruturadas, como:
+
+- protective put;
+- covered call;
+- travas de alta e de baixa;
+- straddle;
+- strangle;
+- butterfly;
+- entre outras.
+
+Não é necessário estudar todas essas estratégias neste momento. O princípio geral é sempre o mesmo:
+
+> **uma estratégia de opções pode ser analisada somando os payoffs das posições que a compõem.**
+
+Neste curso, vamos destacar uma combinação particularmente importante para a compreensão de **não arbitragem e paridade put-call**: o **Box Spread**.
+
+## Box de quatro pontas (Box Spread)
+
+O **Box Spread** é uma estratégia formada por quatro opções, utilizando dois preços de exercício:
+
+$$
+K_1<K_2
+$$
+
+A estrutura combina:
+
+- uma trava de alta com calls;
+- uma trava de baixa com puts.
+
+A posição é:
+
+$$
++\text{Call}(K_1)
+-\text{Call}(K_2)
++\text{Put}(K_2)
+-\text{Put}(K_1)
+$$
+
+Essa combinação é chamada de **box de quatro pontas** porque envolve quatro posições em opções.
+
+## Payoff no vencimento
+
+Podemos analisar o payoff considerando três regiões para o preço do ativo.
+
+### Caso 1 - $S_T\leq K_1$
+
+As duas calls estão fora do dinheiro e:
+
+$$
+\text{Call}(K_1)=\text{Call}(K_2)=0
+$$
+
+As duas puts produzem:
+
+$$
+(K_2-S_T)-(K_1-S_T)
+$$
+
+Logo:
+
+$$
+K_2-K_1
+$$
+
+### Caso 2 - $K_1<S_T<K_2$
+
+A call com strike $K_1$ está dentro do dinheiro:
+
+$$
+S_T-K_1
+$$
+
+A put com strike $K_2$ também está dentro do dinheiro:
+
+$$
+K_2-S_T
+$$
+
+Somando:
+
+$$
+(S_T-K_1)+(K_2-S_T)=K_2-K_1
+$$
+
+### Caso 3 - $S_T\geq K_2$
+
+As duas puts estão fora do dinheiro.
+
+As calls produzem:
+
+$$
+(S_T-K_1)-(S_T-K_2)
+$$
+
+Portanto:
+
+$$
+K_2-K_1
+$$
+
+Em qualquer situação:
+
+$$
+\boxed{\text{Payoff do Box}=K_2-K_1}
+$$
+
+O resultado é, portanto, **independente do preço do ativo no vencimento**.
+
+## Exemplo
+
+Considere:
+
+$$
+K_1=100,\qquad K_2=110
+$$
+
+O payoff do Box será:
+
+$$
+K_2-K_1=110-100=10
+$$
+
+| $S_T$ | Calls | Puts | Payoff do Box |
+|---:|---:|---:|---:|
+| 80 | 0 | 10 | 10 |
+| 100 | 0 | 10 | 10 |
+| 105 | 5 | 5 | 10 |
+| 110 | 10 | 0 | 10 |
+| 130 | 10 | 0 | 10 |
+
+O ponto importante é que o Box transforma quatro opções em um **payoff determinístico**:
+
+$$
+\boxed{\text{Payoff futuro}=K_2-K_1}
+$$
+
+## Box e não arbitragem
+
+Se o Box garante um pagamento de $K_2-K_1$ no vencimento, seu preço hoje deve ser compatível com o valor presente desse pagamento.
+
+Com uma taxa livre de risco contínua:
+
+$$
+\boxed{
+B_0=(K_2-K_1)e^{-rT}
+}
+$$
+
+Com capitalização discreta:
+
+$$
+\boxed{
+B_0=\frac{K_2-K_1}{(1+r)^T}
+}
+$$
+
+A ideia é a mesma utilizada em outros argumentos de **não arbitragem**:
+
+$$
+\boxed{
+\text{mesmo payoff futuro}
+\quad\Longrightarrow\quad
+\text{mesmo preço hoje}
+}
+$$
+
+Se o preço observado do Box estiver suficientemente distante desse valor teórico, depois de considerar custos de transação e outras fricções, pode existir uma oportunidade de arbitragem.
+
+## Relação com a paridade put-call
+
+O Box Spread também ajuda a entender por que a **paridade put-call** é uma relação de não arbitragem.
+
+Ao combinar calls e puts com diferentes strikes, podemos construir uma posição cujo payoff é conhecido antecipadamente.
+
+Assim, a paridade put-call não é apenas uma fórmula para calcular o preço de uma opção. Ela é uma consequência da ideia mais geral de **replicação e não arbitragem**.
+
+::: {.callout-note}
+O Box Spread é uma estratégia de quatro pontas cujo payoff no vencimento é constante. Seu principal objetivo neste curso é ilustrar a relação entre **combinação de opções, replicação, valor presente e não arbitragem**. Não é necessário memorizar a estratégia; o importante é saber construir e analisar o payoff.
+:::
+
+## Outras estratégias e perfis de risco
+
+O Box Spread é apenas uma das muitas combinações possíveis de opções.
+
+De acordo com o perfil de risco desejado, um investidor pode combinar opções e outros ativos para construir estratégias com diferentes características de:
+
+- proteção contra perdas;
+- participação em altas ou quedas;
+- geração de receita;
+- limitação de ganhos ou perdas;
+- exposição à volatilidade;
+- assimetria entre ganhos e perdas.
+
+Entre as estratégias conhecidas estão o **protective put**, **covered call**, **travas**, **straddle**, **strangle** e **butterfly**.
+
+Neste curso, não será necessário estudar detalhadamente todas essas estruturas. O princípio fundamental permanece:
+
+$$
+\boxed{
+\text{Payoff da estratégia}
+=
+\sum \text{Payoffs das posições}
+}
+$$
+
+A partir dessa regra, praticamente qualquer estratégia pode ser analisada.

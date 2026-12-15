@@ -1,0 +1,109 @@
+---
+title: "Prova 1 - Derivativos e Riscos"
+subtitle: "ECO 02090"
+format:
+  pdf:
+    documentclass: article
+    geometry: margin=1.8cm
+    fontsize: 12pt
+    number-sections: false
+    colorlinks: false
+  html:
+    toc: false
+---
+
+**Nome:** \rule{10cm}{0.4pt} \rule{3cm}{0.4pt}
+
+**Matrícula:** \hfill
+
+## Instruções
+
+- Prova individual, sem consulta. É permitida calculadora simples.
+- Apresente os cálculos e justifique as decisões econômicas. Respostas sem desenvolvimento podem receber apenas parte da pontuação.
+- Use as convenções e hipóteses explicitadas em cada questão.
+- Arredonde quantidades de contratos para números inteiros quando necessário e explique o critério.
+- Despreze custos de transação, impostos e diferenças de liquidez, salvo quando a questão pedir que você discuta essas fricções.
+
+\newpage
+
+## Questão 1 - Contratos futuros, ajuste diário e margem (13 pontos)
+
+Uma empresa comprou **12 contratos futuros** sobre um índice. Cada ponto do índice vale **R$10 por contrato**. A posição foi aberta quando o futuro estava em 128.400 pontos. Os preços de ajuste nos três dias seguintes foram:
+
+| Momento | Preço de ajuste |
+|---|---:|
+| Abertura | 128.400 |
+| Dia 1 | 127.600 |
+| Dia 2 | 127.100 |
+| Dia 3 (encerramento) | 126.900 |
+
+Considere que a posição permaneceu aberta durante os três dias e foi encerrada ao preço de ajuste do Dia 3.
+
+**a)** Calcule o ajuste financeiro de cada dia e o resultado acumulado da posição. Indique o sinal do resultado em cada dia. (5 pontos)
+
+**b)** Suponha que, após o encerramento da posição, um colega afirme que a empresa não deveria ter recebido ou pago ajustes diariamente, pois o resultado financeiro só deveria ser apurado no vencimento. Explique por que o contrato futuro utiliza ajustes diários e quais são as finalidades desse mecanismo para a gestão das posições e dos riscos dos participantes. (3 pontos)
+
+**c)** Por que uma chamada de margem não representa, por si só, uma perda adicional? Explique a finalidade dos recursos depositados como margem e o que acontece com eles ao final do contrato. (2 pontos)
+
+**d)** Alguém afirma: “Como a empresa depositou margem de garantia, esse valor é o máximo que ela pode perder”. Avalie a afirmação e justifique a sua resposta, explicando se as perdas podem ultrapassar o valor depositado como margem de garantia e o que pode acontecer se isso ocorrer. Indique também de que fatores depende a perda financeira da posição. (3 pontos)
+
+\newpage
+
+## Questão 2 - Hedge de uma dívida pós-fixada com DI1 (13 pontos)
+
+Uma empresa possui uma dívida de **R$ 5.000.000** cujo custo varia com a taxa DI. A empresa teme uma elevação das taxas de juros. Considere:
+
+- PU inicial do DI1: **R$ 98.500**;
+- a posição efetiva deve ser um número inteiro de contratos;
+- durante o período, o PU de ajuste do DI1 cai de R$ 98.500 para R$ 98.100;
+- ignore, neste exercício, diferenças de prazo, atualização do PU e risco de base ao calcular o resultado aproximado do futuro.
+
+**a)** A empresa deve comprar ou vender DI1 para se proteger de uma alta da taxa DI? Explique a relação entre taxa e PU. (2 pontos)
+
+**b)** Qual o número teórico de contratos? Indique a posição inteira mais próxima. (3 pontos)
+
+**c)** Calcule o ganho ou a perda aproximada da posição em DI1 quando o PU cai de R$ 98.500 para R$ 98.100. Use a quantidade inteira escolhida no item (b). (2 pontos)
+
+**d)** Explique por que uma elevação da taxa DI tende a aumentar o custo da dívida e, simultaneamente, gerar um ganho na posição vendida em DI1. Você pode utilizar a fórmula do preço unitário (PU) do DI1 para fundamentar a sua resposta. Por que esses resultados tendem a se compensar, mas não necessariamente na mesma magnitude? Apresente dois motivos pelos quais o hedge pode não eliminar completamente o risco da empresa. (6 pontos)
+
+\newpage
+
+## Questão 3 - Payoffs, resultados e paridade put-call (17 pontos)
+
+Considere opções europeias sobre uma ação que não paga dividendos. O preço atual da ação é $S_0=100$, o strike é $X=100$, o prazo é de um ano e a taxa livre de risco é de 5% ao ano, com capitalização contínua. No mercado, observam-se:
+
+- call: $c_0=9$;
+- put: $p_0=6$.
+
+Despreze custos de transação e suponha que seja possível negociar todos os instrumentos nas cotações informadas.
+
+**a)** Uma investidora compra uma call e paga prêmio 9. Calcule o payoff e o resultado líquido no vencimento se $S_T=120$ e se $S_T=80$. (3 pontos)
+
+**b)** Escreva a relação de paridade put-call para opções europeias sem dividendos e calcule os dois lados usando os dados do enunciado. Use $Xe^{-rT}$ como valor presente do strike. (6 pontos)
+
+**c)** Os preços observados satisfazem a paridade? Se não, identifique qual lado está relativamente barato e descreva as posições necessárias para explorar a discrepância no modelo sem custos. (6 pontos)
+
+**d)** Explique por que a existência de uma diferença numérica entre preços não basta, em um mercado real, para garantir uma arbitragem realizável. Apresente dois fatores que podem impedir que a oportunidade identificada no modelo teórico se traduza em lucro efetivo. (2 pontos)
+
+\newpage
+
+## Questão 4 - Árvore binomial, contrato digital e mercado de previsão (12 pontos)
+
+Um ativo vale hoje $S_0=100$. Ao final de **um** período, pode valer $S_u=120$ ou $S_d=80$. O fator bruto livre de risco para o período é $R=(1+r_f)=1{,}05$. Considere um contrato digital que paga **R$ 1** se o estado de alta ocorrer e **R$ 0** se o estado de baixa ocorrer.
+
+Um modelo estatístico estima probabilidade de alta $\hat{p}_{\text{modelo}}=0{,}60$. Um contrato de mercado com o mesmo evento está sendo negociado por $p_{\text{mercado}}=0{,}55$.
+
+**a)** Calcule os fatores $u$ e $d$. (2 pontos)
+
+**b)** Parta da condição de neutralidade ao risco,
+
+$$
+qS_u+(1-q)S_d=S_0(1+r_f)^{\Delta t}
+$$
+(o retorno esperado do ativo deve ser igual ao retorno do ativo livre de risco) para derivar a expressão da probabilidade neutra ao risco (q) e calcular o seu valor numérico. Em seguida, utilize esse resultado para calcular o preço teórico $D_0$ do contrato digital. (6 pontos)
+
+**c)** Explique a diferença entre $\hat{p}_{\text{modelo}}$, $q$, $D_0$ e $p_{\text{mercado}}$. Por que $q$ não deve ser interpretada automaticamente como a probabilidade estatística real do evento? (4 pontos)
+
+---
+
+**Ao terminar, confira os sinais dos resultados, as unidades e a interpretação econômica de cada resposta.**

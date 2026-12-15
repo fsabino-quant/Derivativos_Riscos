@@ -1,0 +1,319 @@
+---
+title: "Estratégias com Opções"
+subtitle: "Derivativos e Riscos"
+format:
+  html:
+    toc: true
+    number-sections: true
+  pdf:
+    toc: true
+    number-sections: true
+---
+
+# Objetivos da aula
+
+Ao final desta aula, o aluno deverá ser capaz de:
+
+- interpretar estratégias básicas com opções.
+
+
+## Estratégias com opções
+
+As opções podem ser combinadas para construir diferentes perfis de risco e retorno.
+
+As estratégias podem ser usadas para:
+
+- proteção (*hedge*);
+- geração de renda;
+- especulação;
+- exposição à volatilidade;
+- limitar ganhos e perdas.
+
+
+## Borboleta
+
+Uma **borboleta** combina opções com três preços de exercício e produz um perfil de payoff concentrado em torno de uma determinada região (limita as perdas e ganhos).
+
+Uma forma clássica com calls é:
+
+$$
++\text{Call}(X_1)-2\text{Call}(X_2)+\text{Call}(X_3)
+$$
+
+com:
+
+$$X_1<X_2<X_3$$
+
+A estratégia representa uma aposta em **baixa volatilidade**, com ganho concentrado próximo ao strike intermediário.
+
+![Butterfly](imagens/butterfly.png)
+
+
+Obs: podem aparecer alguns pequenos erros nos desenhos gerados pela IA.
+
+![Butterfly](imagens/butterfly_long.png)
+
+![Butterfly](imagens/butterfly_payoff.png)
+
+## Straddle
+
+O **straddle** combina uma call e uma put com o mesmo strike e vencimento.
+
+### Compra de straddle
+
+$$
++\text{Call}(X)+\text{Put}(X)
+$$
+
+O investidor aposta que o ativo terá uma **grande movimentação**, para cima ou para baixo.
+
+Se o ativo permanecer próximo de $X$, as opções podem perder grande parte do valor pago.
+
+### Venda de straddle
+
+$$
+-\text{Call}(X)-\text{Put}(X)
+$$
+
+É uma posição que se beneficia de uma baixa movimentação do ativo, mas assume risco elevado caso ocorra uma grande oscilação.
+
+::: {.callout-note}
+É útil pensar no straddle como uma estratégia de **compra ou venda de volatilidade**. A direção do ativo é menos importante do que o tamanho da movimentação.
+
+![Straddle](imagens/straddle.png)
+![Long Straddle](imagens/long_straddle.png)
+![Short Straddle](imagens/short_straddle.png)
+
+
+## Vídeo complementar — Straddle e risco
+
+Assista ao vídeo:
+
+[**Derivativos: Como um Trader Quebrou um Banco Centenário**](https://www.youtube.com/watch?v=aEm236v_T7s&t=1623s)
+
+O vídeo apresenta um caso relacionado ao **straddle** e ajuda a entender, em uma situação real, como a combinação de opções pode produzir exposições importantes a risco.
+
+![Straddle](imagens/nick_leeson.png)
+![Nikkei 225 - 1995](imagens/nikkei_1995.png)
+![Nikkei 225 - 1995](imagens/nick_leeson2.png)
+
+## Filme - *Rogue Trader*
+
+Como complemento a discussão sobre derivativos, risco e controle de posições, assista ao filme:
+
+[**Rogue Trader (1999)**](https://www.youtube.com/watch?v=7qhyfLzJ320)
+
+O filme apresenta o caso de Nick Leeson e ajuda a oservar, em um caso aplicado, como posições em derivativos podem gerar perdas/riscos muito maiores quando combinadas com **alavancagem e falhas de controle de risco**.
+
+## Outras estratégias com opções
+
+As opções podem ser combinadas para construir estratégias com diferentes perfis de risco e retorno.
+
+Existem diversas estratégias estruturadas, como:
+
+- protective put;
+- covered call;
+- travas de alta e de baixa;
+- straddle;
+- strangle;
+- butterfly;
+- entre outras.
+
+Não é necessário estudar todas essas estratégias neste momento. O princípio geral é sempre o mesmo:
+
+> **uma estratégia de opções pode ser analisada somando os payoffs das posições que a compõem.**
+
+<!-- Neste curso, vamos destacar uma combinação particularmente importante para a compreensão de **não arbitragem e paridade put-call**: o **Box Spread**. -->
+
+## Box de quatro pontas (Box Spread)
+
+O **Box Spread** é uma estratégia formada por quatro opções, utilizando dois preços de exercício:
+
+$$
+X_1<X_2
+$$
+
+A estrutura combina:
+
+- uma trava de alta com calls (compra de uma call com strike baixo $X_1$ e venda de uma call com strike alto $X_2$).
+- uma trava de baixa com puts (compra de uma put com strike alto $X_2$ e venda de uma put com strike baixo $X_1$).
+
+A posição é:
+
+$$
++\text{Call}(X_1)
+-\text{Call}(X_2)
++\text{Put}(X_2)
+-\text{Put}(X_1)
+$$
+
+Essa combinação é chamada de **box de quatro pontas** porque envolve quatro posições em opções.
+
+## Payoff no vencimento
+
+Podemos analisar o payoff considerando três regiões para o preço do ativo.
+
+### Caso 1 - $S_T\leq X_1$
+
+As duas calls estão fora do dinheiro (OTM) e:
+
+$$
+\text{Call}(X_1)=\text{Call}(X_2)=0
+$$
+
+As duas puts produzem:
+
+$$
+(X_2-S_T)-(X_1-S_T)
+$$
+
+Logo:
+
+$$
+X_2-X_1
+$$
+
+### Caso 2 - $X_1<S_T<X_2$
+
+A call com strike $X_1$ está dentro do dinheiro (ITM):
+
+$$
+S_T-X_1
+$$
+
+A put com strike $X_2$ também está dentro do dinheiro (ITM):
+
+$$
+X_2-S_T
+$$
+
+Somando:
+
+$$
+(S_T-X_1)+(X_2-S_T)=X_2-X_1
+$$
+
+### Caso 3 - $S_T\geq X_2$
+
+As duas puts estão fora do dinheiro.
+
+As calls produzem:
+
+$$
+(S_T-X_1)-(S_T-X_2)
+$$
+
+Portanto:
+
+$$
+X_2-X_1
+$$
+
+Em qualquer situação:
+
+$$
+\boxed{\text{Payoff do Box}=X_2-X_1}
+$$
+
+O resultado é, portanto, **independente do preço do ativo no vencimento**. Podemos pensar nele como algo semelhante a uma operação de renda fixa prefixada: você sabe de antemão quanto receberá no vencimento.
+
+## Exemplo
+
+Considere:
+
+$$
+X_1=100,\qquad X_2=110
+$$
+
+O payoff do Box será:
+
+$$
+X_2-X_1=110-100=10
+$$
+
+| $S_T$ | Calls | Puts | Payoff do Box |
+|---:|---:|---:|---:|
+| 80 | 0 | 10 | 10 |
+| 100 | 0 | 10 | 10 |
+| 105 | 5 | 5 | 10 |
+| 110 | 10 | 0 | 10 |
+| 130 | 10 | 0 | 10 |
+
+O Box transforma quatro opções em um **payoff determinístico**:
+
+$$
+\boxed{\text{Payoff futuro}=X_2-X_1}
+$$
+
+
+![Box 4 pontas ou Box Spread](imagens/Four_Leg_Options_Box.png)
+
+
+## Box e não arbitragem
+
+Se o Box garante um pagamento de $X_2-X_1$ no vencimento, seu preço hoje deve ser compatível com o valor presente desse pagamento.
+
+Com uma taxa livre de risco contínua:
+
+$$
+\boxed{
+B_0=(X_2-X_1)e^{-rT}
+}
+$$
+
+Com capitalização discreta:
+
+$$
+\boxed{
+B_0=\frac{X_2-X_1}{(1+r)^T}
+}
+$$
+
+A ideia é a mesma utilizada em outros argumentos de **não arbitragem**:
+
+$$
+\boxed{
+\text{mesmo payoff futuro}
+\quad\Longrightarrow\quad
+\text{mesmo preço hoje}
+}
+$$
+
+Se o preço observado do Box estiver suficientemente distante desse valor teórico, depois de considerar custos de transação e outras fricções, pode existir uma oportunidade de arbitragem.
+
+## Relação com a paridade put-call
+
+O Box Spread também ajuda a entender por que a **paridade put-call** é uma relação de não arbitragem.
+
+Ao combinar calls e puts com diferentes strikes, podemos construir uma posição cujo payoff é conhecido antecipadamente.
+
+Assim, a paridade put-call não é apenas uma fórmula para calcular o preço de uma opção. Ela é uma consequência da ideia mais geral de **replicação e não arbitragem**.
+
+::: {.callout-note}
+O Box Spread é uma estratégia de quatro pontas cujo payoff no vencimento é constante. Ela ilustra a relação entre **combinação de opções, replicação, valor presente e não arbitragem**.
+:::
+
+## Outras estratégias e perfis de risco
+
+De acordo com o perfil de risco desejado, um investidor pode combinar opções e outros ativos para construir estratégias com diferentes características de:
+
+- proteção contra perdas;
+- participação em altas ou quedas;
+- geração de receita;
+- limitação de ganhos ou perdas;
+- exposição à volatilidade;
+- assimetria entre ganhos e perdas.
+
+Entre as estratégias conhecidas estão o **protective put**, **covered call**, **travas**, **straddle**, **strangle** e **butterfly**.
+
+Neste curso, não é necessário estudar detalhadamente todas essas estruturas. O princípio fundamental permanece:
+
+$$
+\boxed{
+\text{Payoff da estratégia}
+=
+\sum \text{Payoffs das posições}
+}
+$$
+
+A partir dessa regra, praticamente qualquer estratégia pode ser analisada.

@@ -1,0 +1,2166 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.26">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Fernando A. Boeira Sabino">
+
+<title>Capítulo 3 - Mercados futuros, DI1 e cupom cambial</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="03_Mercados_Futuros_files/libs/clipboard/clipboard.min.js"></script>
+<script src="03_Mercados_Futuros_files/libs/quarto-html/quarto.js" type="module"></script>
+<script src="03_Mercados_Futuros_files/libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="03_Mercados_Futuros_files/libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="03_Mercados_Futuros_files/libs/quarto-html/popper.min.js"></script>
+<script src="03_Mercados_Futuros_files/libs/quarto-html/tippy.umd.min.js"></script>
+<script src="03_Mercados_Futuros_files/libs/quarto-html/anchor.min.js"></script>
+<link href="03_Mercados_Futuros_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="03_Mercados_Futuros_files/libs/quarto-html/quarto-syntax-highlighting-587c61ba64f3a5504c4d52d930310e48.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="03_Mercados_Futuros_files/libs/bootstrap/bootstrap.min.js"></script>
+<link href="03_Mercados_Futuros_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="03_Mercados_Futuros_files/libs/bootstrap/bootstrap-aa0105776fd3927005c22f8dddba4a5d.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<style>html{ scroll-behavior: smooth; }</style>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="quarto-light">
+
+<div id="quarto-content" class="page-columns page-rows-contents page-layout-article">
+<div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+  <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul class="collapse">
+  <li><a href="#por-que-negociar-contratos-futuros-em-vez-de-contratos-a-termo" id="toc-por-que-negociar-contratos-futuros-em-vez-de-contratos-a-termo" class="nav-link active" data-scroll-target="#por-que-negociar-contratos-futuros-em-vez-de-contratos-a-termo"><span class="header-section-number">1</span> Por que negociar contratos futuros em vez de contratos a termo?</a></li>
+  <li><a href="#contratos-futuros" id="toc-contratos-futuros" class="nav-link" data-scroll-target="#contratos-futuros"><span class="header-section-number">2</span> Contratos futuros</a>
+  <ul class="collapse">
+  <li><a href="#forward-versus-futuro" id="toc-forward-versus-futuro" class="nav-link" data-scroll-target="#forward-versus-futuro"><span class="header-section-number">2.1</span> Forward versus futuro</a></li>
+  </ul></li>
+  <li><a href="#posição-comprada-e-posição-vendida" id="toc-posição-comprada-e-posição-vendida" class="nav-link" data-scroll-target="#posição-comprada-e-posição-vendida"><span class="header-section-number">3</span> Posição comprada e posição vendida</a></li>
+  <li><a href="#margem-e-ajuste-diário" id="toc-margem-e-ajuste-diário" class="nav-link" data-scroll-target="#margem-e-ajuste-diário"><span class="header-section-number">4</span> Margem e ajuste diário</a>
+  <ul class="collapse">
+  <li><a href="#alavancagem" id="toc-alavancagem" class="nav-link" data-scroll-target="#alavancagem"><span class="header-section-number">4.1</span> Alavancagem</a></li>
+  <li><a href="#o-que-é-o-preço-de-ajuste" id="toc-o-que-é-o-preço-de-ajuste" class="nav-link" data-scroll-target="#o-que-é-o-preço-de-ajuste"><span class="header-section-number">4.2</span> O que é o preço de ajuste?</a></li>
+  <li><a href="#ajuste-diário" id="toc-ajuste-diário" class="nav-link" data-scroll-target="#ajuste-diário"><span class="header-section-number">4.3</span> Ajuste diário</a></li>
+  </ul></li>
+  <li><a href="#encerramento-da-posição-antes-do-vencimento" id="toc-encerramento-da-posição-antes-do-vencimento" class="nav-link" data-scroll-target="#encerramento-da-posição-antes-do-vencimento"><span class="header-section-number">5</span> Encerramento da posição antes do vencimento</a></li>
+  <li><a href="#hedger-especulador-e-arbitrador" id="toc-hedger-especulador-e-arbitrador" class="nav-link" data-scroll-target="#hedger-especulador-e-arbitrador"><span class="header-section-number">6</span> Hedger, especulador e arbitrador</a>
+  <ul class="collapse">
+  <li><a href="#hedger" id="toc-hedger" class="nav-link" data-scroll-target="#hedger"><span class="header-section-number">6.1</span> Hedger</a></li>
+  <li><a href="#especulador" id="toc-especulador" class="nav-link" data-scroll-target="#especulador"><span class="header-section-number">6.2</span> Especulador</a></li>
+  <li><a href="#arbitrador" id="toc-arbitrador" class="nav-link" data-scroll-target="#arbitrador"><span class="header-section-number">6.3</span> Arbitrador</a></li>
+  </ul></li>
+  <li><a href="#a-lógica-do-hedge" id="toc-a-lógica-do-hedge" class="nav-link" data-scroll-target="#a-lógica-do-hedge"><span class="header-section-number">7</span> A lógica do hedge</a></li>
+  <li><a href="#introdução-ao-di1" id="toc-introdução-ao-di1" class="nav-link" data-scroll-target="#introdução-ao-di1"><span class="header-section-number">8</span> Introdução ao DI1</a>
+  <ul class="collapse">
+  <li><a href="#taxa-pré-e-taxa-di" id="toc-taxa-pré-e-taxa-di" class="nav-link" data-scroll-target="#taxa-pré-e-taxa-di"><span class="header-section-number">8.1</span> Taxa pré e Taxa DI</a></li>
+  <li><a href="#taxa-e-preço-unitário" id="toc-taxa-e-preço-unitário" class="nav-link" data-scroll-target="#taxa-e-preço-unitário"><span class="header-section-number">8.2</span> Taxa e preço unitário</a></li>
+  <li><a href="#exemplo-da-taxa-para-o-pu" id="toc-exemplo-da-taxa-para-o-pu" class="nav-link" data-scroll-target="#exemplo-da-taxa-para-o-pu"><span class="header-section-number">8.3</span> Exemplo: da taxa para o PU</a></li>
+  <li><a href="#o-pu-transforma-a-taxa-em-dinheiro" id="toc-o-pu-transforma-a-taxa-em-dinheiro" class="nav-link" data-scroll-target="#o-pu-transforma-a-taxa-em-dinheiro"><span class="header-section-number">8.4</span> O PU transforma a taxa em dinheiro</a></li>
+  </ul></li>
+  <li><a href="#di1-e-uma-dívida-pós-fixada" id="toc-di1-e-uma-dívida-pós-fixada" class="nav-link" data-scroll-target="#di1-e-uma-dívida-pós-fixada"><span class="header-section-number">9</span> DI1 e uma dívida pós-fixada</a>
+  <ul class="collapse">
+  <li><a href="#hedge-comprar-taxa" id="toc-hedge-comprar-taxa" class="nav-link" data-scroll-target="#hedge-comprar-taxa"><span class="header-section-number">9.1</span> Hedge: comprar taxa</a></li>
+  </ul></li>
+  <li><a href="#o-que-significa-comprar-taxa" id="toc-o-que-significa-comprar-taxa" class="nav-link" data-scroll-target="#o-que-significa-comprar-taxa"><span class="header-section-number">10</span> O que significa “comprar taxa”?</a></li>
+  <li><a href="#quantidade-de-contratos" id="toc-quantidade-de-contratos" class="nav-link" data-scroll-target="#quantidade-de-contratos"><span class="header-section-number">11</span> Quantidade de contratos</a></li>
+  <li><a href="#o-mecanismo-que-precisamos-acompanhar" id="toc-o-mecanismo-que-precisamos-acompanhar" class="nav-link" data-scroll-target="#o-mecanismo-que-precisamos-acompanhar"><span class="header-section-number">12</span> O mecanismo que precisamos acompanhar</a></li>
+  <li><a href="#fator-de-correção-e-ajuste-diário" id="toc-fator-de-correção-e-ajuste-diário" class="nav-link" data-scroll-target="#fator-de-correção-e-ajuste-diário"><span class="header-section-number">13</span> Fator de correção e ajuste diário</a></li>
+  <li><a href="#ponta-ativa-e-ponta-passiva" id="toc-ponta-ativa-e-ponta-passiva" class="nav-link" data-scroll-target="#ponta-ativa-e-ponta-passiva"><span class="header-section-number">14</span> Ponta ativa e ponta passiva</a></li>
+  <li><a href="#exemplo-com-cinco-dias-úteis" id="toc-exemplo-com-cinco-dias-úteis" class="nav-link" data-scroll-target="#exemplo-com-cinco-dias-úteis"><span class="header-section-number">15</span> Exemplo com cinco dias úteis</a></li>
+  <li><a href="#interpretação-econômica-do-pu-atualizado" id="toc-interpretação-econômica-do-pu-atualizado" class="nav-link" data-scroll-target="#interpretação-econômica-do-pu-atualizado"><span class="header-section-number">16</span> Interpretação econômica do PU atualizado</a></li>
+  <li><a href="#se-a-taxa-di-subir" id="toc-se-a-taxa-di-subir" class="nav-link" data-scroll-target="#se-a-taxa-di-subir"><span class="header-section-number">17</span> Se a Taxa DI subir</a></li>
+  <li><a href="#o-que-acontece-no-vencimento" id="toc-o-que-acontece-no-vencimento" class="nav-link" data-scroll-target="#o-que-acontece-no-vencimento"><span class="header-section-number">18</span> O que acontece no vencimento?</a></li>
+  <li><a href="#resultado-conjunto-do-hedge" id="toc-resultado-conjunto-do-hedge" class="nav-link" data-scroll-target="#resultado-conjunto-do-hedge"><span class="header-section-number">19</span> Resultado conjunto do hedge</a></li>
+  <li><a href="#encerramento-da-posição" id="toc-encerramento-da-posição" class="nav-link" data-scroll-target="#encerramento-da-posição"><span class="header-section-number">20</span> Encerramento da posição</a></li>
+  <li><a href="#laboratório-futuro_di1.xlsx" id="toc-laboratório-futuro_di1.xlsx" class="nav-link" data-scroll-target="#laboratório-futuro_di1.xlsx"><span class="header-section-number">21</span> Laboratório: Futuro_DI1.xlsx</a></li>
+  <li><a href="#o-di1-como-fonte-de-informação" id="toc-o-di1-como-fonte-de-informação" class="nav-link" data-scroll-target="#o-di1-como-fonte-de-informação"><span class="header-section-number">22</span> O DI1 como fonte de informação</a>
+  <ul class="collapse">
+  <li><a href="#da-estrutura-a-termo-à-taxa-a-termo" id="toc-da-estrutura-a-termo-à-taxa-a-termo" class="nav-link" data-scroll-target="#da-estrutura-a-termo-à-taxa-a-termo"><span class="header-section-number">22.1</span> Da estrutura a termo à taxa a termo</a></li>
+  <li><a href="#o-papel-do-prêmio-de-risco" id="toc-o-papel-do-prêmio-de-risco" class="nav-link" data-scroll-target="#o-papel-do-prêmio-de-risco"><span class="header-section-number">22.2</span> O papel do prêmio de risco</a></li>
+  <li><a href="#por-que-olhar-vários-vencimentos" id="toc-por-que-olhar-vários-vencimentos" class="nav-link" data-scroll-target="#por-que-olhar-vários-vencimentos"><span class="header-section-number">22.3</span> Por que olhar vários vencimentos?</a></li>
+  <li><a href="#uma-interpretação-econômica" id="toc-uma-interpretação-econômica" class="nav-link" data-scroll-target="#uma-interpretação-econômica"><span class="header-section-number">22.4</span> Uma interpretação econômica</a></li>
+  </ul></li>
+  <li><a href="#do-di1-ao-dólar-futuro" id="toc-do-di1-ao-dólar-futuro" class="nav-link" data-scroll-target="#do-di1-ao-dólar-futuro"><span class="header-section-number">23</span> Do DI1 ao dólar futuro</a>
+  <ul class="collapse">
+  <li><a href="#paridade-de-juros" id="toc-paridade-de-juros" class="nav-link" data-scroll-target="#paridade-de-juros"><span class="header-section-number">23.1</span> Paridade de juros</a></li>
+  <li><a href="#convenção-brasileira" id="toc-convenção-brasileira" class="nav-link" data-scroll-target="#convenção-brasileira"><span class="header-section-number">23.2</span> Convenção brasileira</a></li>
+  <li><a href="#a-imagem-que-resume-a-relação" id="toc-a-imagem-que-resume-a-relação" class="nav-link" data-scroll-target="#a-imagem-que-resume-a-relação"><span class="header-section-number">23.3</span> A imagem que resume a relação</a></li>
+  </ul></li>
+  <li><a href="#o-que-é-o-cupom-cambial" id="toc-o-que-é-o-cupom-cambial" class="nav-link" data-scroll-target="#o-que-é-o-cupom-cambial"><span class="header-section-number">24</span> O que é o cupom cambial?</a></li>
+  <li><a href="#exemplo-intuitivo-de-cupom-cambial" id="toc-exemplo-intuitivo-de-cupom-cambial" class="nav-link" data-scroll-target="#exemplo-intuitivo-de-cupom-cambial"><span class="header-section-number">25</span> Exemplo intuitivo de cupom cambial</a></li>
+  <li><a href="#cupom-cambial-e-ddi" id="toc-cupom-cambial-e-ddi" class="nav-link" data-scroll-target="#cupom-cambial-e-ddi"><span class="header-section-number">26</span> Cupom cambial e DDI</a>
+  <ul class="collapse">
+  <li><a href="#di1-e-ddi-a-mesma-lógica-variáveis-diferentes" id="toc-di1-e-ddi-a-mesma-lógica-variáveis-diferentes" class="nav-link" data-scroll-target="#di1-e-ddi-a-mesma-lógica-variáveis-diferentes"><span class="header-section-number">26.1</span> DI1 e DDI: a mesma lógica, variáveis diferentes</a></li>
+  </ul></li>
+  <li><a href="#ddi-di1-e-dólar-futuro" id="toc-ddi-di1-e-dólar-futuro" class="nav-link" data-scroll-target="#ddi-di1-e-dólar-futuro"><span class="header-section-number">27</span> DDI, DI1 e dólar futuro</a></li>
+  <li><a href="#dólar-futuro-e-hedge-cambial" id="toc-dólar-futuro-e-hedge-cambial" class="nav-link" data-scroll-target="#dólar-futuro-e-hedge-cambial"><span class="header-section-number">28</span> Dólar futuro e hedge cambial</a></li>
+  <li><a href="#por-que-o-cupom-cambial-é-importante" id="toc-por-que-o-cupom-cambial-é-importante" class="nav-link" data-scroll-target="#por-que-o-cupom-cambial-é-importante"><span class="header-section-number">29</span> Por que o cupom cambial é importante?</a></li>
+  <li><a href="#exercício-aplicado---reconstruindo-o-dólar-futuro" id="toc-exercício-aplicado---reconstruindo-o-dólar-futuro" class="nav-link" data-scroll-target="#exercício-aplicado---reconstruindo-o-dólar-futuro"><span class="header-section-number">30</span> Exercício aplicado - reconstruindo o dólar futuro</a></li>
+  <li><a href="#o-que-precisamos-dominar-ao-final-deste-capítulo" id="toc-o-que-precisamos-dominar-ao-final-deste-capítulo" class="nav-link" data-scroll-target="#o-que-precisamos-dominar-ao-final-deste-capítulo"><span class="header-section-number">31</span> O que precisamos dominar ao final deste capítulo?</a></li>
+  <li><a href="#exercícios" id="toc-exercícios" class="nav-link" data-scroll-target="#exercícios"><span class="header-section-number">32</span> Exercícios</a>
+  <ul class="collapse">
+  <li><a href="#exercício-1---long-e-short" id="toc-exercício-1---long-e-short" class="nav-link" data-scroll-target="#exercício-1---long-e-short"><span class="header-section-number">32.1</span> Exercício 1 - Long e short</a></li>
+  <li><a href="#exercício-2---di1" id="toc-exercício-2---di1" class="nav-link" data-scroll-target="#exercício-2---di1"><span class="header-section-number">32.2</span> Exercício 2 - DI1</a></li>
+  <li><a href="#exercício-3---hedge" id="toc-exercício-3---hedge" class="nav-link" data-scroll-target="#exercício-3---hedge"><span class="header-section-number">32.3</span> Exercício 3 - Hedge</a></li>
+  <li><a href="#exercício-4---cupom-cambial" id="toc-exercício-4---cupom-cambial" class="nav-link" data-scroll-target="#exercício-4---cupom-cambial"><span class="header-section-number">32.4</span> Exercício 4 - Cupom cambial</a></li>
+  <li><a href="#exercício-5---dólar-futuro" id="toc-exercício-5---dólar-futuro" class="nav-link" data-scroll-target="#exercício-5---dólar-futuro"><span class="header-section-number">32.5</span> Exercício 5 - Dólar futuro</a></li>
+  </ul></li>
+  <li><a href="#resumo" id="toc-resumo" class="nav-link" data-scroll-target="#resumo"><span class="header-section-number">33</span> Resumo</a></li>
+  <li><a href="#atividade---rogue-trader" id="toc-atividade---rogue-trader" class="nav-link" data-scroll-target="#atividade---rogue-trader"><span class="header-section-number">34</span> Atividade - <em>Rogue Trader</em></a>
+  <ul class="collapse">
+  <li><a href="#para-discussão-em-aula" id="toc-para-discussão-em-aula" class="nav-link" data-scroll-target="#para-discussão-em-aula"><span class="header-section-number">34.1</span> Para discussão em aula</a></li>
+  </ul></li>
+  </ul>
+<div class="quarto-alternate-formats"><h2>Other Formats</h2><ul><li><a href="03_Mercados_Futuros.pdf"><i class="bi bi-file-pdf"></i>PDF</a></li></ul></div></nav>
+</div>
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Capítulo 3 - Mercados futuros, DI1 e cupom cambial</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Author</div>
+    <div class="quarto-title-meta-contents">
+             <p>Fernando A. Boeira Sabino </p>
+          </div>
+  </div>
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="por-que-negociar-contratos-futuros-em-vez-de-contratos-a-termo" class="level1" data-number="1">
+<h1 data-number="1"><span class="header-section-number">1</span> Por que negociar contratos futuros em vez de contratos a termo?</h1>
+<p>No capítulo anterior estudamos os contratos a termo e vimos como a <strong>não arbitragem</strong> pode determinar o seu preço.</p>
+<p>Agora passamos aos <strong>mercados futuros</strong>.</p>
+<p>A lógica econômica básica permanece:</p>
+<blockquote class="blockquote">
+<p>duas partes assumem exposições opostas a um preço ou taxa para uma data futura.</p>
+</blockquote>
+<p>A diferença está principalmente na <strong>organização institucional</strong> do contrato.</p>
+<p>Nos mercados futuros, a padronização, a margem, o ajuste diário e a compensação tornam possível negociar essas exposições em um mercado organizado.</p>
+</section>
+<section id="contratos-futuros" class="level1" data-number="2">
+<h1 data-number="2"><span class="header-section-number">2</span> Contratos futuros</h1>
+<p>Um contrato futuro é um contrato padronizado para comprar ou vender determinado ativo, índice, moeda, taxa ou commodity em uma data futura.</p>
+<p>A padronização estabelece previamente características como:</p>
+<ul>
+<li>ativo ou variável de referência;</li>
+<li>tamanho do contrato;</li>
+<li>vencimentos;</li>
+<li>forma de cotação;</li>
+<li>regras de liquidação;</li>
+<li>critérios de ajuste.</li>
+</ul>
+<p>A bolsa disponibiliza diversos contratos padronizados, normalmente com diferentes vencimentos. O participante escolhe qual contrato deseja negociar e define sua posição (compra ou venda) e a quantidade de contratos.</p>
+<section id="forward-versus-futuro" class="level2" data-number="2.1">
+<h2 data-number="2.1" class="anchored" data-anchor-id="forward-versus-futuro"><span class="header-section-number">2.1</span> Forward versus futuro</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Característica</th>
+<th style="text-align: left;">Contrato a termo</th>
+<th style="text-align: left;">Contrato futuro</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Mercado</td>
+<td style="text-align: left;">Normalmente OTC</td>
+<td style="text-align: left;">Bolsa/mercado organizado</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Padronização</td>
+<td style="text-align: left;">Baixa</td>
+<td style="text-align: left;">Alta</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Quantidade</td>
+<td style="text-align: left;">Negociada entre as partes</td>
+<td style="text-align: left;">Padronizada</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Vencimento</td>
+<td style="text-align: left;">Customizado</td>
+<td style="text-align: left;">Padronizado</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Garantias</td>
+<td style="text-align: left;">Contratualmente definidas</td>
+<td style="text-align: left;">Margem e regras da bolsa</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Ajuste</td>
+<td style="text-align: left;">Em geral no vencimento</td>
+<td style="text-align: left;">Diário</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Compensação e liquidação</td>
+<td style="text-align: left;">Relação direta entre as partes</td>
+<td style="text-align: left;">Câmara/estrutura de compensação</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Liquidez</td>
+<td style="text-align: left;">Pode ser menor</td>
+<td style="text-align: left;">Em geral maior</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Flexibilidade</td>
+<td style="text-align: left;">Maior</td>
+<td style="text-align: left;">Menor</td>
+</tr>
+</tbody>
+</table>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>A diferença fundamental
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>Forward e futuro possuem a mesma lógica econômica básica, mas são instrumentos organizados de maneira diferente.</strong></p>
+<p>O <em>forward</em> privilegia a <strong>customização</strong>.</p>
+<p>O futuro privilegia:</p>
+<ul>
+<li>padronização;</li>
+<li>negociação organizada;</li>
+<li>margem;</li>
+<li>ajuste diário;</li>
+<li>liquidez;</li>
+<li>compensação.</li>
+</ul>
+</div>
+</div>
+</section>
+</section>
+<section id="posição-comprada-e-posição-vendida" class="level1" data-number="3">
+<h1 data-number="3"><span class="header-section-number">3</span> Posição comprada e posição vendida</h1>
+<p>Considere inicialmente um futuro sobre uma ação ou commodity.</p>
+<p>Se o preço do contrato sobe:</p>
+<p><span class="math display">\[
+\text{posição comprada} \longrightarrow \text{ganho}
+\]</span></p>
+<p>e</p>
+<p><span class="math display">\[
+\text{posição vendida} \longrightarrow \text{perda}.
+\]</span></p>
+<p>Se o preço cai, ocorre o contrário.</p>
+<p>A regra é simples, mas ficará mais importante quando estudarmos contratos nos quais a variável negociada é uma <strong>taxa de juros</strong>, como o DI1.</p>
+</section>
+<section id="margem-e-ajuste-diário" class="level1" data-number="4">
+<h1 data-number="4"><span class="header-section-number">4</span> Margem e ajuste diário</h1>
+<p>Nos mercados futuros, os participantes depositam garantias para assegurar o cumprimento das obrigações.</p>
+<p>A <strong>margem de garantia</strong>:</p>
+<ul>
+<li>não é o preço do ativo;</li>
+<li>não precisa ser igual ao valor nocional;</li>
+<li>funciona como garantia financeira da posição.</li>
+</ul>
+<p>A existência de margem permite assumir uma exposição econômica maior que o capital inicialmente depositado.</p>
+<p>Nos mercados futuros, o participante não precisa desembolsar o valor total da exposição nocional (o valor de referência da exposição associada ao contrato). Ele deposita uma margem de garantia. Isso permite assumir uma exposição econômica maior que o capital inicialmente depositado e, portanto, gera alavancagem.</p>
+<section id="alavancagem" class="level2" data-number="4.1">
+<h2 data-number="4.1" class="anchored" data-anchor-id="alavancagem"><span class="header-section-number">4.1</span> Alavancagem</h2>
+<p>A alavancagem aumenta tanto o potencial de ganho quanto o potencial de perda em relação ao capital utilizado como margem.</p>
+<blockquote class="blockquote">
+<p><strong>Alavancagem não significa apenas ganhar mais; significa também poder perder mais rapidamente em relação ao capital empregado.</strong></p>
+</blockquote>
+</section>
+<section id="o-que-é-o-preço-de-ajuste" class="level2" data-number="4.2">
+<h2 data-number="4.2" class="anchored" data-anchor-id="o-que-é-o-preço-de-ajuste"><span class="header-section-number">4.2</span> O que é o preço de ajuste?</h2>
+<p>Ao final de cada pregão, a bolsa determina um <strong>preço de ajuste</strong> para cada contrato futuro.</p>
+<p>Esse preço funciona como uma <strong>referência oficial para calcular os ganhos e as perdas do dia</strong>.</p>
+<p>O preço de ajuste é determinado segundo uma <strong>metodologia previamente definida para cada contrato</strong>, utilizando informações de negociação do pregão.</p>
+<blockquote class="blockquote">
+<p><strong>Importante:</strong> o preço de ajuste não é necessariamente o último preço negociado.</p>
+</blockquote>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Como ele é determinado?
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>A metodologia depende do contrato. Em alguns casos, pode envolver o <strong>VWAP</strong> (<em>Volume-Weighted Average Price</em>), isto é, o preço médio ponderado pela quantidade negociada em determinado período.</p>
+</div>
+</div>
+</section>
+<section id="ajuste-diário" class="level2" data-number="4.3">
+<h2 data-number="4.3" class="anchored" data-anchor-id="ajuste-diário"><span class="header-section-number">4.3</span> Ajuste diário</h2>
+<p>Ao final de cada pregão, o <strong>preço de ajuste</strong> é utilizado para calcular os ganhos e as perdas das posições futuras.</p>
+<p>A diferença entre o preço de ajuste de hoje e a referência anterior da posição gera um crédito ou débito financeiro.</p>
+<p>O valor é creditado na conta de quem ganhou e debitado da conta de quem perdeu.</p>
+<pre class="text"><code>Referência anterior
+       ↓
+Preço de ajuste de hoje
+       ↓
+Diferença
+       ↓
+Crédito ou débito
+       ↓
+Nova referência
+
+O ajuste diário reduz a acumulação de perdas e ganhos até o vencimento e contribui para reduzir o risco de contraparte.</code></pre>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Ajuste diário não elimina risco de mercado
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>A câmara de compensação e os mecanismos de margem reduzem o risco de contraparte.</p>
+<p>Eles não eliminam o risco de mercado.</p>
+<p>Uma posição futura ainda pode produzir perdas relevantes.</p>
+</div>
+</div>
+</section>
+</section>
+<section id="encerramento-da-posição-antes-do-vencimento" class="level1" data-number="5">
+<h1 data-number="5"><span class="header-section-number">5</span> Encerramento da posição antes do vencimento</h1>
+<p>Uma posição futura pode ser encerrada antes do vencimento por meio de uma <strong>operação de sentido contrário no mesmo contrato e na mesma quantidade</strong>.</p>
+<p>Por exemplo:</p>
+<ul>
+<li>quem está <strong>comprado</strong> encerra a posição <strong>vendendo</strong> a mesma quantidade;</li>
+<li>quem está <strong>vendido</strong> encerra a posição <strong>comprando</strong> a mesma quantidade.</li>
+</ul>
+<p>Assim, a posição líquida passa a ser zero.</p>
+<pre class="text"><code>Posição inicial
+      ↓
+Operação de sentido contrário
+      ↓
+Mesma quantidade de contratos
+      ↓
+Posição líquida = 0</code></pre>
+</section>
+<section id="hedger-especulador-e-arbitrador" class="level1" data-number="6">
+<h1 data-number="6"><span class="header-section-number">6</span> Hedger, especulador e arbitrador</h1>
+<p>Os mesmos contratos podem ser utilizados por agentes com objetivos diferentes.</p>
+<section id="hedger" class="level2" data-number="6.1">
+<h2 data-number="6.1" class="anchored" data-anchor-id="hedger"><span class="header-section-number">6.1</span> Hedger</h2>
+<p>Utiliza o derivativo para reduzir uma exposição existente.</p>
+</section>
+<section id="especulador" class="level2" data-number="6.2">
+<h2 data-number="6.2" class="anchored" data-anchor-id="especulador"><span class="header-section-number">6.2</span> Especulador</h2>
+<p>Assume uma exposição porque acredita que uma variável financeira se moverá em determinada direção.</p>
+</section>
+<section id="arbitrador" class="level2" data-number="6.3">
+<h2 data-number="6.3" class="anchored" data-anchor-id="arbitrador"><span class="header-section-number">6.3</span> Arbitrador</h2>
+<p>Procura explorar inconsistências de preços entre instrumentos ou mercados relacionados.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>A posição não determina o objetivo
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Comprar um futuro não significa necessariamente especular.</p>
+<p>A mesma posição pode ser:</p>
+<ul>
+<li>hedge para um agente;</li>
+<li>especulação para outro;</li>
+<li>parte de uma arbitragem para um terceiro.</li>
+</ul>
+<p>O objetivo depende da <strong>exposição econômica que o agente já possui</strong>.</p>
+</div>
+</div>
+</section>
+</section>
+<section id="a-lógica-do-hedge" class="level1" data-number="7">
+<h1 data-number="7"><span class="header-section-number">7</span> A lógica do hedge</h1>
+<p>Um bom hedge começa pela exposição, não pelo contrato.</p>
+<p>Devemos perguntar:</p>
+<ol type="1">
+<li>Qual é a exposição?</li>
+<li>Qual variável gera o risco?</li>
+<li>Qual contrato está relacionado a essa variável?</li>
+<li>Qual posição tende a compensar a exposição?</li>
+<li>Quantos contratos são necessários?</li>
+</ol>
+<p>A lógica pode ser representada por:</p>
+<pre class="text"><code>Exposição
+    ↓
+Identificar a variável de risco
+    ↓
+Escolher instrumento relacionado
+    ↓
+Criar exposição de sinal oposto
+    ↓
+Reduzir o risco</code></pre>
+<p>Podemos aplicar essa lógica a:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Exposição</th>
+<th style="text-align: left;">Contrato</th>
+<th style="text-align: left;">Risco</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Dívida pós-fixada</td>
+<td style="text-align: left;">DI1</td>
+<td style="text-align: left;">Alta dos juros</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Recebimento em dólar</td>
+<td style="text-align: left;">Dólar futuro</td>
+<td style="text-align: left;">Queda do dólar</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Carteira de ações</td>
+<td style="text-align: left;">Ibovespa futuro</td>
+<td style="text-align: left;">Queda do mercado</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Exposição cambial de prazo longo</td>
+<td style="text-align: left;">DDI/FRA + DI</td>
+<td style="text-align: left;">Variação cambial/cupom</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="introdução-ao-di1" class="level1" data-number="8">
+<h1 data-number="8"><span class="header-section-number">8</span> Introdução ao DI1</h1>
+<p>O <strong>DI1</strong> é o contrato futuro de Taxa Média de Depósitos Interfinanceiros de um dia negociado na B3.</p>
+<p>Ele é um dos principais instrumentos utilizados no mercado brasileiro para negociar e fazer hedge de exposições à taxa de juros.</p>
+<p>No DI1, a variável que aparece na negociação é uma <strong>taxa de juros prefixada</strong>, mas a transferência financeira associada à posição ocorre por meio do <strong>preço unitário (PU)</strong>.</p>
+<p>Essa relação entre taxa e PU é fundamental para entender o contrato.</p>
+<section id="taxa-pré-e-taxa-di" class="level2" data-number="8.1">
+<h2 data-number="8.1" class="anchored" data-anchor-id="taxa-pré-e-taxa-di"><span class="header-section-number">8.1</span> Taxa pré e Taxa DI</h2>
+<p>É importante distinguir duas taxas.</p>
+<p>A <strong>taxa pré</strong>, denotada por <span class="math inline">\(i\)</span>, é a taxa negociada no contrato futuro. Ela é conhecida no momento em que a posição é estabelecida.</p>
+<p>A <strong>Taxa DI</strong>, por outro lado, é uma taxa pós-fixada. O seu comportamento ao longo do período ainda não é conhecido no momento da negociação.</p>
+<p>Podemos pensar, portanto, em duas referências:</p>
+<pre class="text"><code>Taxa pré
+   ↓
+negociada hoje
+
+Taxa DI
+   ↓
+observada ao longo do tempo</code></pre>
+<p>O resultado econômico do contrato está relacionado justamente à comparação entre essas duas exposições.</p>
+<hr>
+</section>
+<section id="taxa-e-preço-unitário" class="level2" data-number="8.2">
+<h2 data-number="8.2" class="anchored" data-anchor-id="taxa-e-preço-unitário"><span class="header-section-number">8.2</span> Taxa e preço unitário</h2>
+<p>O contrato possui um valor de referência de R$ 100.000 no vencimento.</p>
+<p>A partir da taxa negociada e do número de dias úteis até o vencimento, podemos obter o preço unitário:</p>
+<p><span class="math display">\[
+\boxed{
+PU =
+\frac{100.000}
+{\left(1+\frac{i}{100}\right)^{n/252}}
+}
+\]</span></p>
+<p>onde:</p>
+<ul>
+<li><span class="math inline">\(i\)</span> é a taxa negociada, em percentual ao ano;</li>
+<li><span class="math inline">\(n\)</span> é o número de dias úteis até o vencimento;</li>
+<li><span class="math inline">\(252\)</span> é a convenção de dias úteis utilizada na capitalização da taxa.</li>
+</ul>
+<p>O PU pode ser interpretado como o <strong>valor presente dos R$ 100.000 do vencimento</strong>, descontados pela taxa negociada.</p>
+<p>Por isso, a relação entre taxa e PU é inversa:</p>
+<p><span class="math display">\[
+i \uparrow
+\quad\Longrightarrow\quad
+PU \downarrow
+\]</span></p>
+<p>e</p>
+<p><span class="math display">\[
+i \downarrow
+\quad\Longrightarrow\quad
+PU \uparrow.
+\]</span></p>
+<p>A taxa e o PU são duas formas de expressar a mesma posição no DI1. Como a relação entre eles é inversa:</p>
+<blockquote class="blockquote">
+<p><strong>Comprar taxa = ganhar quando a taxa sobe = equivale a vender PU.</strong></p>
+</blockquote>
+<p>Analogamente:</p>
+<blockquote class="blockquote">
+<p><strong>Vender taxa = ganhar quando a taxa cai = equivale a comprar PU.</strong></p>
+</blockquote>
+<hr>
+</section>
+<section id="exemplo-da-taxa-para-o-pu" class="level2" data-number="8.3">
+<h2 data-number="8.3" class="anchored" data-anchor-id="exemplo-da-taxa-para-o-pu"><span class="header-section-number">8.3</span> Exemplo: da taxa para o PU</h2>
+<p>Suponha uma taxa negociada de <span class="math inline">\(4,50\%\)</span> ao ano e 21 dias úteis até o vencimento.</p>
+<p>Então:</p>
+<p><span class="math display">\[
+PU =
+\frac{100.000}
+{(1+0,045)^{21/252}}
+\]</span></p>
+<p>obtendo aproximadamente:</p>
+<p><span class="math display">\[
+\boxed{PU \approx 99.633,86}
+\]</span></p>
+<p>O exemplo mostra por que taxa e PU caminham em sentidos opostos.</p>
+<p>Se a taxa utilizada para descontar os R$ 100.000 aumenta, o valor presente diminui.</p>
+<hr>
+</section>
+<section id="o-pu-transforma-a-taxa-em-dinheiro" class="level2" data-number="8.4">
+<h2 data-number="8.4" class="anchored" data-anchor-id="o-pu-transforma-a-taxa-em-dinheiro"><span class="header-section-number">8.4</span> O PU transforma a taxa em dinheiro</h2>
+<p>A taxa de juros é uma percentagem. Para calcular o resultado financeiro de uma posição futura, precisamos representar essa exposição em termos monetários. O PU cumpre esse papel.</p>
+<p>Podemos visualizar a relação da seguinte forma:</p>
+<pre class="text"><code>Taxa negociada
+      ↓
+      PU
+      ↓
+Valor financeiro
+      ↓
+Resultado da posição</code></pre>
+<p>Assim, embora o mercado fale em <strong>comprar ou vender taxa</strong>, os ajustes financeiros da posição são calculados a partir do PU.</p>
+<hr>
+</section>
+</section>
+<section id="di1-e-uma-dívida-pós-fixada" class="level1" data-number="9">
+<h1 data-number="9"><span class="header-section-number">9</span> DI1 e uma dívida pós-fixada</h1>
+<p>Considere agora uma empresa que possui uma dívida remunerada a <strong>100% da Taxa DI</strong>.</p>
+<p>A empresa está exposta à variação da taxa:</p>
+<pre class="text"><code>Dívida pós-fixada
+        ↓
+    DI sobe
+        ↓
+Custo financeiro sobe
+        ↓
+  Resultado piora</code></pre>
+<p>Portanto, o principal risco da empresa é:</p>
+<blockquote class="blockquote">
+<p><strong>uma alta da Taxa DI.</strong></p>
+</blockquote>
+<p>Se a empresa deseja reduzir essa exposição, pode utilizar o contrato futuro de DI para fazer um hedge.</p>
+<hr>
+<section id="hedge-comprar-taxa" class="level2" data-number="9.1">
+<h2 data-number="9.1" class="anchored" data-anchor-id="hedge-comprar-taxa"><span class="header-section-number">9.1</span> Hedge: comprar taxa</h2>
+<p>A empresa deseja assumir uma posição que tenha resultado positivo quando a Taxa DI subir.</p>
+<p>No DI1, isso significa:</p>
+<p><span class="math display">\[
+\boxed{
+\text{Comprar taxa}
+=
+\text{Vender PU}
+}
+\]</span></p>
+<p>A lógica econômica é:</p>
+<pre class="text"><code>Dívida em DI
+      │
+      │ DI ↑
+      ▼
+Custo da dívida ↑
+      │
+      │ perda
+      ▼
+    HEDGE
+      │
+      │ comprar taxa
+      │ vender PU
+      ▼
+DI ↑ → taxa ↑ → PU ↓
+      │
+      ▼
+ganho no DI1</code></pre>
+<p>Considere uma empresa com dívida remunerada a 100% do DI.</p>
+<p><img src="imagens/hedge_di1.png" class="img-fluid"></p>
+<p>A exposição econômica da empresa é a alta da taxa DI.</p>
+<p>Assim, temos exposições em sentidos opostos:</p>
+<p><span class="math display">\[
+\boxed{
+\text{perda na dívida}
++
+\text{ganho no DI1}
+}
+\]</span></p>
+<p>O objetivo não é necessariamente eliminar todo o risco, mas <strong>reduzir a exposição da empresa à variação da Taxa DI</strong>.</p>
+<hr>
+</section>
+</section>
+<section id="o-que-significa-comprar-taxa" class="level1" data-number="10">
+<h1 data-number="10"><span class="header-section-number">10</span> O que significa “comprar taxa”?</h1>
+<p>A expressão <strong>comprar taxa</strong> pode causar confusão inicialmente.</p>
+<p>A empresa não está simplesmente pagando uma taxa hoje.</p>
+<p>Ela está estabelecendo uma posição no contrato futuro associada a uma <strong>taxa prefixada negociada hoje</strong>.</p>
+<p>Essa taxa será comparada, ao longo do tempo, com a Taxa DI efetivamente observada.</p>
+<p>Podemos representar:</p>
+<pre class="text"><code>Taxa pré negociada hoje
+          │
+          ▼
+     posição no DI1
+          │
+          │ comparação
+          ▼
+     Taxa DI realizada</code></pre>
+<p>Por isso, no mercado é comum ouvir:</p>
+<blockquote class="blockquote">
+<p>“Comprei taxa.”</p>
+</blockquote>
+<p>ou, de forma equivalente:</p>
+<blockquote class="blockquote">
+<p>“Vendi PU.”</p>
+</blockquote>
+<hr>
+</section>
+<section id="quantidade-de-contratos" class="level1" data-number="11">
+<h1 data-number="11"><span class="header-section-number">11</span> Quantidade de contratos</h1>
+<p>Depois de determinar a direção do hedge, precisamos determinar seu tamanho.</p>
+<p>Uma primeira aproximação é:</p>
+<p><span class="math display">\[
+\boxed{
+N =
+\frac{\text{valor da dívida}}
+{PU_{\text{inicial}}}
+}
+\]</span></p>
+<p>onde:</p>
+<ul>
+<li><span class="math inline">\(N\)</span> é a quantidade de contratos;</li>
+<li>o valor da dívida representa a exposição que queremos proteger;</li>
+<li><span class="math inline">\(PU_{\text{inicial}}\)</span> é o PU no momento da contratação.</li>
+</ul>
+<p>Por exemplo, para uma dívida de R$ 45 milhões e um PU próximo de R$ 100.000:</p>
+<p><span class="math display">\[
+N \approx
+\frac{45.000.000}{100.000}
+=
+450
+\]</span></p>
+<p>contratos.</p>
+<p>Essa é uma primeira aproximação da quantidade necessária. Na prática, o hedge pode não ser perfeito devido ao tamanho dos contratos, arredondamentos, diferenças de prazo e outras características da exposição.</p>
+<hr>
+</section>
+<section id="o-mecanismo-que-precisamos-acompanhar" class="level1" data-number="12">
+<h1 data-number="12"><span class="header-section-number">12</span> O mecanismo que precisamos acompanhar</h1>
+<p>A partir daqui, o foco passa a ser entender como a posição é atualizada financeiramente ao longo do tempo.</p>
+<p>A cadeia é:</p>
+<pre class="text"><code>Taxa negociada
+      ↓
+     PU
+      ↓
+Posição no DI1
+      ↓
+Preço de ajuste
+      ↓
+Fator de correção
+      ↓
+PU atualizado
+      ↓
+Ajuste diário
+      ↓
+Resultado acumulado
+      ↓
+Resultado do hedge</code></pre>
+<p>O ponto fundamental é que o contrato futuro <strong>não espera até o vencimento para reconhecer todo o ganho ou toda a perda</strong>.</p>
+<p>Os resultados são transferidos diariamente por meio do mecanismo de ajuste.</p>
+<hr>
+</section>
+<section id="fator-de-correção-e-ajuste-diário" class="level1" data-number="13">
+<h1 data-number="13"><span class="header-section-number">13</span> Fator de correção e ajuste diário</h1>
+<p>Nos dias seguintes à contratação, a referência da posição é atualizada de acordo com a Taxa DI.</p>
+<p>De forma simplificada:</p>
+<pre class="text"><code>Preço de ajuste anterior
+          ↓
+   correção pela DI
+          ↓
+    PU atualizado
+          ↓
+comparação com o novo
+preço de ajuste
+          ↓
+     ajuste diário</code></pre>
+<p>O fator de correção é importante porque a referência anterior precisa ser atualizada pela taxa DI antes de ser comparada com o novo preço de ajuste.</p>
+<p>Assim, o cálculo do ajuste diário não deve ser entendido simplesmente como a diferença entre dois preços de ajuste consecutivos.</p>
+<p>A mecânica do contrato considera a atualização da referência anterior pela Taxa DI.</p>
+<hr>
+</section>
+<section id="ponta-ativa-e-ponta-passiva" class="level1" data-number="14">
+<h1 data-number="14"><span class="header-section-number">14</span> Ponta ativa e ponta passiva</h1>
+<p>Para acompanhar o resultado econômico do hedge, vamos utilizar duas expressões:</p>
+<blockquote class="blockquote">
+<p><strong>Ponta ativa = aquilo que recebemos.</strong></p>
+</blockquote>
+<blockquote class="blockquote">
+<p><strong>Ponta passiva = aquilo que pagamos.</strong></p>
+</blockquote>
+<p>No caso da empresa:</p>
+<pre class="text"><code>Ponta passiva
+      ↓
+Dívida
+      ↓
+aquilo que a empresa precisa pagar
+
+
+Ponta ativa
+      ↓
+Resultado do hedge
+      ↓
+aquilo que a empresa recebe</code></pre>
+<p>O resultado combinado dessas duas pontas será o que nos permitirá avaliar se o hedge conseguiu transformar a exposição pós-fixada em uma exposição mais previsível.</p>
+<hr>
+</section>
+<section id="exemplo-com-cinco-dias-úteis" class="level1" data-number="15">
+<h1 data-number="15"><span class="header-section-number">15</span> Exemplo com cinco dias úteis</h1>
+<p>Para entender a mecânica completa, vamos utilizar a planilha <code>Futuro_DI1.xlsx</code>.</p>
+<p>Consideraremos um contrato com <strong>cinco dias úteis até o vencimento</strong>.</p>
+<p>A cada dia observaremos:</p>
+<ul>
+<li>a Taxa DI;</li>
+<li>o preço de ajuste;</li>
+<li>o PU atualizado;</li>
+<li>o ajuste diário;</li>
+<li>o resultado acumulado.</li>
+</ul>
+<p>A sequência será:</p>
+<pre class="text"><code>Dia 0
+  ↓
+PU inicial
+  ↓
+Dia 1
+  ↓
+correção pela DI
+  ↓
+PU atualizado
+  ↓
+preço de ajuste
+  ↓
+ajuste diário
+  ↓
+Dia 2
+  ↓
+correção pela DI
+  ↓
+...
+  ↓
+Vencimento</code></pre>
+<p>A planilha permite visualizar concretamente como a posição é atualizada dia a dia.</p>
+<hr>
+</section>
+<section id="interpretação-econômica-do-pu-atualizado" class="level1" data-number="16">
+<h1 data-number="16"><span class="header-section-number">16</span> Interpretação econômica do PU atualizado</h1>
+<p>Uma forma útil de interpretar o mecanismo é imaginar duas posições.</p>
+<p>De um lado:</p>
+<blockquote class="blockquote">
+<p>uma taxa prefixada, estabelecida no início da operação;</p>
+</blockquote>
+<p>do outro:</p>
+<blockquote class="blockquote">
+<p>uma posição que evolui de acordo com a Taxa DI realizada.</p>
+</blockquote>
+<p>O PU atualizado representa a evolução da referência associada à Taxa DI.</p>
+<p>Assim, ao longo do tempo, estamos comparando:</p>
+<p><span class="math display">\[
+\boxed{
+\text{Taxa prefixada negociada}
+\quad\text{versus}\quad
+\text{Taxa DI realizada}
+}
+\]</span></p>
+<p>Essa comparação gera os ganhos e perdas da posição no DI1.</p>
+<hr>
+</section>
+<section id="se-a-taxa-di-subir" class="level1" data-number="17">
+<h1 data-number="17"><span class="header-section-number">17</span> Se a Taxa DI subir</h1>
+<p>Suponha que a empresa tenha comprado taxa.</p>
+<p>Se a Taxa DI subir:</p>
+<p><span class="math display">\[
+DI\uparrow
+\]</span></p>
+<p>a taxa de mercado tende a subir:</p>
+<p><span class="math display">\[
+i\uparrow
+\]</span></p>
+<p>e, como a relação entre taxa e PU é inversa:</p>
+<p><span class="math display">\[
+PU\downarrow.
+\]</span></p>
+<p>Como a empresa está vendida em PU:</p>
+<p><span class="math display">\[
+PU\downarrow
+\quad\Longrightarrow\quad
+\text{ganho no DI1}.
+\]</span></p>
+<p>Ao mesmo tempo:</p>
+<p><span class="math display">\[
+DI\uparrow
+\quad\Longrightarrow\quad
+\text{aumento do custo da dívida}.
+\]</span></p>
+<p>Portanto:</p>
+<pre class="text"><code>                 DI ↑
+                  │
+          ┌───────┴───────┐
+          │               │
+          ▼               ▼
+      Dívida ↑         Taxa ↑
+          │               │
+          ▼               ▼
+        perda            PU ↓
+                          │
+                          ▼
+                    ganho no DI1</code></pre>
+<p>Esse é o mecanismo fundamental do hedge.</p>
+<hr>
+</section>
+<section id="o-que-acontece-no-vencimento" class="level1" data-number="18">
+<h1 data-number="18"><span class="header-section-number">18</span> O que acontece no vencimento?</h1>
+<p>Quando chegamos ao vencimento:</p>
+<p><span class="math display">\[
+n=0.
+\]</span></p>
+<p>Logo:</p>
+<p><span class="math display">\[
+PU =
+\frac{100.000}{(1+i)^0}
+=
+100.000.
+\]</span></p>
+<p>Portanto:</p>
+<p><span class="math display">\[
+\boxed{PU_{\text{vencimento}}=100.000}
+\]</span></p>
+<p>O PU converge para o valor de referência do contrato.</p>
+<p>A sequência de ajustes diários distribui financeiramente os ganhos e perdas ao longo da vida da posição.</p>
+<hr>
+</section>
+<section id="resultado-conjunto-do-hedge" class="level1" data-number="19">
+<h1 data-number="19"><span class="header-section-number">19</span> Resultado conjunto do hedge</h1>
+<p>No final, não devemos analisar apenas o resultado do DI1.</p>
+<p>Precisamos considerar:</p>
+<p><span class="math display">\[
+\boxed{
+\text{Resultado da dívida}
++
+\text{Resultado do DI1}
+}
+\]</span></p>
+<p>O objetivo do hedge é fazer com que essa combinação seja mais previsível.</p>
+<p>Em uma situação idealizada:</p>
+<p><span class="math display">\[
+\boxed{
+\text{Dívida pós-fixada}
++
+\text{Hedge}
+\approx
+\text{Dívida prefixada}
+}
+\]</span></p>
+<p>Portanto, o derivativo não existe para gerar lucro isoladamente.</p>
+<p>Ele é utilizado para <strong>alterar a exposição ao risco</strong>.</p>
+<hr>
+</section>
+<section id="encerramento-da-posição" class="level1" data-number="20">
+<h1 data-number="20"><span class="header-section-number">20</span> Encerramento da posição</h1>
+<p>Uma posição futura pode ser encerrada antes do vencimento por meio de uma operação oposta.</p>
+<p>Se o investidor está comprado:</p>
+<p><span class="math display">\[
+\text{comprado}
+\quad\longrightarrow\quad
+\text{vender mesma quantidade}
+\]</span></p>
+<p>Se está vendido:</p>
+<p><span class="math display">\[
+\text{vendido}
+\quad\longrightarrow\quad
+\text{comprar mesma quantidade}
+\]</span></p>
+<p>Assim, a posição líquida passa a ser zero.</p>
+<pre class="text"><code>Posição comprada
+       ↓
+Venda da mesma quantidade
+       ↓
+Posição encerrada</code></pre>
+<hr>
+</section>
+<section id="laboratório-futuro_di1.xlsx" class="level1" data-number="21">
+<h1 data-number="21"><span class="header-section-number">21</span> Laboratório: Futuro_DI1.xlsx</h1>
+<p>Agora vamos utilizar a planilha para acompanhar a mecânica completa do contrato.</p>
+<p>O objetivo é observar, dia a dia:</p>
+<ol type="1">
+<li>a taxa DI;</li>
+<li>o PU inicial;</li>
+<li>o preço de ajuste;</li>
+<li>o fator de correção;</li>
+<li>o PU atualizado;</li>
+<li>o ajuste diário;</li>
+<li>o resultado acumulado;</li>
+<li>a quantidade de contratos;</li>
+<li>o resultado da dívida;</li>
+<li>o resultado conjunto do hedge.</li>
+</ol>
+<p>A pergunta central será:</p>
+<blockquote class="blockquote">
+<p><strong>Como uma empresa com uma dívida pós-fixada em DI utiliza o DI1 para reduzir a sua exposição à alta da taxa de juros?</strong></p>
+</blockquote>
+<p>A partir da planilha, deixamos a interpretação conceitual e passamos para a <strong>mecânica numérica do contrato</strong>.</p>
+<p><img src="imagens/futuro_di1a.png" class="img-fluid"></p>
+<p><img src="imagens/futuro_di1b.png" class="img-fluid"></p>
+</section>
+<section id="o-di1-como-fonte-de-informação" class="level1" data-number="22">
+<h1 data-number="22"><span class="header-section-number">22</span> O DI1 como fonte de informação</h1>
+<p>Os contratos futuros não servem apenas para hedge e especulação.</p>
+<p>Os preços também contêm informação sobre as condições esperadas para as taxas de juros.</p>
+<p>A estrutura de vencimentos do DI1 pode ser utilizada para construir <strong>taxas a termo</strong>, isto é, taxas de juros implícitas para períodos futuros.</p>
+<section id="da-estrutura-a-termo-à-taxa-a-termo" class="level2" data-number="22.1">
+<h2 data-number="22.1" class="anchored" data-anchor-id="da-estrutura-a-termo-à-taxa-a-termo"><span class="header-section-number">22.1</span> Da estrutura a termo à taxa a termo</h2>
+<p>Imagine que, em determinado momento, o mercado apresente as seguintes taxas:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Prazo</th>
+<th style="text-align: right;">Taxa implícita</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>6 meses</td>
+<td style="text-align: right;">12,0% a.a.</td>
+</tr>
+<tr class="even">
+<td>12 meses</td>
+<td style="text-align: right;">13,0% a.a.</td>
+</tr>
+</tbody>
+</table>
+<p>Podemos utilizar essas duas taxas para calcular a taxa implícita entre o mês 6 e o mês 12.</p>
+<p>A ideia é simples:</p>
+<blockquote class="blockquote">
+<p>Qual deve ser a taxa aplicada entre o sexto e o décimo segundo mês para que investir durante os 12 meses seja equivalente a investir durante os primeiros 6 meses e, depois, reinvestir durante os 6 meses seguintes?</p>
+</blockquote>
+<section id="cálculo" class="level3" data-number="22.1.1">
+<h3 data-number="22.1.1" class="anchored" data-anchor-id="cálculo"><span class="header-section-number">22.1.1</span> Cálculo</h3>
+<p>Se utilizarmos capitalização composta, temos:</p>
+<p><span class="math display">\[
+(1+R_{12})^{1}
+=
+(1+R_6)^{1/2}(1+f_{6,12})^{1/2}
+\]</span></p>
+<p>onde:</p>
+<ul>
+<li><span class="math inline">\(R_6\)</span> = taxa à vista para 6 meses;</li>
+<li><span class="math inline">\(R_{12}\)</span> = taxa à vista para 12 meses;</li>
+<li><span class="math inline">\(f_{6,12}\)</span> = taxa a termo entre os meses 6 e 12.</li>
+</ul>
+<p>Isolando a taxa a termo:</p>
+<p><span class="math display">\[
+f_{6,12}
+=
+\left[
+\frac{(1+R_{12})}
+{(1+R_6)^{1/2}}
+\right]^2-1
+\]</span></p>
+<p>Substituindo os valores:</p>
+<p><span class="math display">\[
+f_{6,12}
+=
+\left[
+\frac{1{,}13}
+{(1{,}12)^{1/2}}
+\right]^2-1
+\]</span></p>
+<p>Portanto,</p>
+<p><span class="math display">\[
+\boxed{f_{6,12}\approx 14{,}01\%\text{ a.a.}}
+\]</span></p>
+<p>Ou seja, a estrutura de taxas de 12% para 6 meses e 13% para 12 meses é consistente, sob essa convenção, com uma taxa anualizada de aproximadamente <strong>14,0% para o período entre o sexto e o décimo segundo mês</strong>.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>O que significa essa taxa?
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>A taxa de 14,0% não significa necessariamente que o mercado <strong>prevê</strong> uma taxa de juros de 14,0% daqui a seis meses.</p>
+<p>Ela é uma <strong>taxa implícita nos preços de mercado</strong>.</p>
+<p>Para entender por quê, precisamos distinguir:</p>
+<p><span class="math display">\[
+\text{taxa a termo}
+\neq
+\text{expectativa pura}
+\]</span></p>
+<p>A taxa observada no mercado pode incorporar diferentes componentes, como:</p>
+<ul>
+<li>expectativas sobre as taxas de juros;</li>
+<li>prêmio de risco;</li>
+<li>liquidez;</li>
+<li>condições de financiamento;</li>
+<li>demanda e oferta pelos contratos;</li>
+<li>outros fatores específicos do mercado.</li>
+</ul>
+</div>
+</div>
+</section>
+</section>
+<section id="o-papel-do-prêmio-de-risco" class="level2" data-number="22.2">
+<h2 data-number="22.2" class="anchored" data-anchor-id="o-papel-do-prêmio-de-risco"><span class="header-section-number">22.2</span> O papel do prêmio de risco</h2>
+<p>Considere uma situação hipotética em que os participantes do mercado esperem que a taxa de juros futura seja aproximadamente 13%.</p>
+<p>Mesmo assim, a taxa a termo pode estar em 14%.</p>
+<p>Uma possível explicação é a existência de um <strong>prêmio de risco</strong>.</p>
+<p>De forma simplificada:</p>
+<p><span class="math display">\[
+\text{taxa a termo}
+\approx
+\text{taxa esperada}
++
+\text{prêmio de risco}
+\]</span></p>
+<p>Por exemplo:</p>
+<p><span class="math display">\[
+14\%
+\approx
+13\%
++
+1\%
+\]</span></p>
+<p>Nesse caso, os 14% observados no mercado não representariam uma expectativa de 14%. Parte da taxa seria uma compensação pelo risco.</p>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>Atenção: não confunda preço e previsão
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Uma das interpretações equivocadas mais comuns é afirmar:</p>
+<blockquote class="blockquote">
+<p>“O DI está precificando uma taxa de 14%, portanto o mercado espera que a taxa futura seja 14%.”</p>
+</blockquote>
+<p>Isso pode ser <strong>excessivamente forte</strong>.</p>
+<p>O que podemos afirmar diretamente é:</p>
+<blockquote class="blockquote">
+<p><strong>Os preços dos contratos DI são consistentes com determinada estrutura de taxas e, a partir dela, podemos calcular taxas a termo.</strong></p>
+</blockquote>
+<p>A interpretação dessas taxas como expectativas exige hipóteses adicionais sobre prêmio de risco, liquidez e funcionamento do mercado.</p>
+</div>
+</div>
+</section>
+<section id="por-que-olhar-vários-vencimentos" class="level2" data-number="22.3">
+<h2 data-number="22.3" class="anchored" data-anchor-id="por-que-olhar-vários-vencimentos"><span class="header-section-number">22.3</span> Por que olhar vários vencimentos?</h2>
+<p>O exemplo anterior utiliza apenas dois vencimentos.</p>
+<p>Na prática, podemos observar vários contratos DI1:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Vencimento</th>
+<th style="text-align: right;">Taxa implícita</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1 mês</td>
+<td style="text-align: right;">11,8%</td>
+</tr>
+<tr class="even">
+<td>3 meses</td>
+<td style="text-align: right;">12,0%</td>
+</tr>
+<tr class="odd">
+<td>6 meses</td>
+<td style="text-align: right;">12,4%</td>
+</tr>
+<tr class="even">
+<td>9 meses</td>
+<td style="text-align: right;">12,8%</td>
+</tr>
+<tr class="odd">
+<td>12 meses</td>
+<td style="text-align: right;">13,0%</td>
+</tr>
+<tr class="even">
+<td>18 meses</td>
+<td style="text-align: right;">13,2%</td>
+</tr>
+<tr class="odd">
+<td>24 meses</td>
+<td style="text-align: right;">13,4%</td>
+</tr>
+</tbody>
+</table>
+<p>A sequência dessas taxas constitui a <strong>estrutura a termo das taxas de juros</strong>.</p>
+<p>A partir dela, podemos calcular diversas taxas a termo:</p>
+<p><span class="math display">\[
+f_{1,3},\quad
+f_{3,6},\quad
+f_{6,9},\quad
+f_{9,12},\quad \ldots
+\]</span></p>
+<p>Isso permite analisar não apenas o nível das taxas, mas também <strong>como o mercado está precificando diferentes períodos futuros</strong>.</p>
+</section>
+<section id="uma-interpretação-econômica" class="level2" data-number="22.4">
+<h2 data-number="22.4" class="anchored" data-anchor-id="uma-interpretação-econômica"><span class="header-section-number">22.4</span> Uma interpretação econômica</h2>
+<p>Suponha que a curva apresente:</p>
+<p><span class="math display">\[
+R_6 &lt; R_{12}
+\]</span></p>
+<p>Isso significa que a taxa para um horizonte de 12 meses é superior à taxa para 6 meses.</p>
+<p>Nesse caso, a taxa a termo para o período entre 6 e 12 meses será superior às taxas dos primeiros períodos.</p>
+<p>Isso pode ser compatível com uma expectativa de <strong>elevação das taxas de juros</strong>, mas não prova que o mercado espere uma alta.</p>
+<p>Da mesma forma, uma estrutura decrescente:</p>
+<p><span class="math display">\[
+R_6 &gt; R_{12}
+\]</span></p>
+<p>pode ser compatível com expectativas de redução das taxas futuras, mas também pode refletir outros componentes incorporados aos preços.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>A mensagem principal
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>A estrutura de vencimentos do DI1 permite transformar preços de mercado em <strong>informações sobre taxas implícitas e taxas a termo</strong>.</p>
+<p>Essas informações são extremamente úteis para analisar o que o mercado está precificando.</p>
+<p>Mas devemos separar duas afirmações:</p>
+<p><strong>Afirmação 1 - diretamente observável:</strong></p>
+<blockquote class="blockquote">
+<p>O mercado negocia contratos a determinados preços, dos quais podemos extrair taxas implícitas e a termo.</p>
+</blockquote>
+<p><strong>Afirmação 2 - interpretação econômica:</strong></p>
+<blockquote class="blockquote">
+<p>Essas taxas representam aquilo que o mercado espera que aconteça com os juros.</p>
+</blockquote>
+<p>A segunda afirmação é mais forte e exige hipóteses adicionais.</p>
+<p><span class="math display">\[
+\boxed{
+\text{Preço de mercado}
+\rightarrow
+\text{Taxa implícita}
+\rightarrow
+\text{Taxa a termo}
+\rightarrow
+\text{Interpretação econômica}
+}
+\]</span></p>
+<p>À medida que avançamos, passamos do que é <strong>diretamente observado no mercado</strong> para uma <strong>interpretação econômica</strong> que depende de hipóteses adicionais.</p>
+</div>
+</div>
+</section>
+</section>
+<section id="do-di1-ao-dólar-futuro" class="level1" data-number="23">
+<h1 data-number="23"><span class="header-section-number">23</span> Do DI1 ao dólar futuro</h1>
+<p>A mesma lógica de <strong>não arbitragem</strong> que utilizamos nos contratos a termo aparece no mercado cambial.</p>
+<p>Considere duas alternativas economicamente equivalentes para obter dólares no futuro:</p>
+<ol type="1">
+<li>comprar dólares hoje, financiar a posição em reais e carregar os dólares até o vencimento;</li>
+<li>contratar hoje a compra dos dólares para uma data futura.</li>
+</ol>
+<p>Se os preços fossem muito diferentes, seria possível montar uma estratégia de arbitragem comprando a alternativa mais barata e vendendo a mais cara. Portanto, em equilíbrio, o preço futuro deve ser compatível com o custo de carregar a moeda até o vencimento.</p>
+<section id="paridade-de-juros" class="level2" data-number="23.1">
+<h2 data-number="23.1" class="anchored" data-anchor-id="paridade-de-juros"><span class="header-section-number">23.1</span> Paridade de juros</h2>
+<p>Em uma representação simplificada, podemos escrever:</p>
+<p><span class="math display">\[
+\boxed{
+F_0
+=
+S_0
+\frac{(1+r_{BR})^T}{(1+r_{US})^T}
+}
+\]</span></p>
+<p>onde:</p>
+<ul>
+<li><span class="math inline">\(F_0\)</span> = preço futuro determinado hoje para o dólar;</li>
+<li><span class="math inline">\(S_0\)</span> = preço do dólar à vista (spot);</li>
+<li><span class="math inline">\(r_{BR}\)</span> = taxa de juros doméstica;</li>
+<li><span class="math inline">\(r_{US}\)</span> = taxa de juros em dólares;</li>
+<li><span class="math inline">\(T\)</span> = prazo da operação.</li>
+</ul>
+<p>Interpretação econômica:</p>
+<blockquote class="blockquote">
+<p><strong>o preço futuro do dólar é determinado pelo dólar à vista e pelo diferencial de remuneração entre reais e dólares.</strong></p>
+</blockquote>
+<p>Se a remuneração em reais aumenta, tudo o mais constante, o dólar futuro tende a aumentar. Se a remuneração em dólares aumenta, o efeito é o oposto.</p>
+</section>
+<section id="convenção-brasileira" class="level2" data-number="23.2">
+<h2 data-number="23.2" class="anchored" data-anchor-id="convenção-brasileira"><span class="header-section-number">23.2</span> Convenção brasileira</h2>
+<p>No mercado brasileiro, a relação é expressa pelas convenções específicas dos contratos de DI1, DDI e dólar futuro. Uma representação simplificada é:</p>
+<p><span class="math display">\[
+\boxed{
+F_t
+=
+PTAX_{t-1}
+\frac{(1+DI1_t)^{du/252}}
+{1+DDI_t\,dc/360}
+}
+\]</span></p>
+<p>onde:</p>
+<ul>
+<li><span class="math inline">\(PTAX_{t-1}\)</span> = PTAX do dia útil anterior, conforme a convenção utilizada;</li>
+<li><span class="math inline">\(DI1_t\)</span> = taxa do futuro de DI;</li>
+<li><span class="math inline">\(du\)</span> = dias úteis até o vencimento;</li>
+<li><span class="math inline">\(DDI_t\)</span> = taxa do futuro de cupom cambial;</li>
+<li><span class="math inline">\(dc\)</span> = dias corridos até o vencimento.</li>
+</ul>
+<p>A diferença entre as bases de contagem é importante: o DI1 utiliza <strong>252 dias úteis</strong>, enquanto o DDI utiliza <strong>360 dias corridos</strong> na convenção apresentada.</p>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Ideia econômica
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>A fórmula pode ser lida como:</p>
+<p><span class="math display">\[
+\boxed{
+\text{Dólar futuro}
+=
+\text{PTAX}
+\times
+\frac{\text{remuneração em reais}}{\text{remuneração em dólares}}
+}
+\]</span></p>
+<p>Não é uma fórmula isolada do mercado de câmbio. Ela conecta <strong>câmbio, DI1 e DDI</strong> por meio da não arbitragem.</p>
+</div>
+</div>
+</section>
+<section id="a-imagem-que-resume-a-relação" class="level2" data-number="23.3">
+<h2 data-number="23.3" class="anchored" data-anchor-id="a-imagem-que-resume-a-relação"><span class="header-section-number">23.3</span> A imagem que resume a relação</h2>
+<p><img src="imagens/formacao_dolar_futuro.png" class="img-fluid quarto-figure quarto-figure-center" style="width:90.0%" alt="Formação do preço do dólar futuro: paridade de juros e convenção brasileira."> <img src="imagens/formacao_dolar_futuro_v2.png" class="img-fluid quarto-figure quarto-figure-center" style="width:90.0%" alt="Formação do preço do dólar futuro: paridade de juros e convenção brasileira."> ## Consequências imediatas</p>
+<p>Da relação acima, mantendo os demais componentes constantes:</p>
+<p><span class="math display">\[
+DI1\uparrow
+\quad\Longrightarrow\quad
+F_t\uparrow
+\]</span></p>
+<p>e</p>
+<p><span class="math display">\[
+DDI\uparrow
+\quad\Longrightarrow\quad
+F_t\downarrow.
+\]</span></p>
+<p>Isso cria uma ponte direta entre os mercados:</p>
+<pre class="text"><code>                 DI1
+                  │
+            juros em reais
+                  │
+                  ▼
+PTAX ───────► DÓLAR FUTURO ◄────── DDI
+                  ▲                  │
+                  │                  │
+             câmbio            cupom cambial</code></pre>
+<blockquote class="blockquote">
+<p><strong>É essa conexão que queremos entender antes de estudar a mecânica do DDI.</strong></p>
+</blockquote>
+</section>
+</section>
+<section id="o-que-é-o-cupom-cambial" class="level1" data-number="24">
+<h1 data-number="24"><span class="header-section-number">24</span> O que é o cupom cambial?</h1>
+<p>O <strong>cupom cambial</strong> pode ser entendido, de forma econômica, como a remuneração em dólares associada a uma aplicação em reais, levando em conta a variação cambial.</p>
+<p>Uma forma intuitiva de entender a operação é começar com dólares.</p>
+<p>Imagine um investidor estrangeiro que possui dólares e deseja aplicar recursos no Brasil.</p>
+<p>A sequência é:</p>
+<pre class="text"><code>Dólares
+   ↓
+Conversão para reais
+   ↓
+Aplicação no Brasil
+   ↓
+Remuneração em DI
+   ↓
+Conversão de volta para dólares</code></pre>
+<p>O retorno final em dólares depende simultaneamente:</p>
+<ul>
+<li>da taxa de juros em reais;</li>
+<li>da taxa de câmbio;</li>
+<li>da remuneração em dólares.</li>
+</ul>
+<p>Por isso, o cupom cambial é uma variável central na relação entre <strong>juros e câmbio</strong>.</p>
+</section>
+<section id="exemplo-intuitivo-de-cupom-cambial" class="level1" data-number="25">
+<h1 data-number="25"><span class="header-section-number">25</span> Exemplo intuitivo de cupom cambial</h1>
+<p>Suponha um investidor com:</p>
+<p><span class="math display">\[
+R\$100.000.
+\]</span></p>
+<p>A taxa de câmbio inicial é:</p>
+<p><span class="math display">\[
+S_0=R\$5,50/\text{US\$}.
+\]</span></p>
+<p>Então ele compra aproximadamente:</p>
+<p><span class="math display">\[
+\frac{100.000}{5,50}
+=
+US\$18.181,82.
+\]</span></p>
+<p>Suponha que aplique os dólares a 1% ao ano.</p>
+<p>Após um ano:</p>
+<p><span class="math display">\[
+18.181,82(1,01)
+=
+US\$18.363,64.
+\]</span></p>
+<p>Se a taxa de câmbio no final do período for:</p>
+<p><span class="math display">\[
+S_1=R\$5,80/\text{US\$},
+\]</span></p>
+<p>a conversão de volta para reais produzirá aproximadamente:</p>
+<p><span class="math display">\[
+18.363,64\times5,80
+=
+R\$106.509,09.
+\]</span></p>
+<p>O investimento produziu aproximadamente 6,51% em reais.</p>
+<p>A relação entre a remuneração em dólares e a variação cambial ajuda a entender o conceito de <strong>cupom cambial</strong>.</p>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Important
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>Ideia central</strong></p>
+<p>O cupom cambial representa, de forma intuitiva, o <strong>custo de financiamento em dólares no mercado brasileiro</strong>.</p>
+<p>Uma forma simplificada de pensar nele é como a diferença entre a taxa de juros doméstica e a variação do câmbio. Porém, <strong>essa diferença é apenas uma aproximação intuitiva</strong>: o cálculo efetivo precisa considerar o prazo e colocar as taxas em uma base comparável, pois elas podem ser expressas com diferentes formas de capitalização e seguem convenções específicas do mercado.</p>
+</div>
+</div>
+</section>
+<section id="cupom-cambial-e-ddi" class="level1" data-number="26">
+<h1 data-number="26"><span class="header-section-number">26</span> Cupom cambial e DDI</h1>
+<p>Na B3, o contrato futuro de <strong>DDI</strong> permite negociar exposição ao cupom cambial.</p>
+<p>O DDI é frequentemente apresentado como futuro de <strong>cupom cambial sujo</strong>, em contraste com operações estruturadas de cupom cambial limpo, como o FRA.</p>
+<p>A lógica econômica do DDI pode ser representada por:</p>
+<p><span class="math display">\[
+PU_{DDI}
+=
+\frac{100.000}
+{1+CC\frac{dc}{360}}
+\]</span></p>
+<p>em uma representação simplificada.</p>
+<p>Assim, podemos converter PU em taxa:</p>
+<p><span class="math display">\[
+\boxed{
+CC=
+\left(
+\frac{100.000}{PU_{DDI}}-1
+\right)
+\frac{360}{dc}
+}
+\]</span></p>
+<p>A convenção exata deve seguir as especificações do contrato negociado. A ideia, porém, é a mesma do DI1: <strong>taxa e PU têm relação inversa</strong>. Assim, comprar taxa DDI equivale a vender PU DDI, enquanto vender taxa DDI equivale a comprar PU DDI.</p>
+<section id="di1-e-ddi-a-mesma-lógica-variáveis-diferentes" class="level2" data-number="26.1">
+<h2 data-number="26.1" class="anchored" data-anchor-id="di1-e-ddi-a-mesma-lógica-variáveis-diferentes"><span class="header-section-number">26.1</span> DI1 e DDI: a mesma lógica, variáveis diferentes</h2>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: left;">DI1</th>
+<th style="text-align: left;">DDI</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Variável econômica</td>
+<td style="text-align: left;">Juros em reais</td>
+<td style="text-align: left;">Cupom cambial</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Cotação</td>
+<td style="text-align: left;">Taxa</td>
+<td style="text-align: left;">Taxa</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Unidade financeira</td>
+<td style="text-align: left;">PU</td>
+<td style="text-align: left;">PU</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Base de contagem</td>
+<td style="text-align: left;">252 dias úteis</td>
+<td style="text-align: left;">360 dias corridos</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Relação taxa × PU</td>
+<td style="text-align: left;">Inversa</td>
+<td style="text-align: left;">Inversa</td>
+</tr>
+</tbody>
+</table>
+<p>O ponto importante é que o DDI não deve aparecer como uma fórmula nova e isolada. Ele é a peça que representa, no mercado brasileiro, a remuneração cambial usada na formação do dólar futuro.</p>
+</section>
+</section>
+<section id="ddi-di1-e-dólar-futuro" class="level1" data-number="27">
+<h1 data-number="27"><span class="header-section-number">27</span> DDI, DI1 e dólar futuro</h1>
+<p>Uma das conexões mais interessantes do mercado brasileiro é:</p>
+<pre class="text"><code>                 DI1
+                  │
+            taxa em reais
+                  │
+                  ▼
+PTAX ───────► Dólar futuro ◄────── Cupom cambial
+                  ▲
+                  │
+                 DDI</code></pre>
+<p>A relação de não arbitragem permite combinar:</p>
+<ul>
+<li>PTAX/dólar à vista;</li>
+<li>DI1;</li>
+<li>DDI/cupom cambial;</li>
+</ul>
+<p>para obter uma referência para o dólar futuro.</p>
+<p>Em uma forma simplificada:</p>
+<p><span class="math display">\[
+\boxed{
+F_0
+=
+S_0
+\frac{(1+DI)^{du/252}}
+{(1+CC)^{dc/360}}
+}
+\]</span></p>
+<p>Isso mostra por que o mercado cambial brasileiro não deve ser estudado isoladamente do mercado de juros.</p>
+</section>
+<section id="dólar-futuro-e-hedge-cambial" class="level1" data-number="28">
+<h1 data-number="28"><span class="header-section-number">28</span> Dólar futuro e hedge cambial</h1>
+<p>Considere uma empresa brasileira que receberá:</p>
+<p><span class="math display">\[
+US\$10\text{ milhões}
+\]</span></p>
+<p>daqui a três meses.</p>
+<p>Seu problema é a conversão desse recebimento para reais.</p>
+<p>Se o dólar cair:</p>
+<pre class="text"><code>Dólar ↓
+   ↓
+Valor em reais do recebimento ↓
+   ↓
+Resultado da empresa piora</code></pre>
+<p>A empresa pode vender dólar futuro para criar uma exposição que tenda a compensar a queda do dólar.</p>
+<pre class="text"><code>Recebimento em dólar
+        +
+posição vendida em dólar futuro
+        ↓
+redução da exposição cambial</code></pre>
+</section>
+<section id="por-que-o-cupom-cambial-é-importante" class="level1" data-number="29">
+<h1 data-number="29"><span class="header-section-number">29</span> Por que o cupom cambial é importante?</h1>
+<p>O cupom cambial permite conectar três mercados:</p>
+<p><span class="math display">\[
+\boxed{
+\text{Juros em reais}
+\leftrightarrow
+\text{Câmbio}
+\leftrightarrow
+\text{Juros em dólares}
+}
+\]</span></p>
+<p>Isso é importante para:</p>
+<ul>
+<li>precificação de dólar futuro;</li>
+<li>hedge cambial;</li>
+<li>análise de arbitragem;</li>
+<li>operações de financiamento;</li>
+<li>análise de fluxos internacionais de capital.</li>
+</ul>
+<p>Além disso, ajuda a explicar por que o custo de proteção cambial pode variar mesmo quando o dólar à vista permanece relativamente estável.</p>
+</section>
+<section id="exercício-aplicado---reconstruindo-o-dólar-futuro" class="level1" data-number="30">
+<h1 data-number="30"><span class="header-section-number">30</span> Exercício aplicado - reconstruindo o dólar futuro</h1>
+<p>Considere os seguintes dados:</p>
+<ul>
+<li>PTAX do dia útil anterior;</li>
+<li>PU do DI1;</li>
+<li>PU do DDI;</li>
+<li>dias úteis até o vencimento;</li>
+<li>dias corridos até o vencimento.</li>
+</ul>
+<p>Calcule:</p>
+<ol type="1">
+<li>a taxa DI implícita;</li>
+<li>o cupom cambial;</li>
+<li>o dólar futuro implícito;</li>
+<li>compare com o preço observado no mercado;</li>
+<li>discuta se existe uma diferença de preço compatível com arbitragem.</li>
+</ol>
+<p>A lógica do exercício é:</p>
+<p><span class="math display">\[
+PU_{DI1}
+\rightarrow
+DI
+\]</span></p>
+<p>e</p>
+<p><span class="math display">\[
+PU_{DDI}
+\rightarrow
+CC
+\]</span></p>
+<p>e finalmente:</p>
+<p><span class="math display">\[
+DI+CC+PTAX
+\rightarrow
+F_{\text{dólar}}.
+\]</span></p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Objetivo do exercício
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Não queremos apenas calcular uma fórmula.</p>
+<p>Queremos entender como diferentes mercados se conectam por meio da <strong>não arbitragem</strong>.</p>
+</div>
+</div>
+</section>
+<section id="o-que-precisamos-dominar-ao-final-deste-capítulo" class="level1" data-number="31">
+<h1 data-number="31"><span class="header-section-number">31</span> O que precisamos dominar ao final deste capítulo?</h1>
+<p>O aluno deve conseguir explicar:</p>
+<ol type="1">
+<li>O que diferencia um futuro de um contrato a termo?</li>
+<li>Qual é a função da margem?</li>
+<li>O que é o ajuste diário?</li>
+<li>Como uma posição futura é encerrada?</li>
+<li>Qual é a diferença entre long e short?</li>
+<li>O que significa comprar taxa no DI1?</li>
+<li>Por que taxa e PU se movem em sentidos opostos?</li>
+<li>Como o DI1 pode ser utilizado em um hedge?</li>
+<li>O que é uma taxa a termo?</li>
+<li>Por que uma taxa a termo não deve ser interpretada automaticamente como previsão?</li>
+<li>O que é cupom cambial?</li>
+<li>Qual é a relação entre DI, cupom cambial e dólar futuro?</li>
+<li>O que é o DDI?</li>
+<li>Como PTAX, DI1 e DDI podem ser combinados para reconstruir o dólar futuro?</li>
+</ol>
+</section>
+<section id="exercícios" class="level1" data-number="32">
+<h1 data-number="32"><span class="header-section-number">32</span> Exercícios</h1>
+<section id="exercício-1---long-e-short" class="level2" data-number="32.1">
+<h2 data-number="32.1" class="anchored" data-anchor-id="exercício-1---long-e-short"><span class="header-section-number">32.1</span> Exercício 1 - Long e short</h2>
+<p>Um contrato futuro apresenta os seguintes preços de ajuste:</p>
+<p><span class="math display">\[
+100,\quad 102,\quad 99,\quad 101.
+\]</span></p>
+<p>Calcule o resultado acumulado de:</p>
+<ol type="a">
+<li><p>uma posição comprada;</p></li>
+<li><p>uma posição vendida.</p></li>
+</ol>
+</section>
+<section id="exercício-2---di1" class="level2" data-number="32.2">
+<h2 data-number="32.2" class="anchored" data-anchor-id="exercício-2---di1"><span class="header-section-number">32.2</span> Exercício 2 - DI1</h2>
+<p>Considere:</p>
+<p><span class="math display">\[
+i=5\%,\qquad n=30.
+\]</span></p>
+<p>Calcule o PU aproximado.</p>
+<p>Depois explique por que um aumento da taxa reduz o PU.</p>
+</section>
+<section id="exercício-3---hedge" class="level2" data-number="32.3">
+<h2 data-number="32.3" class="anchored" data-anchor-id="exercício-3---hedge"><span class="header-section-number">32.3</span> Exercício 3 - Hedge</h2>
+<p>Uma empresa possui dívida pós-fixada em DI.</p>
+<ol type="a">
+<li><p>Qual é o risco?</p></li>
+<li><p>A empresa quer ganhar ou perder quando o DI sobe?</p></li>
+<li><p>Deve comprar ou vender taxa no DI1?</p></li>
+<li><p>Qual é a posição correspondente em PU?</p></li>
+</ol>
+</section>
+<section id="exercício-4---cupom-cambial" class="level2" data-number="32.4">
+<h2 data-number="32.4" class="anchored" data-anchor-id="exercício-4---cupom-cambial"><span class="header-section-number">32.4</span> Exercício 4 - Cupom cambial</h2>
+<p>Considere:</p>
+<p><span class="math display">\[
+S_0=5,50,
+\qquad
+S_1=5,80,
+\qquad
+i_{US}=1\%.
+\]</span></p>
+<p>Repita o exemplo dos R$ 100.000 e calcule o retorno aproximado em reais.</p>
+</section>
+<section id="exercício-5---dólar-futuro" class="level2" data-number="32.5">
+<h2 data-number="32.5" class="anchored" data-anchor-id="exercício-5---dólar-futuro"><span class="header-section-number">32.5</span> Exercício 5 - Dólar futuro</h2>
+<p>Considere:</p>
+<p><span class="math display">\[
+S_0=5,50,
+\qquad
+DI=13\%,
+\qquad
+CC=5\%.
+\]</span></p>
+<p>Calcule uma aproximação para o dólar futuro para um horizonte de um ano, usando convenções compatíveis.</p>
+<p>Discuta economicamente por que o resultado depende tanto do DI quanto do cupom cambial.</p>
+</section>
+</section>
+<section id="resumo" class="level1" data-number="33">
+<h1 data-number="33"><span class="header-section-number">33</span> Resumo</h1>
+<p>Neste capítulo aprendemos que:</p>
+<ul>
+<li>contratos futuros são padronizados e negociados em mercados organizados;</li>
+<li>margem e ajuste diário são componentes fundamentais da estrutura;</li>
+<li>futuros podem ser utilizados para hedge, especulação e arbitragem;</li>
+<li>no DI1, a taxa negociada e o PU possuem relação inversa;</li>
+<li>uma dívida pós-fixada em DI possui exposição à alta da taxa;</li>
+<li>a estrutura de vencimentos do DI1 pode fornecer informação de mercado sobre a trajetória das taxas;</li>
+<li>o dólar futuro depende do dólar à vista e do diferencial de remuneração entre reais e dólares;</li>
+<li>o cupom cambial conecta os mercados de juros e câmbio;</li>
+<li>o DDI permite negociar exposição ao cupom cambial;</li>
+<li>DI1, DDI e PTAX podem ser combinados para analisar a formação do dólar futuro;</li>
+<li>a relação entre esses mercados é uma aplicação concreta do princípio de não arbitragem.</li>
+</ul>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Ideia central
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>Os mercados futuros não devem ser estudados como mercados isolados.</strong></p>
+<p>O DI1, o DDI e o dólar futuro estão conectados.</p>
+<p>A partir da não arbitragem, podemos escrever a cadeia:</p>
+<p><span class="math display">\[
+\boxed{
+PTAX
++
+DI1
++
+DDI
+\longrightarrow
+Dólar\ futuro
+}
+\]</span></p>
+<p>Essa conexão será a base para os próximos capítulos sobre hedge de juros e câmbio.</p>
+</div>
+</div>
+</section>
+<section id="atividade---rogue-trader" class="level1" data-number="34">
+<h1 data-number="34"><span class="header-section-number">34</span> Atividade - <em>Rogue Trader</em></h1>
+<p>Como complemento ao estudo dos mercados futuros, assista ao filme:</p>
+<blockquote class="blockquote">
+<p><strong><em>Rogue Trader</em> (1999)</strong> - <em>A Fraude</em></p>
+</blockquote>
+<p>O filme conta a história de <strong>Nick Leeson</strong>, operador do Barings Bank, e permite observar, em um caso real, como operações com derivativos podem gerar perdas muito grandes quando combinadas com <strong>alavancagem, posições especulativas e falhas de controle de risco</strong>.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>O que observar durante o filme?
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Não é necessário memorizar detalhes da história. Procure identificar:</p>
+<ol type="1">
+<li>Qual era a posição/exposição de Nick Leeson?</li>
+<li>Ele estava fazendo hedge ou especulando?</li>
+<li>Como as perdas foram aumentando?</li>
+<li>Por que a alavancagem tornou o problema maior?</li>
+<li>Quais mecanismos de controle de risco falharam?</li>
+<li>Por que esconder as perdas agravou o problema?</li>
+<li>O que a história ensina sobre a importância de limites, margem, controles e segregação de funções?</li>
+</ol>
+</div>
+</div>
+<section id="para-discussão-em-aula" class="level2" data-number="34.1">
+<h2 data-number="34.1" class="anchored" data-anchor-id="para-discussão-em-aula"><span class="header-section-number">34.1</span> Para discussão em aula</h2>
+<p>Após assistir ao filme, pense na seguinte pergunta:</p>
+<blockquote class="blockquote">
+<p><strong>Em que momento uma operação que deu errado deixa de ser apenas um problema de mercado e passa a ser um problema de gestão de riscos?</strong></p>
+</blockquote>
+<p>A discussão será retomada quando estudarmos <strong>hedge, alavancagem e gestão de riscos com derivativos</strong>.</p>
+</section>
+</section>
+
+</main>
+<!-- /main column -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+<script src="03_Mercados_Futuros_files/libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

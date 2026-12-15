@@ -1,0 +1,225 @@
+---
+title: "Gabarito-modelo - Laboratório 1: Hedge de DI1"
+subtitle: "Versão de referência"
+format:
+  html:
+    toc: true
+    toc-depth: 2
+    number-sections: true
+    code-fold: false
+  pdf:
+    toc: true
+    number-sections: true
+---
+
+# Gabarito-modelo - Laboratório 1
+## Hedge de DI1
+
+**Versão de referência:**  
+**Data inicial:** 06/10/2020  
+**Contrato:** DI1F21  
+**Vencimento:** 04/01/2021  
+**Valor da dívida:** R$ 5.000.000  
+**Horizonte do hedge:** cinco sessões de negociação.
+
+> Gabarito-modelo conceitual e algébrico. Os PUs históricos e alguns parâmetros operacionais precisam ser conferidos nos boletins da B3.
+
+---
+
+## Questão 1 - Justificativa da posição
+
+A empresa possui uma dívida pós-fixada ao DI e deseja se proteger contra uma eventual alta das taxas de juros.
+
+A posição adequada é **vendida em contratos futuros de DI1**.
+
+A relação entre taxa de juros e PU do DI1 é inversa: quando a taxa de juros aumenta, o PU do contrato diminui. Assim, uma alta do DI tende a gerar ganhos para quem está vendido no contrato futuro.
+
+Esse ganho pode compensar, total ou parcialmente, o aumento do custo financeiro da dívida.
+
+## Questão 2 - PUs de ajuste
+
+O aluno deve informar o PU de ajuste do DI1F21 na data inicial e nas cinco sessões seguintes.
+
+| Observação | Data | PU de ajuste |
+|---|---|---:|
+| t0 | 06/10/2020 | A confirmar na B3 |
+| t1 | 07/10/2020 | A confirmar na B3 |
+| t2 | 08/10/2020 | A confirmar na B3 |
+| t3 | 09/10/2020 | A confirmar na B3 |
+| t4 | 13/10/2020 | A confirmar na B3 |
+| t5 | 14/10/2020 | A confirmar na B3 |
+
+A sequência considera o calendário de negociação: não há pregão nos dias 10, 11 e 12 de outubro.
+
+A fonte preferencial é o Boletim Diário da B3, segmento BM&F, na seção de contratos futuros de taxas de juros.
+
+É importante distinguir o PU de ajuste do preço de negociação e de outros contratos com vencimentos diferentes.
+
+## Questão 3 - Taxa implícita do DI1
+
+A taxa anual implícita pode ser obtida a partir do PU e do prazo até o vencimento.
+
+Na convenção usual do DI1:
+
+$$
+PU = \frac{100.000}{(1+i)^{DU/252}}
+$$
+
+Isolando a taxa:
+
+$$
+i = \left(\frac{100.000}{PU}\right)^{252/DU}-1
+$$
+
+Onde:
+
+- $PU$: preço unitário de ajuste;
+- $i$: taxa anual implícita, em forma decimal;
+- $DU$: dias úteis entre a data de referência e o vencimento;
+- $252$: base anual de dias úteis.
+
+O aluno deve utilizar o PU inicial e o número de dias úteis até 04/01/2021. A taxa deve ser apresentada em percentual ao ano.
+
+## Questão 4 - Dimensionamento do hedge
+
+O número de contratos deve ser dimensionado a partir da exposição financeira da dívida.
+
+Uma aproximação usual é dividir o valor da dívida pelo valor financeiro equivalente de cada contrato:
+
+$$
+N \approx \frac{\text{Exposição financeira}}{\text{Valor financeiro por contrato}}
+$$
+
+O valor financeiro por contrato deve respeitar a convenção de cálculo utilizada em aula, considerando o PU e o prazo do contrato.
+
+O resultado deve ser arredondado para um número inteiro de contratos. A posição é vendida.
+
+**Observação para a correção:** aceitar aproximações coerentes, desde que o aluno apresente a fórmula, explique o arredondamento e mantenha consistência nos cálculos seguintes.
+
+> **Parâmetro:** fórmula exata de dimensionamento e o valor financeiro por contrato adotados na atividade/aula.
+
+## Questão 5 - Ajustes diários e acumulados
+
+Para uma posição vendida, o ajuste diário é calculado pela variação do PU multiplicada pelo número de contratos e pelo valor financeiro correspondente a cada ponto de PU.
+
+Em termos gerais:
+
+$$
+AD_t = N \times (PU_{t-1}-PU_t)\times VP
+$$
+
+Onde:
+
+- $AD_t$: ajuste diário;
+- $N$: número de contratos vendidos;
+- $PU_{t-1}$: PU de ajuste do dia anterior;
+- $PU_t$: PU de ajuste do dia corrente;
+- $VP$: valor financeiro de cada ponto de PU, conforme a especificação do contrato.
+
+O ajuste acumulado é:
+
+$$
+AA = \sum_{t=1}^{5} AD_t
+$$
+
+Interpretação:
+
+- Queda do PU: ganho para a posição vendida.
+- Alta do PU: perda para a posição vendida.
+
+O aluno deve apresentar os cinco ajustes diários e a sua soma.
+
+> **Parâmetro a confirmar:** conferir se a fórmula de ajuste e a unidade de $VP$ acima correspondem exatamente à convenção apresentada no material da disciplina.
+
+## Questão 6 - Custo da dívida
+
+A dívida é pós-fixada ao DI. Portanto, o seu custo no período depende da acumulação das taxas DI observadas.
+
+Se as taxas diárias forem expressas em percentual ao ano, a acumulação deve respeitar a convenção de capitalização do DI:
+
+$$
+F = \prod_{t=1}^{n}\left(1+\frac{DI_t}{100}\right)^{1/252}
+$$
+
+O custo financeiro no período será:
+
+$$
+C = D_0(F-1)
+$$
+
+Onde:
+
+- $D_0$: valor inicial da dívida;
+- $DI_t$: taxa DI anualizada de cada dia;
+- $n$: número de dias úteis do período;
+- $C$: custo financeiro acumulado.
+
+O aluno deve explicitar a série de taxas utilizada e a convenção de capitalização.
+
+## Questão 7 - Comparação com e sem hedge
+
+Sem hedge, a empresa suporta integralmente o custo financeiro da dívida:
+
+$$
+Resultado_{\text{sem hedge}} = -C
+$$
+
+Com hedge, o resultado incorpora os ajustes da posição vendida em DI1:
+
+$$
+Resultado_{\text{com hedge}} = -C+AA
+$$
+
+A proteção será efetiva se o resultado positivo no futuro compensar parte do aumento do custo da dívida.
+
+Não se espera necessariamente uma compensação perfeita, pois o contrato futuro e a dívida podem apresentar diferenças de prazo, taxa e exposição.
+
+## Questão 8 - Interpretação econômica
+
+O hedge reduz a exposição da empresa à alta do DI porque estabelece uma posição que tende a ganhar valor quando as taxas aumentam.
+
+Entretanto, não elimina necessariamente todo o risco. A proteção depende do dimensionamento, da evolução da curva de juros e da relação entre a taxa da dívida e a taxa implícita no contrato futuro.
+
+## Questão 9 - Riscos residuais e diferenças entre teoria e prática
+
+São respostas pertinentes:
+
+- **Risco de base:** a taxa da dívida pode não acompanhar exatamente a taxa implícita no DI1.
+- **Diferença de prazo:** o vencimento do contrato pode não coincidir com o horizonte da dívida.
+- **Arredondamento:** o número de contratos é inteiro, podendo gerar exposição residual.
+- **Custos de transação:** corretagem, emolumentos e outros custos reduzem o resultado líquido.
+- **Margem de garantia:** a posição exige recursos para suportar ajustes e chamadas de margem.
+- **Liquidez:** pode haver dificuldade ou custo para montar, ajustar ou encerrar a posição.
+- **Diferenças de convenção:** o cálculo teórico pode não reproduzir exatamente a dinâmica financeira da dívida.
+
+---
+
+## Síntese do gabarito
+
+| Questão | Resultado esperado |
+|---|---|
+| 1 | Posição vendida em DI1 |
+| 2 | Seis PUs de ajuste, com fonte identificada |
+| 3 | Taxa anual implícita calculada a partir do PU |
+| 4 | Número de contratos e justificativa do dimensionamento |
+| 5 | Cinco ajustes diários e ajuste acumulado |
+| 6 | Custo acumulado da dívida |
+| 7 | Comparação dos resultados com e sem hedge |
+| 8 | Explicação econômica da proteção |
+| 9 | Identificação dos riscos residuais |
+
+## Critério de correção
+
+Erros de origem não devem contaminar automaticamente os cálculos subsequentes. Se o aluno utilizar corretamente um valor inicialmente incorreto, os procedimentos posteriores devem ser considerados acertos, salvo inconsistências independentes ou resultados economicamente absurdos.
+
+A nota deve seguir o critério:
+
+$$
+\text{Nota} = 10 \times
+\frac{\text{número de acertos}}
+{\text{número de acertos}+\text{número de erros}}
+$$
+
+Itens não verificáveis por falta de documentação devem ser identificados separadamente, sem serem classificados automaticamente como erro.
+
+---

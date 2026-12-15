@@ -1,7 +1,7 @@
 ---
 title: "Plano de Ensino"
 author: "Fernando A. Boeira Sabino"
-date: last-modified
+# date: last-modified
 
 format:
   html:
@@ -158,11 +158,11 @@ Não é necessário conhecimento prévio em programação.
 A avaliação da disciplina será composta pelos seguintes instrumentos.
 
 | Instrumento      | Peso |
-|------------------|-----:|
+| ---------------- | ---: |
 | Quizzes          |  10% |
-| Laboratórios     |  20% |
-| Projeto Final    |  30% |
-| Prova Individual |  40% |
+| Laboratórios     |  15% |
+| Projeto Final    |  25% |
+| Prova Individual |  50% |
 
 A descrição detalhada dos critérios, cronograma, formas de entrega, critérios de avaliação e de correção encontra-se no documento **Avaliação da Disciplina**, disponível no Moodle.
 
@@ -180,7 +180,7 @@ A aprovação ocorrerá somente se a média final após a recuperação for igua
 
 Os estudantes aprovados por meio da recuperação receberão conceito **C**, independentemente da média final obtida após a recuperação.
 
-:::
+<!-- ::: -->
 
 ------------------------------------------------------------------------
 

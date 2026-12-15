@@ -1,0 +1,62 @@
+```{r data_generation, echo = FALSE, results = "hide"}
+library(exams)
+
+banco_itens <- c(
+  "VaR é um quantil da distribuição de perdas para um horizonte e nível de confiança definidos.",
+  "ES procura medir a severidade média das perdas na cauda além do quantil.",
+  "A regra da raiz do tempo depende de hipóteses sobre a dinâmica dos retornos.",
+  "A simulação histórica aplica à carteira atual choques observados nos fatores de risco ao longo de uma janela histórica, gerando uma distribuição empírica de perdas e ganhos.",
+  "Monte Carlo depende da especificação de um modelo para gerar cenários.",
+  "O backtesting avalia a adequação de um modelo de risco comparando as perdas efetivamente observadas com as previsões do VaR.",
+  "VaR informa a perda máxima possível em qualquer cenário.",
+  "O Expected Shortfall (ES) é sempre igual ao VaR para distribuições contínuas.",
+  "A regra da raiz do tempo é exata mesmo com forte autocorrelação e volatilidade variável.",
+  "A simulação histórica exige que retornos sejam normalmente distribuídos.",
+  "O teste de estresse (stress testing) consiste apenas em verificar quantas vezes as perdas observadas ultrapassaram o VaR estimado.",
+  "No modelo GARCH, a variância condicional permanece constante ao longo do tempo."
+)
+banco_gabarito <- c(TRUE, TRUE, TRUE, TRUE, TRUE, TRUE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE)
+
+# Sorteia seis afirmações sem reposição; a ordem sorteada é mantida
+idx <- sample(seq_along(banco_itens), size = 6, replace = FALSE)
+itens <- banco_itens[idx]
+gabarito <- banco_gabarito[idx]
+exsolution <- paste(as.integer(gabarito), collapse = "")
+
+# Uma linha de solução para cada uma das seis afirmações apresentadas
+solucao_itens <- ifelse(
+  gabarito,
+  paste0("Verdadeira - ", itens),
+  paste0("Falsa - ", itens)
+)
+```
+
+Question
+========
+
+Julgue as afirmações sobre VaR e ES. Assinale todas as verdadeiras.
+As opções são selecionadas aleatoriamente de um banco de doze itens (com 6V e 6F). O número de afirmações verdadeiras pode variar entre 0 e 6.
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(itens, markup = "markdown")
+```
+
+Solution
+========
+
+O gabarito desta versão é apresentado abaixo. Cada classificação
+corresponde, na mesma ordem, a uma das seis afirmações exibidas
+no enunciado.
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(solucao_itens, markup = "markdown")
+```
+
+Meta-information
+================
+
+exname: P2_10_VF_VaR_ES
+extype: mchoice
+exsolution: `r exsolution`
+expoints: 1
+exshuffle: FALSE

@@ -1,0 +1,61 @@
+
+```{r data_generation, echo = FALSE, results = "hide"}
+library(exams)
+
+banco_itens <- c(
+  "VaR é um quantil da distribuição de perdas para horizonte e confiança definidos.",
+  "VaR não informa, por si só, a severidade média das perdas além do quantil.",
+  "ES procura resumir a severidade média da cauda além do VaR.",
+  "VaR não é subaditivo para todas as distribuições.",
+  "GARCH pode modelar volatilidade condicional variável no tempo.",
+  "Backtesting compara perdas realizadas com previsões de risco.",
+  "VaR representa a perda máxima possível em qualquer cenário.",
+  "O VaR informa a perda média esperada nos cenários em que seu limite é ultrapassado.",
+  "VaR é necessariamente subaditivo para quaisquer distribuições.",
+  "A regra da raiz do tempo é exata sem hipóteses sobre retornos.",
+  "O backtesting avalia o comportamento da carteira diante de cenários extremos hipotéticos, enquanto o stress testing verifica se o VaR está bem calibrado em relação às perdas realizadas.",
+  "GARCH supõe que a volatilidade é constante ao longo do tempo."
+)
+
+banco_gabarito <- c(
+  TRUE, TRUE, TRUE, TRUE, TRUE, TRUE,
+  FALSE, FALSE, FALSE, FALSE, FALSE, FALSE
+)
+
+idx <- sample(seq_along(banco_itens), size = 6, replace = FALSE)
+
+itens <- banco_itens[idx]
+gabarito <- banco_gabarito[idx]
+
+exsolution <- paste(as.integer(gabarito), collapse = "")
+```
+
+Question
+========
+
+Julgue as afirmações sobre VaR, ES e volatilidade variável no tempo. Marque todas as verdadeiras.
+
+A quantidade de afirmações verdadeiras é aleatória: foram programadas seis verdadeiras e seis falsas, das quais seis são sorteadas para cada versão da questão.
+
+```{r, echo=FALSE, results="asis"}
+answerlist(itens, markup = "markdown")
+```
+
+Solution
+========
+
+```{r, echo=FALSE, results="asis"}
+classificacao <- ifelse(gabarito, "Verdadeira", "Falsa")
+
+solucao_itens <- paste0(classificacao, ": ", itens)
+
+answerlist(solucao_itens, markup = "markdown")
+```
+
+Meta-information
+================
+exname: L4_10_VaR_ES_Conceitos
+extype: mchoice
+exsolution: `r exsolution`
+expoints: 1
+exshuffle: TRUE

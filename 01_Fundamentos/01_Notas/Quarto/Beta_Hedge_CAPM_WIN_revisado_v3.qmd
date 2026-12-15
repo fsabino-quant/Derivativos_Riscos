@@ -1,0 +1,1864 @@
+---
+title: "Beta Hedge: CAPM, Beta e Futuros de Ibovespa"
+subtitle: "Como alterar ou neutralizar a exposição de uma carteira ao mercado"
+author: "Derivativos e Riscos"
+format:
+  html:
+    toc: true
+    number-sections: true
+  pdf:
+    toc: true
+    number-sections: true
+---
+
+# Objetivos
+
+Ao final desta aula, o aluno deverá ser capaz de:
+
+- interpretar o beta de uma carteira em relação ao mercado;
+- entender como contratos futuros de Ibovespa podem alterar a exposição ao mercado;
+- calcular a quantidade de contratos **WIN** necessária para atingir um beta desejado;
+- distinguir **beta hedge** de **hedge de mínima variância**;
+- compreender por que um hedge com futuros não é, em geral, perfeito.
+
+::: {.callout-important}
+**Ideia central**
+
+O CAPM fornece a interpretação econômica do **beta**. O futuro de Ibovespa fornece uma ferramenta para adicionar uma exposição ao mercado com sinal positivo ou negativo e, assim, **alterar a exposição da carteira ao fator mercado**.
+:::
+
+# Da diversificação ao CAPM
+
+Na teoria de Markowitz, a diversificação permite reduzir o risco específico (também chamado de idiossincrático) dos ativos.
+
+Quando combinamos ativos de risco e um ativo livre de risco, podemos obter diferentes combinações de risco e retorno. O CAPM leva essa estrutura adiante e relaciona o retorno esperado de um ativo ou carteira ao seu **risco sistemático**.
+
+A equação do CAPM é:
+
+$$
+E(R_i)
+=
+R_f+
+\beta_i
+\left[
+E(R_M)-R_f
+\right].
+$$
+
+em que:
+
+- $E(R_i)$ é o retorno esperado do ativo ou carteira;
+- $R_f$ é a taxa livre de risco;
+- $E(R_M)$ é o retorno esperado da carteira de mercado;
+- $\beta_i$ mede a exposição do ativo ou carteira ao mercado.
+
+O prêmio de risco do mercado é:
+
+$$
+E(R_M)-R_f.
+$$
+
+A ideia que interessa para esta aula é simples:
+
+> **O CAPM transforma a exposição ao mercado em uma medida: o beta.**
+
+Isso permite pensar em uma carteira não apenas pelo seu valor, mas também pela sua **exposição ao fator mercado**.
+
+# O que significa o beta?
+
+O beta mede a sensibilidade do retorno de um ativo ou carteira às variações do mercado.
+
+Uma representação empírica é:
+
+$$
+R_{i,t}-R_{f,t}
+=
+\alpha_i+
+\beta_i
+(R_{M,t}-R_{f,t})
++
+\varepsilon_{i,t}.
+$$
+
+O beta pode ser estimado por:
+
+$$
+\boxed{
+\hat{\beta}_i
+=
+\frac{\operatorname{Cov}(R_i,R_M)}
+{\operatorname{Var}(R_M)}
+}
+$$
+
+Para uma carteira:
+
+$$
+\boxed{
+\hat{\beta}_P
+=
+\frac{\operatorname{Cov}(R_P,R_M)}
+{\operatorname{Var}(R_M)}
+}
+$$
+
+## Interpretação
+
+- $\beta_P>1$: a carteira tende a variar mais que o mercado;
+- $\beta_P=1$: exposição aproximadamente igual à do mercado;
+- $0<\beta_P<1$: a carteira tende a variar menos que o mercado;
+- $\beta_P=0$: ausência de exposição linear ao fator mercado;
+- $\beta_P<0$: exposição em sentido contrário ao mercado.
+
+Por exemplo, se:
+
+$$
+\beta_P=1{,}30,
+$$
+
+uma variação de $1\%$ no mercado está associada, em média, a uma variação de aproximadamente $1{,}30\%$ no retorno da carteira.
+
+::: {.callout-note}
+**Beta não é volatilidade.**
+
+A volatilidade mede a dispersão dos retornos da própria carteira. O beta mede a **sensibilidade ao mercado**.
+:::
+
+# O beta de uma carteira
+
+Se uma carteira contém vários ativos, seu beta pode ser obtido, sob as condições usuais, como a média ponderada dos betas dos ativos:
+
+$$
+\boxed{
+\beta_P
+=
+\sum_{i=1}^{n}w_i\beta_i
+}
+$$
+
+em que:
+
+- $w_i$ é o peso do ativo $i$ na carteira;
+- $\beta_i$ é o beta do ativo $i$.
+
+Isso ajuda a interpretar uma carteira como uma combinação de exposições ao mercado.
+
+Por exemplo, uma carteira pode ter:
+
+$$
+\beta_P=1{,}20.
+$$
+
+Nesse caso, sua exposição ao mercado é aproximadamente 20% maior que a de uma carteira com beta igual a 1.
+
+# Risco sistemático e risco específico
+
+Uma representação simplificada do retorno da carteira é:
+
+$$
+R_P
+=
+\alpha_P+
+\beta_PR_M+
+\varepsilon_P.
+$$
+
+Temos dois componentes importantes:
+
+$$
+\underbrace{\beta_PR_M}_{\text{exposição ao mercado}}
+\qquad+\qquad
+\underbrace{\varepsilon_P}_{\text{componente específico}}.
+$$
+
+O primeiro está relacionado ao **risco sistemático**.
+
+O segundo representa a parcela do retorno que não é explicada pelo mercado.
+
+A diversificação ajuda a reduzir o risco específico. Já o beta hedge procura reduzir ou modificar a exposição ao mercado.
+
+::: {.callout-important}
+**Diversificação e derivativos cumprem papéis diferentes.**
+
+A diversificação reduz principalmente o risco específico. O uso de futuros pode alterar a exposição ao risco sistemático.
+:::
+
+# Estimando o beta na prática
+
+Uma forma prática de estimar o beta de uma carteira é utilizar seus retornos históricos e os retornos do Ibovespa:
+
+$$
+R_{P,t}
+=
+\alpha_P+
+\beta_PR_{M,t}
++
+\varepsilon_t.
+$$
+
+O coeficiente angular da regressão fornece uma estimativa do beta:
+
+$$
+\hat{\beta}_P.
+$$
+
+Esse ponto será importante no hedge: **o beta utilizado é uma estimativa histórica e pode mudar ao longo do tempo**.
+
+# Futuros de Ibovespa
+
+A B3 oferece contratos futuros de Ibovespa em diferentes tamanhos. Para esta aula, vamos trabalhar principalmente com o **mini índice (WIN)**.
+
+No WIN:
+
+$$
+\boxed{
+R\$0{,}20\text{ por ponto por contrato}
+}
+$$
+
+Se o Ibovespa estiver em $P_F$ pontos, o valor de referência de um contrato WIN é:
+
+$$
+\boxed{
+V_F=0{,}20P_F
+}
+$$
+
+Por exemplo, se:
+
+$$
+P_F=120.000,
+$$
+
+então:
+
+$$
+V_F
+=
+0{,}20\times120.000
+=
+R\$24.000.
+$$
+
+::: {.callout-note}
+Esse é o **valor de referência** do contrato. Não significa que o investidor precise desembolsar R$ 24.000 para abrir a posição. Futuros são negociados com margem e possuem ajuste diário.
+:::
+
+# Compra e venda do futuro
+
+A relação básica é:
+
+**Posição comprada:**
+
+$$
+P_F\uparrow
+\quad\Rightarrow\quad
+\text{ganho}
+$$
+
+**Posição vendida:**
+
+$$
+P_F\downarrow
+\quad\Rightarrow\quad
+\text{ganho}
+$$
+
+Portanto, uma posição vendida em WIN cria uma exposição negativa ao mercado.
+
+Isso é útil para uma carteira de ações com beta positivo.
+
+Se a carteira tem:
+
+$$
+\beta_P>0,
+$$
+
+podemos vender WIN para reduzir essa exposição.
+
+# A lógica do beta hedge
+
+Considere uma carteira com:
+
+- valor $V_P$;
+- beta $\beta_P$.
+
+Uma medida simples da exposição da carteira ao mercado é:
+
+$$
+\boxed{
+\beta_PV_P
+}
+$$
+
+Por exemplo:
+
+$$
+V_P=R\$1.000.000
+$$
+
+e:
+
+$$
+\beta_P=1{,}20.
+$$
+
+Então:
+
+$$
+\beta_PV_P
+=
+1{,}20\times1.000.000
+=
+R\$1.200.000.
+$$
+
+Interpretamos esse valor como a **exposição da carteira ao fator mercado**, em termos monetários.
+
+Isso não significa que a carteira vale R\$1.200.000. A carteira continua valendo R\$1.000.000. Os R\$1.200.000 representam uma **exposição equivalente ao mercado**.
+
+Por exemplo, se o mercado variar 1%, a variação aproximada no valor da carteira será:
+
+$$
+\Delta V_P
+\approx
+\beta_PV_P\times1\%
+$$
+
+Assim:
+
+$$
+\Delta V_P
+\approx
+1.200.000\times1\%
+=
+R\$12.000.
+$$
+
+Ou seja, uma variação de 1% no mercado corresponde, aproximadamente, a uma variação de R\$12.000 no valor da carteira.
+
+Para reduzir essa exposição, podemos vender contratos futuros.
+
+# Carteira + futuros
+
+A ideia é simples: **a carteira tem uma exposição positiva ao mercado, e a venda de contratos futuros cria uma exposição negativa que pode compensá-la.**
+
+## Exposição da carteira
+
+A carteira vale $V_P$ e possui beta $\beta_P$.
+
+Sua exposição ao mercado, em termos monetários, é:
+
+$$
+\beta_PV_P
+$$
+
+---
+
+## O que acontece quando vendemos WIN?
+
+Suponha que vendemos $N$ contratos.
+
+Cada contrato WIN possui um valor de referência:
+
+$$
+V_F=0{,}20P_F
+$$
+
+Portanto, $N$ contratos representam uma exposição de:
+
+$$
+NV_F
+$$
+
+Mas estamos **vendidos** nos contratos. Por isso, essa exposição entra com sinal negativo:
+
+$$
+-NV_F
+$$
+
+A lógica econômica é:
+
+- se o mercado **cai**, a carteira tende a perder;
+- mas a posição **vendida em futuros tende a ganhar**;
+- se o mercado **sobe**, a carteira tende a ganhar;
+- mas a posição **vendida em futuros tende a perder**.
+
+O futuro funciona, portanto, como uma exposição negativa ao mercado.
+
+---
+
+## Exposição líquida
+
+Antes do hedge, temos:
+
+$$
+\beta_PV_P
+$$
+
+Depois de vender os futuros, temos:
+
+$$
+\boxed{
+\beta_PV_P-NV_F
+}
+$$
+
+Essa é a **exposição líquida ao mercado**.
+
+O objetivo de um hedge perfeito seria fazer essa expressão igual a zero:
+
+$$
+\beta_PV_P-NV_F=0
+$$
+
+Logo:
+
+$$
+NV_F=\beta_PV_P
+$$
+
+Ou seja:
+
+> **O valor de referência total dos contratos vendidos deve compensar a exposição da carteira ao mercado.**
+
+---
+
+## De onde vem o beta final?
+
+Queremos expressar essa exposição em termos de beta.
+
+Partimos de:
+
+$$
+\beta_PV_P-NV_F
+$$
+
+Dividindo tudo pelo valor da carteira $V_P$:
+
+$$
+\frac{\beta_PV_P-NV_F}{V_P}
+$$
+
+Distribuindo:
+
+$$
+\beta_P-\frac{NV_F}{V_P}
+$$
+
+Portanto:
+
+$$
+\boxed{
+\beta_{\text{final}}
+=
+\beta_P-
+\frac{NV_F}{V_P}
+}
+$$
+
+Essa fórmula mostra exatamente **quanto do beta original permanece depois do hedge**.
+
+## Exemplo 1 - Hedge parcial
+
+Suponha:
+
+$$
+V_P=R\$1.000.000
+$$
+
+$$
+\beta_P=1{,}20
+$$
+
+e venda de futuros equivalente a:
+
+$$
+NV_F=R\$800.000
+$$
+
+Então:
+
+$$
+\beta_{\text{final}}
+=
+1{,}20-
+\frac{800.000}{1.000.000}
+$$
+
+$$
+\boxed{
+\beta_{\text{final}}=0{,}40
+}
+$$
+
+Ou seja, o hedge reduziu o beta da carteira de **1,20 para 0,40**.
+
+A exposição líquida passa a ser:
+
+$$
+\beta_PV_P-NV_F
+=
+1{,}20\times1.000.000-800.000
+=
+R\$400.000
+$$
+
+Assim, uma variação de 1% no mercado produziria, aproximadamente:
+
+$$
+400.000\times1\%=R\$4.000
+$$
+
+O hedge, portanto, reduziu a exposição de uma variação aproximada de **R$12.000 para R$4.000** a cada 1% de variação do mercado.
+
+---
+
+## Exemplo 2 - Hedge completo
+
+Se quisermos **zerar completamente o beta**, precisamos que:
+
+$$
+NV_F=\beta_PV_P
+$$
+
+Com:
+
+$$
+V_P=R\$1.000.000
+$$
+
+e:
+
+$$
+\beta_P=1{,}20
+$$
+
+temos:
+
+$$
+NV_F
+=
+1{,}20\times1.000.000
+=
+R\$1.200.000
+$$
+
+Portanto, devemos vender contratos cujo valor de referência total seja de **R$1.200.000**.
+
+Nesse caso:
+
+$$
+\beta_{\text{final}}
+=
+1{,}20-
+\frac{1.200.000}{1.000.000}
+=
+0
+$$
+
+A exposição líquida será:
+
+$$
+\beta_PV_P-NV_F
+=
+1.200.000-1.200.000
+=
+0
+$$
+
+Assim, para uma variação de 1% no mercado:
+
+$$
+0\times1\%=R\$0
+$$
+
+**Essa é a lógica central do beta hedge:** determinar quantos contratos vendidos são necessários para reduzir a exposição ao mercado ao nível desejado - eventualmente, até zero.
+
+
+
+# Atingindo um beta-alvo
+
+Suponha que o gestor queira atingir:
+
+$$
+\beta^*.
+$$
+
+Então:
+
+$$
+\beta^*
+=
+\beta_P-
+\frac{NV_F}{V_P}.
+$$
+
+Isolando $N$:
+
+$$
+\frac{NV_F}{V_P}
+=
+\beta_P-\beta^*
+$$
+
+e:
+
+$$
+\boxed{
+N
+=
+\frac{V_P}{V_F}
+(\beta_P-\beta^*)
+}
+$$
+
+Como:
+
+$$
+V_F=0{,}20P_F,
+$$
+
+podemos escrever:
+
+$$
+\boxed{
+N
+=
+\frac{V_P}{0{,}20P_F}
+(\beta_P-\beta^*)
+}
+$$
+
+A interpretação é direta:
+
+$$
+\boxed{
+\text{Quantidade de WIN}
+=
+\frac{\text{valor da carteira}}
+{\text{valor de um WIN}}
+\times
+\text{redução desejada do beta}
+}
+$$
+
+# Neutralizando o beta
+
+Um caso particular é o hedge completo:
+
+$$
+\beta^*=0.
+$$
+
+Nesse caso:
+
+$$
+\boxed{
+N
+=
+\frac{V_P\beta_P}{V_F}
+}
+$$
+
+ou:
+
+$$
+\boxed{
+N
+=
+\frac{V_P\beta_P}
+{0{,}20P_F}
+}
+$$
+
+Se $\beta_P>0$, o resultado indica uma posição **vendida** em WIN.
+
+# Exemplo: neutralização
+
+Considere:
+
+$$
+V_P=R\$1.000.000
+$$
+
+e:
+
+$$
+\beta_P=1{,}20.
+$$
+
+Suponha:
+
+$$
+P_F=120.000.
+$$
+
+## Valor de um WIN
+
+$$
+V_F
+=
+0{,}20\times120.000
+=
+R\$24.000.
+$$
+
+## Quantidade
+
+Para $\beta^*=0$:
+
+$$
+N
+=
+\frac{1.000.000}{24.000}
+\times1{,}20
+=
+50.
+$$
+
+Portanto:
+
+$$
+\boxed{
+50\text{ WIN vendidos}
+}
+$$
+
+# Verificando o hedge
+
+A exposição da carteira é:
+
+$$
+\beta_PV_P
+=
+1{,}20\times1.000.000
+=
+R\$1.200.000.
+$$
+
+A exposição correspondente aos 50 WIN é:
+
+$$
+50\times24.000
+=
+R\$1.200.000.
+$$
+
+Assim:
+
+$$
+R\$1.200.000-R\$1.200.000=0.
+$$
+
+O beta da posição combinada é aproximadamente:
+
+$$
+\boxed{
+\beta_{\text{final}}=0
+}
+$$
+
+# Intuição: o que acontece quando o mercado cai?
+
+Suponha que o Ibovespa caia $5\%$.
+
+Com:
+
+$$
+\beta_P=1{,}20,
+$$
+
+a carteira teria, aproximadamente:
+
+$$
+1{,}20\times(-5\%)
+=
+-6\%.
+$$
+
+Em uma carteira de R$ 1 milhão:
+
+$$
+\Delta V_P\approx-R\$60.000.
+$$
+
+Os 50 WIN vendidos geram um ganho de aproximadamente:
+
+$$
++R\$60.000.
+$$
+
+Portanto:
+
+$$
+\boxed{
+\Delta V_P+\Delta V_F
+\approx0
+}
+$$
+
+O hedge reduz a sensibilidade da carteira à queda do mercado.
+
+O mesmo raciocínio vale para uma alta: a carteira tende a ganhar, enquanto os futuros vendidos tendem a perder.
+
+::: {.callout-note}
+O objetivo do hedge não é prever a direção do mercado. É **controlar a exposição da carteira ao mercado**.
+:::
+
+# Hedge parcial
+
+Nem sempre o objetivo é zerar o beta.
+
+Suponha:
+
+$$
+\beta_P=1{,}20
+$$
+
+e o gestor queira:
+
+$$
+\beta^*=0{,}40.
+$$
+
+A redução desejada é:
+
+$$
+1{,}20-0{,}40=0{,}80.
+$$
+
+Com:
+
+$$
+V_P=R\$1.000.000
+$$
+
+e:
+
+$$
+V_F=R\$24.000,
+$$
+
+temos:
+
+$$
+N
+=
+\frac{1.000.000}{24.000}
+\times0{,}80
+=
+33{,}33.
+$$
+
+Como os contratos são inteiros, será necessário escolher entre 33 e 34 contratos e depois calcular o beta efetivo.
+
+# Aumentando o beta
+
+A lógica também funciona no sentido contrário.
+
+Se:
+
+$$
+\beta^*>\beta_P,
+$$
+
+então:
+
+$$
+N<0.
+$$
+
+O sinal negativo indica que a posição deve ser **comprada** em WIN.
+
+Portanto, os futuros podem ser utilizados para:
+
+- reduzir o beta;
+- neutralizar o beta;
+- aumentar o beta;
+- atingir um beta-alvo.
+
+::: {.callout-important}
+O futuro permite **controlar a exposição ao mercado**.
+:::
+
+# Uma observação sobre o beta do futuro
+
+Nesta aula, estamos usando o futuro de Ibovespa para proteger uma carteira em relação ao próprio mercado representado pelo Ibovespa.
+
+Por isso, trabalhamos com a aproximação:
+
+$$
+\beta_F\approx1.
+$$
+
+Uma formulação mais geral seria:
+
+$$
+\beta^*
+=
+\beta_P
+-
+\beta_F
+\frac{NV_F}{V_P}.
+$$
+
+Se $\beta_F=1$, recuperamos:
+
+$$
+\beta^*
+=
+\beta_P
+-
+\frac{NV_F}{V_P}.
+$$
+
+Essa hipótese simplifica a interpretação e é adequada para a introdução ao beta hedge.
+
+# Por que o beta hedge não elimina todo o risco?
+
+Mesmo que:
+
+$$
+\beta_{\text{final}}=0,
+$$
+
+isso não significa que a carteira esteja livre de risco.
+
+O beta hedge procura neutralizar principalmente a **exposição ao fator mercado**. Permanecem outros componentes de risco.
+
+## Risco específico
+
+É o risco próprio dos ativos que compõem a carteira.
+
+Por exemplo, uma ação pode cair devido a uma decisão da empresa, a um resultado ruim ou a um problema específico do setor, enquanto o Ibovespa permanece praticamente estável.
+
+Esse risco não é eliminado pela venda de contratos futuros de Ibovespa.
+
+Assim:
+
+$$
+\boxed{
+\text{hedge do mercado}
+\neq
+\text{hedge do risco específico}
+}
+$$
+
+## Exposição a outros fatores
+
+O CAPM considera essencialmente um único fator: o mercado.
+
+Na prática, os retornos podem também depender de outros fatores, como:
+
+- juros;
+- câmbio;
+- commodities;
+- fatores setoriais;
+- tamanho e estilo das empresas.
+
+Uma posição vendida em WIN procura proteger principalmente contra movimentos do mercado acionário representado pelo Ibovespa.
+
+## Erro na estimativa do beta
+
+O beta utilizado no hedge é normalmente estimado a partir de dados históricos:
+
+$$
+\hat{\beta}_P.
+$$
+
+Mas o beta verdadeiro da carteira pode ser diferente:
+
+$$
+\hat{\beta}_P\neq\beta_P.
+$$
+
+Por exemplo, suponha que o gestor estime:
+
+$$
+\hat{\beta}_P=1{,}20,
+$$
+
+mas o verdadeiro beta seja:
+
+$$
+\beta_P=1{,}35.
+$$
+
+O hedge será calculado para uma exposição menor do que a exposição efetiva da carteira.
+
+Portanto, permanecerá uma exposição residual ao mercado.
+
+## Mudança no beta da carteira
+
+O beta da carteira pode mudar ao longo do tempo.
+
+Por exemplo, se o gestor alterar significativamente a composição da carteira, o beta também pode mudar.
+
+Assim, uma quantidade de WIN que inicialmente produzia:
+
+$$
+\beta_{\text{final}}\approx0
+$$
+
+pode deixar de neutralizar a carteira depois de uma mudança importante em sua composição.
+
+## Diferença entre a carteira e o Ibovespa
+
+Uma carteira pode ter:
+
+$$
+\beta_P\approx1,
+$$
+
+mas isso não significa que ela replique o Ibovespa.
+
+A carteira pode ter empresas, setores e pesos diferentes do índice.
+
+Por isso, mesmo que o Ibovespa caia, a carteira pode cair mais ou menos que o índice.
+
+Essa diferença também reduz a efetividade do hedge.
+
+# Risco de basis
+
+O **risco de basis** surge porque o preço do instrumento utilizado no hedge e o preço do ativo que queremos proteger **não precisam variar exatamente da mesma forma**.
+
+No nosso caso, estamos utilizando o WIN para proteger uma carteira de ações.
+
+Podemos pensar na relação:
+
+$$
+\text{carteira}
+\longleftrightarrow
+\text{Ibovespa à vista}
+\longleftrightarrow
+\text{WIN}.
+$$
+
+O WIN está fortemente relacionado ao Ibovespa, mas:
+
+$$
+\boxed{
+\Delta F\neq\Delta S
+}
+$$
+
+em geral.
+
+Podemos definir o basis, por exemplo, como:
+
+$$
+B_t=S_t-F_t,
+$$
+
+em que:
+
+- $S_t$ é o nível do Ibovespa à vista;
+- $F_t$ é o preço do futuro.
+
+Se essa diferença se altera durante o hedge, o resultado obtido com o futuro pode não compensar exatamente a variação do ativo protegido.
+
+## Exemplo
+
+Suponha inicialmente:
+
+$$
+S_0=120.000
+$$
+
+e:
+
+$$
+F_0=121.000.
+$$
+
+O investidor vende o futuro.
+
+Depois:
+
+$$
+S_1=114.000
+$$
+
+e:
+
+$$
+F_1=114.500.
+$$
+
+O Ibovespa caiu:
+
+$$
+120.000-114.000
+=
+6.000\text{ pontos}.
+$$
+
+O futuro caiu:
+
+$$
+121.000-114.500
+=
+6.500\text{ pontos}.
+$$
+
+Como o investidor está vendido no futuro, ele obtém ganho com a queda.
+
+Entretanto:
+
+$$
+\Delta F\neq\Delta S.
+$$
+
+Portanto, o ganho no futuro não precisa compensar exatamente a perda da carteira.
+
+Essa diferença é uma fonte de **risco de basis**.
+
+::: {.callout-note}
+No caso do WIN, não devemos imaginar que o risco de basis seja normalmente enorme. O futuro de Ibovespa é justamente um instrumento fortemente relacionado ao mercado que queremos proteger.
+
+O ponto é que a relação não é perfeita. Em condições normais, a diferença pode ser relativamente pequena, mas ela pode gerar um resultado residual no hedge.
+:::
+
+# Resumo
+
+Mesmo com:
+
+$$
+\beta_{\text{final}}=0,
+$$
+
+podem permanecer:
+
+- **risco específico** dos ativos;
+- **exposição a outros fatores**;
+- **erro na estimativa do beta**;
+- **mudanças no beta da carteira**;
+- **diferenças entre a carteira e o Ibovespa**;
+- **risco de basis**;
+- **efeito do arredondamento da quantidade de contratos**.
+
+Portanto:
+
+$$
+\boxed{
+\text{Beta hedge}
+\neq
+\text{eliminação do risco}
+}
+$$
+
+e sim:
+
+$$
+\boxed{
+\text{Beta hedge}
+=
+\text{redução da exposição ao fator mercado}
+}
+$$
+
+Essa distinção será importante para entender o próximo conceito: o **hedge de mínima variância**.
+
+# Ajuste diário
+
+O resultado financeiro do futuro é realizado por meio do **ajuste diário**.
+
+Para uma posição vendida em WIN, uma representação simplificada do ajuste entre dois dias é:
+
+$$
+AD_t
+=
+(PA_{t-1}-PA_t)
+\times0{,}20
+\times N.
+$$
+
+em que:
+
+- $PA_t$ é o **preço de ajuste do contrato no dia $t$**;
+- $PA_{t-1}$ é o **preço de ajuste do contrato no dia anterior**;
+- $N$ é o número de contratos;
+- 0,20 é o valor financeiro de cada ponto do WIN.
+
+Se:
+
+$$
+PA_t<PA_{t-1},
+$$
+
+o preço do futuro caiu e o **vendedor obtém ganho**.
+
+Se:
+
+$$
+PA_t>PA_{t-1},
+$$
+
+o preço do futuro subiu e o **vendedor obtém perda**.
+
+## Exemplo
+
+Considere uma posição de **50 WIN vendidos**.
+
+No dia anterior:
+
+$$
+PA_{t-1}=120.000
+$$
+
+No dia atual:
+
+$$
+PA_t=118.000.
+$$
+
+Como o preço caiu, a posição vendida apresenta ganho:
+
+$$
+AD_t
+=
+(120.000-118.000)
+\times0{,}20
+\times50
+=
+R\$20.000.
+$$
+
+::: {.callout-note}
+O ajuste diário é parte fundamental da operação. O ganho ou a perda não fica simplesmente acumulado até o vencimento: a posição é ajustada financeiramente ao longo do tempo.
+:::
+
+# Beta hedge versus hedge de mínima variância
+
+Os dois conceitos estão relacionados, mas respondem a perguntas diferentes.
+
+## Beta hedge
+
+No beta hedge, queremos atingir determinado nível de exposição ao mercado:
+
+$$
+\boxed{
+\beta_{\text{final}}=\beta^*
+}
+$$
+
+A pergunta é:
+
+> **Quantos contratos devo negociar para atingir determinado beta?**
+
+## Hedge de mínima variância
+
+O hedge de mínima variância parte de uma pergunta diferente daquela do **beta hedge**.
+
+No beta hedge, queremos escolher a posição em futuros para atingir um **beta-alvo**.
+
+No hedge de mínima variância, queremos escolher a **intensidade do hedge** que torna o retorno da posição protegida o menos volátil possível.
+
+Considere:
+
+- $R_P$: retorno da posição que queremos proteger;
+- $R_F$: retorno do futuro;
+- $h$: **razão de hedge**, isto é, a proporção da exposição da posição protegida que será coberta pelo futuro.
+
+Para uma posição vendida em futuros, podemos representar o retorno protegido por:
+
+$$
+R_H=R_P-hR_F.
+$$
+
+Aqui, $h$ **não é o número de contratos**. É uma proporção. O número de contratos será calculado posteriormente, levando em conta o tamanho da posição e o valor de referência de cada contrato.
+
+
+Queremos escolher $h$ de forma que a variância de $R_H$ seja a menor possível:
+
+$$
+\boxed{
+\min_h
+\operatorname{Var}(R_P-hR_F)
+}
+$$
+
+### De onde vem a razão de hedge ótima?
+
+Expandindo a variância:
+
+$$
+\operatorname{Var}(R_P-hR_F)
+=
+\operatorname{Var}(R_P)
++h^2\operatorname{Var}(R_F)
+-2h\operatorname{Cov}(R_P,R_F).
+$$
+
+O primeiro termo,
+
+$$
+\operatorname{Var}(R_P),
+$$
+
+não depende de $h$.
+
+Os outros termos mostram o efeito da posição em futuros sobre o risco da carteira.
+
+Derivando em relação a $h$:
+
+$$
+\frac{\partial}{\partial h}
+\operatorname{Var}(R_P-hR_F)
+=
+2h\operatorname{Var}(R_F)
+-2\operatorname{Cov}(R_P,R_F).
+$$
+
+No ponto de mínimo:
+
+$$
+2h\operatorname{Var}(R_F)
+-2\operatorname{Cov}(R_P,R_F)=0.
+$$
+
+Logo:
+
+$$
+\boxed{
+h^*
+=
+\frac{\operatorname{Cov}(R_P,R_F)}
+{\operatorname{Var}(R_F)}
+}
+$$
+
+### Como interpretar $h^*$?
+
+A razão de hedge ótima $h^*$ depende da relação estatística entre os retornos da posição protegida e do futuro:
+
+1. **Covariância** entre os retornos:
+
+   $$\operatorname{Cov}(R_P,R_F)$$
+
+   mede como os dois retornos tendem a variar conjuntamente.
+
+2. **Variância do futuro**:
+
+   $$\operatorname{Var}(R_F)$$
+
+   mede a variabilidade do retorno do instrumento utilizado no hedge.
+
+Assim, $h^*$ indica **qual proporção da exposição da posição protegida deve ser coberta pelo futuro para minimizar a variância do retorno protegido**.
+
+::: {.callout-important}
+Não confunda as três grandezas:
+
+- **$\beta$** = exposição da carteira ao fator mercado;
+- **$h^*$** = razão ótima de hedge de mínima variância;
+- **$N^*$** = número teórico de contratos futuros.
+:::
+
+::: {.callout-note}
+Quando o futuro utilizado representa o próprio mercado em relação ao qual o beta é calculado, temos, sob essa especificação:
+
+$$
+h^*
+=
+\frac{\operatorname{Cov}(R_P,R_F)}
+{\operatorname{Var}(R_F)}
+\approx
+\beta_P.
+$$
+
+Isso explica por que $h^*$ pode coincidir numericamente com o beta em um hedge com futuro de índice. Conceitualmente, porém, **beta e hedge ratio respondem a perguntas diferentes**.
+:::
+
+O hedge de mínima variância não procura necessariamente eliminar todo o risco. Ele procura encontrar a **combinação que produz a menor variância possível**.
+
+## Do hedge ratio para o número de contratos
+
+Agora transformamos a proporção $h^*$ em uma quantidade de contratos.
+
+Se:
+
+- $Q_A$ = valor da posição a ser protegida;
+- $Q_F$ = valor de referência de um contrato futuro;
+
+então:
+
+$$
+\boxed{
+N^*
+=
+h^*
+\frac{Q_A}{Q_F}
+}
+$$
+
+Ou seja, primeiro calculamos **a proporção ótima de exposição ao futuro** e depois convertemos essa proporção em **número de contratos**.
+
+## Beta hedge × hedge de mínima variância
+
+As duas abordagens estão relacionadas, mas respondem a perguntas diferentes:
+
+| Estratégia | Pergunta principal |
+|---|---|
+| **Beta hedge** | Quantos futuros preciso para atingir determinado beta? |
+| **Hedge de mínima variância** | Quantos futuros minimizam a variância do retorno protegido? |
+
+No beta hedge, o foco está na **exposição ao fator de mercado**.
+
+No hedge de mínima variância, o foco está diretamente na **redução da variância**.
+
+## Exemplo: hedge de mínima variância
+
+Considere uma carteira de ações no valor de:
+
+$$
+Q_A=R\$1.000.000.
+$$
+
+Queremos proteger essa carteira utilizando contratos futuros.
+
+A partir de dados históricos, estimamos:
+
+$$
+\operatorname{Cov}(R_P,R_F)=0{,}00018
+$$
+
+e:
+
+$$
+\operatorname{Var}(R_F)=0{,}00025.
+$$
+
+### Passo 1 - calcular a razão de hedge
+
+A razão de hedge de mínima variância é:
+
+$$
+h^*
+=
+\frac{\operatorname{Cov}(R_P,R_F)}
+{\operatorname{Var}(R_F)}
+$$
+
+Logo:
+
+$$
+h^*
+=
+\frac{0{,}00018}{0{,}00025}
+=
+0{,}72.
+$$
+
+Portanto:
+
+$$
+\boxed{h^*=0{,}72}
+$$
+
+Isso significa que a exposição financeira ao futuro deve corresponder a **72% do valor da posição protegida**.
+
+Neste exemplo, a posição protegida vale R$ 1.000.000. Portanto, a exposição ótima ao futuro é:
+
+$$
+0{,}72\times1.000.000
+=
+R\$720.000.
+$$
+
+### Passo 2 - transformar a exposição em contratos
+
+Suponha agora que cada contrato futuro represente:
+
+$$
+Q_F=R\$50.000.
+$$
+
+Então:
+
+$$
+N^*
+=
+h^*
+\frac{Q_A}{Q_F}
+$$
+
+e:
+
+$$
+N^*
+=
+0{,}72
+\times
+\frac{1.000.000}{50.000}
+=
+14{,}4.
+$$
+
+Portanto:
+
+$$
+\boxed{N^*=14{,}4}
+$$
+
+é o **número teórico de contratos**.
+
+Como os contratos são indivisíveis, precisamos escolher um número inteiro.
+
+### Por que 14,4 corresponde a 72% de um hedge de 100%?
+
+Um hedge de 100% do valor financeiro da posição exigiria:
+
+$$
+N_{100\%}
+=
+\frac{Q_A}{Q_F}
+=
+\frac{1.000.000}{50.000}
+=
+20
+$$
+
+contratos.
+
+Aplicando a razão de hedge ótima:
+
+$$
+N^*
+=
+h^*N_{100\%}
+=
+0{,}72\times20
+=
+14{,}4.
+$$
+
+Portanto, dizer que a quantidade ótima corresponde a **72% da quantidade de um hedge de 100%** significa apenas que:
+
+> a exposição ao futuro escolhida pelo critério de mínima variância é 72% da exposição que corresponderia a cobrir 100% do valor financeiro da posição.
+
+**Isso não significa que o hedge elimina 72% do risco.** O objetivo de $h^*$ é minimizar a variância do retorno protegido.
+
+### Interpretação
+
+O resultado depende da relação histórica entre os retornos da carteira e do futuro. Se eles não se movimentarem perfeitamente juntos, um hedge financeiro de 100% pode não ser a quantidade que minimiza a variância.
+
+Neste exemplo:
+
+$$
+\boxed{
+h^*=0{,}72
+\quad\Rightarrow\quad
+N^*=14{,}4
+}
+$$
+
+Assim, o primeiro número é a **razão de hedge** e o segundo é o **número teórico de contratos**.
+
+::: {.callout-note}
+A sequência é:
+
+$$
+\boxed{
+\text{retornos}
+\rightarrow
+h^*
+\rightarrow
+\text{exposição ótima ao futuro}
+\rightarrow
+N^*
+}
+$$
+:::
+
+# Diversificação, CAPM e derivativos
+
+Podemos reunir toda a lógica:
+
+$$
+\boxed{
+\text{Diversificação}
+\rightarrow
+\text{redução do risco específico}
+}
+$$
+
+$$
+\boxed{
+\text{CAPM}
+\rightarrow
+\beta
+\rightarrow
+\text{risco sistemático}
+}
+$$
+
+$$
+\boxed{
+\text{Futuro de Ibovespa}
+\rightarrow
+\text{alteração da exposição ao mercado}
+}
+$$
+
+$$
+\boxed{
+\text{Beta hedge}
+\rightarrow
+\beta_P\longrightarrow\beta^*
+}
+$$
+
+$$
+\boxed{
+\text{Mínima variância}
+\rightarrow
+\min\operatorname{Var}(R_H)
+}
+$$
+
+Essa sequência conecta a teoria de portfólio ao uso de derivativos.
+
+# Exemplo integrado
+
+Considere:
+
+$$
+V_P=R\$2.000.000
+$$
+
+com:
+
+$$
+\beta_P=1{,}30.
+$$
+
+O Ibovespa futuro está em:
+
+$$
+P_F=130.000.
+$$
+
+O gestor deseja:
+
+$$
+\beta^*=0{,}40.
+$$
+
+## Passo 1 - valor de um WIN
+
+$$
+V_F
+=
+0{,}20\times130.000
+=
+R\$26.000.
+$$
+
+## Passo 2 - redução desejada do beta
+
+$$
+1{,}30-0{,}40
+=
+0{,}90.
+$$
+
+## Passo 3 - quantidade de contratos
+
+$$
+N
+=
+\frac{2.000.000}{26.000}
+\times0{,}90
+\approx69{,}23.
+$$
+
+Portanto, a posição teórica é:
+
+$$
+N\approx69{,}23.
+$$
+
+Na prática:
+
+$$
+\boxed{
+69\text{ WIN vendidos}
+}
+$$
+
+## Passo 4 - beta efetivo
+
+Com 69 contratos:
+
+$$
+\beta_{\text{final}}
+=
+1{,}30-
+\frac{69\times26.000}{2.000.000}.
+$$
+
+Logo:
+
+$$
+\boxed{
+\beta_{\text{final}}\approx0{,}403
+}
+$$
+
+O beta ficou muito próximo do objetivo de 0,40.
+
+# Exercício em Excel
+
+Considere uma carteira com:
+
+- valor: R$ 1.500.000;
+- beta: 1,10;
+- Ibovespa futuro: 125.000 pontos;
+- beta-alvo: 0,25.
+
+## Perguntas
+
+1. Qual é o valor de referência de um contrato WIN?
+2. Qual é a quantidade teórica de contratos?
+3. O investidor deve comprar ou vender WIN?
+4. Quantos contratos inteiros devem ser utilizados?
+5. Qual será o beta efetivo após o arredondamento?
+6. O que acontece se for utilizado um contrato a mais?
+7. E um contrato a menos?
+
+## Fórmulas
+
+Valor do WIN:
+
+$$
+\boxed{
+V_F=0{,}20P_F
+}
+$$
+
+Quantidade:
+
+$$
+\boxed{
+N=
+\frac{V_P}{V_F}
+(\beta_P-\beta^*)
+}
+$$
+
+Beta efetivo:
+
+$$
+\boxed{
+\beta_{\text{final}}
+=
+\beta_P-
+\frac{NV_F}{V_P}
+}
+$$
+
+# Exercício conceitual
+
+Uma carteira possui:
+
+$$
+\beta_P=1{,}40.
+$$
+
+O gestor vende contratos futuros de Ibovespa.
+
+**Pergunta:** o que acontece com o beta da posição combinada?
+
+Se a quantidade vendida for suficiente para neutralizar a exposição:
+
+$$
+\beta_{\text{final}}=0.
+$$
+
+Se o hedge for parcial:
+
+$$
+0<\beta_{\text{final}}<1{,}40.
+$$
+
+Se a posição vendida for excessiva:
+
+$$
+\beta_{\text{final}}<0.
+$$
+
+Nesse último caso, a posição combinada passou de uma exposição positiva para uma exposição líquida negativa ao mercado.
+
+# Fechamento
+
+A lógica da aula pode ser resumida em:
+
+$$
+\boxed{
+\text{Markowitz}
+\rightarrow
+\text{CAPM}
+\rightarrow
+\beta
+\rightarrow
+\text{exposição ao mercado}
+\rightarrow
+\text{WIN}
+\rightarrow
+\beta^*
+}
+$$
+
+O CAPM fornece a interpretação econômica do beta.
+
+O futuro de Ibovespa permite adicionar uma exposição positiva ou negativa ao mercado.
+
+Com isso, podemos:
+
+- reduzir a exposição ao mercado;
+- neutralizar o beta;
+- aumentar a exposição ao mercado;
+- atingir um beta-alvo.
+
+A fórmula central é:
+
+$$
+\boxed{
+N=
+\frac{V_P}{0{,}20P_F}
+(\beta_P-\beta^*)
+}
+$$
+
+Quando o objetivo deixa de ser atingir um beta específico e passa a ser **minimizar a variância do retorno protegido**, entramos no hedge de mínima variância. Primeiro obtemos a razão ótima $h^*$; depois a transformamos em número de contratos:
+
+$$
+\boxed{
+N^*
+=
+h^*
+\frac{Q_A}{Q_F}
+}
+$$
+
+com:
+
+$$
+\boxed{
+h^*
+=
+\frac{\operatorname{Cov}(R_P,R_F)}
+{\operatorname{Var}(R_F)}
+}
+$$
+
+Assim, a passagem para a próxima etapa é natural:
+
+$$
+\boxed{
+\text{Beta hedge}
+\rightarrow
+\text{Hedge de mínima variância}
+}
+$$

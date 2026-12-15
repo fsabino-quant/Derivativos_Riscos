@@ -1,0 +1,63 @@
+```{r data_generation, echo = FALSE, results = "hide"}
+
+library(exams)
+
+banco_itens <- c(
+  "Em um swap cambial, as duas pontas representam exposições a fatores distintos.",
+  "As convenções dias corridos/360 e úteis/252 podem produzir resultados diferentes no cálculo de juros.",
+  "O cupom de um swap pode ser calibrado de modo que o valor presente líquido da operação seja igual a zero na data de contratação.",
+  "A posição econômica de uma parte em um swap depende de qual fluxo financeiro ela recebe e de qual fluxo ela paga.",
+  "Mesmo com VPL igual a zero na data de contratação, o valor de mercado de um swap pode variar ao longo de sua vigência em função de mudanças nas taxas de câmbio e de juros.",
+  "O risco de base pode fazer com que os resultados do instrumento de hedge não compensem integralmente as variações da exposição protegida.",
+  "VPL inicial zero significa que o swap não terá ganhos nem perdas futuros.",
+  "A ponta DI e a ponta cambial devem usar sempre a mesma base de dias.",
+  "O nocional é necessariamente trocado entre as partes em todo swap cambial.",
+  "O resultado financeiro de uma posição em um swap independe de qual ponta é recebida e qual é paga.",
+  "A calibração do cupom de um swap, de modo que seu VPL inicial seja igual a zero, elimina o risco de mercado ao longo da vida do contrato.",
+  "Um hedge com swap não pode apresentar risco de descasamento de prazo."
+)
+banco_gabarito <- c(TRUE, TRUE, TRUE, TRUE, TRUE, TRUE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE)
+
+# Sorteia seis afirmações sem reposição; a ordem sorteada é mantida
+idx <- sample(seq_along(banco_itens), size = 6, replace = FALSE)
+itens <- banco_itens[idx]
+gabarito <- banco_gabarito[idx]
+exsolution <- paste(as.integer(gabarito), collapse = "")
+
+# Uma linha de solução para cada uma das seis afirmações apresentadas
+solucao_itens <- ifelse(
+  gabarito,
+  paste0("Verdadeira - ", itens),
+  paste0("Falsa - ", itens)
+)
+```
+
+Question
+========
+
+Julgue as afirmações sobre swaps. Assinale todas as verdadeiras.
+As opções são selecionadas aleatoriamente de um banco de doze itens (com 6V e 6F). O número de afirmações verdadeiras pode variar entre 0 e 6.
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(itens, markup = "markdown")
+```
+
+Solution
+========
+
+O gabarito desta versão é apresentado abaixo. Cada classificação
+corresponde, na mesma ordem, a uma das seis afirmações exibidas
+no enunciado.
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(solucao_itens, markup = "markdown")
+```
+
+Meta-information
+================
+
+exname: P2_08_VF_Swaps
+extype: mchoice
+exsolution: `r exsolution`
+expoints: 1
+exshuffle: FALSE

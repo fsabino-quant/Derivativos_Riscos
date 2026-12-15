@@ -1,0 +1,82 @@
+
+```{r data_generation, echo = FALSE, results = "hide"}
+# Parâmetros aleatórios
+
+S0 <- sample(45:70, 1)
+K <- sample((S0-5):(S0+5), 1)
+r <- sample(c(0.06, 0.08, 0.10, 0.12), 1)
+sig <- sample(c(0.15, 0.20, 0.25, 0.30, 0.35), 1)
+T <- sample(c(0.25, 0.50, 0.75, 1.00), 1)
+
+bs_call <- function(S, K, r, sig, T) {
+  d1 <- (log(S/K) + (r + 0.5*sig^2)*T)/(sig*sqrt(T))
+  d2 <- d1 - sig*sqrt(T)
+  S*pnorm(d1) - K*exp(-r*T)*pnorm(d2)
+}
+
+resposta <- bs_call(S0+1, K, r, sig, T) -
+            bs_call(S0, K, r, sig, T)
+
+tolerancia <- 0.002
+```
+
+Question
+========
+
+Considere uma opção de compra europeia com preço do ativo
+$S_0=\texttt{`r S0`}$, strike $K=\texttt{`r K`}$,
+taxa livre de risco contínua
+$r=\texttt{`r round(r*100,2)`}\%$ a.a.,
+volatilidade $\sigma=\texttt{`r round(sig*100,2)`}\%$ a.a.
+e prazo $T=\texttt{`r round(T,3)`}$ anos.
+
+Assuma que o preço spot aumenta em R$ 1,00, mantendo os
+demais parâmetros constantes.
+
+Calcule a variação do prêmio da call usando o modelo de
+Black–Scholes, isto é:
+
+$$
+C(S_0+1)-C(S_0).
+$$
+
+Informe a resposta com três casas decimais.
+
+Solution
+========
+
+O preço da call é calculado por:
+
+$$
+C=S_0N(d_1)-Ke^{-rT}N(d_2),
+$$
+
+em que:
+
+$$
+d_1=\frac{\ln(S_0/K)+(r+\sigma^2/2)T}{\sigma\sqrt T},
+\qquad
+d_2=d_1-\sigma\sqrt T.
+$$
+
+Recalculamos o preço substituindo $S_0$ por $S_0+1$.
+A variação é a diferença entre os dois preços.
+
+O resultado numérico é:
+
+$$
+\Delta C = \texttt{`r sprintf("%.3f", resposta)`}.
+$$
+
+O efeito principal do choque de spot é capturado pelo Delta.
+Para movimentos maiores, o Gamma também influencia a variação
+do prêmio.
+
+Meta-information
+================
+
+exname: L3_01_BSM_Choque_Spot
+extype: num
+exsolution: `r sprintf("%.6f", resposta)`
+expoints: 1
+extol: 0.002

@@ -1,0 +1,2365 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.26">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Mercados de previsão e precificação de eventos</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="Mercados_previsao_precificacao_eventos (1)_files/libs/clipboard/clipboard.min.js"></script>
+<script src="Mercados_previsao_precificacao_eventos (1)_files/libs/quarto-html/quarto.js" type="module"></script>
+<script src="Mercados_previsao_precificacao_eventos (1)_files/libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="Mercados_previsao_precificacao_eventos (1)_files/libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="Mercados_previsao_precificacao_eventos (1)_files/libs/quarto-html/popper.min.js"></script>
+<script src="Mercados_previsao_precificacao_eventos (1)_files/libs/quarto-html/tippy.umd.min.js"></script>
+<script src="Mercados_previsao_precificacao_eventos (1)_files/libs/quarto-html/anchor.min.js"></script>
+<link href="Mercados_previsao_precificacao_eventos (1)_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="Mercados_previsao_precificacao_eventos (1)_files/libs/quarto-html/quarto-syntax-highlighting-587c61ba64f3a5504c4d52d930310e48.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="Mercados_previsao_precificacao_eventos (1)_files/libs/bootstrap/bootstrap.min.js"></script>
+<link href="Mercados_previsao_precificacao_eventos (1)_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="Mercados_previsao_precificacao_eventos (1)_files/libs/bootstrap/bootstrap-9e3ffae467580fdb927a41352e75a2e0.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="quarto-light">
+
+<div id="quarto-content" class="page-columns page-rows-contents page-layout-article">
+<div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+  <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#objetivos-da-aula" id="toc-objetivos-da-aula" class="nav-link active" data-scroll-target="#objetivos-da-aula"><span class="header-section-number">1</span> Objetivos da aula</a></li>
+  <li><a href="#da-estrutura-a-termo-aos-contratos-de-evento" id="toc-da-estrutura-a-termo-aos-contratos-de-evento" class="nav-link" data-scroll-target="#da-estrutura-a-termo-aos-contratos-de-evento"><span class="header-section-number">2</span> Da estrutura a termo aos contratos de evento</a>
+  <ul class="collapse">
+  <li><a href="#linear-não-linear-e-binário" id="toc-linear-não-linear-e-binário" class="nav-link" data-scroll-target="#linear-não-linear-e-binário"><span class="header-section-number">2.1</span> Linear, não linear e binário</a></li>
+  </ul></li>
+  <li><a href="#três-coisas-diferentes-pesquisa-agregador-e-mercado" id="toc-três-coisas-diferentes-pesquisa-agregador-e-mercado" class="nav-link" data-scroll-target="#três-coisas-diferentes-pesquisa-agregador-e-mercado"><span class="header-section-number">3</span> Três coisas diferentes: pesquisa, agregador e mercado</a>
+  <ul class="collapse">
+  <li><a href="#pesquisa-eleitoral" id="toc-pesquisa-eleitoral" class="nav-link" data-scroll-target="#pesquisa-eleitoral"><span class="header-section-number">3.1</span> Pesquisa eleitoral</a></li>
+  <li><a href="#agregador-de-pesquisas" id="toc-agregador-de-pesquisas" class="nav-link" data-scroll-target="#agregador-de-pesquisas"><span class="header-section-number">3.2</span> Agregador de pesquisas</a></li>
+  <li><a href="#mercado-de-previsão" id="toc-mercado-de-previsão" class="nav-link" data-scroll-target="#mercado-de-previsão"><span class="header-section-number">3.3</span> Mercado de previsão</a></li>
+  </ul></li>
+  <li><a href="#kalshi-polymarket-e-betfair-estruturas-diferentes" id="toc-kalshi-polymarket-e-betfair-estruturas-diferentes" class="nav-link" data-scroll-target="#kalshi-polymarket-e-betfair-estruturas-diferentes"><span class="header-section-number">4</span> Kalshi, Polymarket e Betfair: estruturas diferentes</a>
+  <ul class="collapse">
+  <li><a href="#kalshi" id="toc-kalshi" class="nav-link" data-scroll-target="#kalshi"><span class="header-section-number">4.1</span> Kalshi</a></li>
+  <li><a href="#polymarket" id="toc-polymarket" class="nav-link" data-scroll-target="#polymarket"><span class="header-section-number">4.2</span> Polymarket</a></li>
+  <li><a href="#betfair-exchange" id="toc-betfair-exchange" class="nav-link" data-scroll-target="#betfair-exchange"><span class="header-section-number">4.3</span> Betfair Exchange</a></li>
+  </ul></li>
+  <li><a href="#o-contrato-binário" id="toc-o-contrato-binário" class="nav-link" data-scroll-target="#o-contrato-binário"><span class="header-section-number">5</span> O contrato binário</a>
+  <ul class="collapse">
+  <li><a href="#call-europeia" id="toc-call-europeia" class="nav-link" data-scroll-target="#call-europeia"><span class="header-section-number">5.1</span> Call europeia</a></li>
+  <li><a href="#digital" id="toc-digital" class="nav-link" data-scroll-target="#digital"><span class="header-section-number">5.2</span> Digital</a></li>
+  </ul></li>
+  <li><a href="#da-árvore-binomial-ao-contrato-de-evento" id="toc-da-árvore-binomial-ao-contrato-de-evento" class="nav-link" data-scroll-target="#da-árvore-binomial-ao-contrato-de-evento"><span class="header-section-number">6</span> Da árvore binomial ao contrato de evento</a></li>
+  <li><a href="#probabilidade-real-não-é-probabilidade-neutra-ao-risco" id="toc-probabilidade-real-não-é-probabilidade-neutra-ao-risco" class="nav-link" data-scroll-target="#probabilidade-real-não-é-probabilidade-neutra-ao-risco"><span class="header-section-number">7</span> Probabilidade real não é probabilidade neutra ao risco</a></li>
+  <li><a href="#exemplo-preço-payoff-e-resultado" id="toc-exemplo-preço-payoff-e-resultado" class="nav-link" data-scroll-target="#exemplo-preço-payoff-e-resultado"><span class="header-section-number">8</span> Exemplo: preço, payoff e resultado</a>
+  <ul class="collapse">
+  <li><a href="#evento-ocorre" id="toc-evento-ocorre" class="nav-link" data-scroll-target="#evento-ocorre"><span class="header-section-number">8.1</span> Evento ocorre</a></li>
+  <li><a href="#evento-não-ocorre" id="toc-evento-não-ocorre" class="nav-link" data-scroll-target="#evento-não-ocorre"><span class="header-section-number">8.2</span> Evento não ocorre</a></li>
+  </ul></li>
+  <li><a href="#valor-esperado-não-é-preço-de-mercado" id="toc-valor-esperado-não-é-preço-de-mercado" class="nav-link" data-scroll-target="#valor-esperado-não-é-preço-de-mercado"><span class="header-section-number">9</span> Valor esperado não é preço de mercado</a>
+  <ul class="collapse">
+  <li><a href="#definição-do-evento" id="toc-definição-do-evento" class="nav-link" data-scroll-target="#definição-do-evento"><span class="header-section-number">9.1</span> Definição do evento</a></li>
+  </ul></li>
+  <li><a href="#uma-eleição-como-exemplo-de-payoff-contingente" id="toc-uma-eleição-como-exemplo-de-payoff-contingente" class="nav-link" data-scroll-target="#uma-eleição-como-exemplo-de-payoff-contingente"><span class="header-section-number">10</span> Uma eleição como exemplo de payoff contingente</a>
+  <ul class="collapse">
+  <li><a href="#comparação-com-uma-opção-tradicional" id="toc-comparação-com-uma-opção-tradicional" class="nav-link" data-scroll-target="#comparação-com-uma-opção-tradicional"><span class="header-section-number">10.1</span> Comparação com uma opção tradicional</a></li>
+  </ul></li>
+  <li><a href="#pesquisas-e-mercados-respondem-perguntas-diferentes" id="toc-pesquisas-e-mercados-respondem-perguntas-diferentes" class="nav-link" data-scroll-target="#pesquisas-e-mercados-respondem-perguntas-diferentes"><span class="header-section-number">11</span> Pesquisas e mercados respondem perguntas diferentes</a></li>
+  <li><a href="#por-que-o-preço-muda" id="toc-por-que-o-preço-muda" class="nav-link" data-scroll-target="#por-que-o-preço-muda"><span class="header-section-number">12</span> Por que o preço muda?</a></li>
+  <li><a href="#odds-preço-e-probabilidade" id="toc-odds-preço-e-probabilidade" class="nav-link" data-scroll-target="#odds-preço-e-probabilidade"><span class="header-section-number">13</span> Odds, preço e probabilidade</a></li>
+  <li><a href="#o-papel-da-liquidez" id="toc-o-papel-da-liquidez" class="nav-link" data-scroll-target="#o-papel-da-liquidez"><span class="header-section-number">14</span> O papel da liquidez</a></li>
+  <li><a href="#risco-de-um-contrato-binário" id="toc-risco-de-um-contrato-binário" class="nav-link" data-scroll-target="#risco-de-um-contrato-binário"><span class="header-section-number">15</span> Risco de um contrato binário</a></li>
+  <li><a href="#ligação-com-black-scholes" id="toc-ligação-com-black-scholes" class="nav-link" data-scroll-target="#ligação-com-black-scholes"><span class="header-section-number">16</span> Ligação com Black-Scholes</a></li>
+  <li><a href="#da-árvore-binomial-ao-mercado-de-previsão" id="toc-da-árvore-binomial-ao-mercado-de-previsão" class="nav-link" data-scroll-target="#da-árvore-binomial-ao-mercado-de-previsão"><span class="header-section-number">17</span> Da árvore binomial ao mercado de previsão</a>
+  <ul class="collapse">
+  <li><a href="#passo-1---estados-futuros" id="toc-passo-1---estados-futuros" class="nav-link" data-scroll-target="#passo-1---estados-futuros"><span class="header-section-number">17.1</span> Passo 1 - estados futuros</a></li>
+  <li><a href="#passo-2---payoff" id="toc-passo-2---payoff" class="nav-link" data-scroll-target="#passo-2---payoff"><span class="header-section-number">17.2</span> Passo 2 - payoff</a></li>
+  <li><a href="#passo-3---probabilidade-neutra-ao-risco" id="toc-passo-3---probabilidade-neutra-ao-risco" class="nav-link" data-scroll-target="#passo-3---probabilidade-neutra-ao-risco"><span class="header-section-number">17.3</span> Passo 3 - probabilidade neutra ao risco</a></li>
+  <li><a href="#passo-4---preço" id="toc-passo-4---preço" class="nav-link" data-scroll-target="#passo-4---preço"><span class="header-section-number">17.4</span> Passo 4 - preço</a></li>
+  <li><a href="#passo-5---evento-binário" id="toc-passo-5---evento-binário" class="nav-link" data-scroll-target="#passo-5---evento-binário"><span class="header-section-number">17.5</span> Passo 5 - evento binário</a></li>
+  </ul></li>
+  <li><a href="#exercício-1---árvore-binomial-e-evento" id="toc-exercício-1---árvore-binomial-e-evento" class="nav-link" data-scroll-target="#exercício-1---árvore-binomial-e-evento"><span class="header-section-number">18</span> Exercício 1 - árvore binomial e evento</a>
+  <ul class="collapse">
+  <li><a href="#perguntas" id="toc-perguntas" class="nav-link" data-scroll-target="#perguntas"><span class="header-section-number">18.1</span> Perguntas</a></li>
+  </ul></li>
+  <li><a href="#exercício-2---modelo-versus-mercado" id="toc-exercício-2---modelo-versus-mercado" class="nav-link" data-scroll-target="#exercício-2---modelo-versus-mercado"><span class="header-section-number">19</span> Exercício 2 - modelo versus mercado</a>
+  <ul class="collapse">
+  <li><a href="#perguntas-1" id="toc-perguntas-1" class="nav-link" data-scroll-target="#perguntas-1"><span class="header-section-number">19.1</span> Perguntas</a></li>
+  </ul></li>
+  <li><a href="#exercício-3---betfair-e-odds" id="toc-exercício-3---betfair-e-odds" class="nav-link" data-scroll-target="#exercício-3---betfair-e-odds"><span class="header-section-number">20</span> Exercício 3 - Betfair e odds</a>
+  <ul class="collapse">
+  <li><a href="#perguntas-2" id="toc-perguntas-2" class="nav-link" data-scroll-target="#perguntas-2"><span class="header-section-number">20.1</span> Perguntas</a></li>
+  </ul></li>
+  <li><a href="#exercício-4---acompanhar-um-mercado" id="toc-exercício-4---acompanhar-um-mercado" class="nav-link" data-scroll-target="#exercício-4---acompanhar-um-mercado"><span class="header-section-number">21</span> Exercício 4 - acompanhar um mercado</a></li>
+  <li><a href="#exercício-5---pesquisa-agregador-e-mercado" id="toc-exercício-5---pesquisa-agregador-e-mercado" class="nav-link" data-scroll-target="#exercício-5---pesquisa-agregador-e-mercado"><span class="header-section-number">22</span> Exercício 5 - pesquisa, agregador e mercado</a></li>
+  <li><a href="#backtest-como-comparar-modelos" id="toc-backtest-como-comparar-modelos" class="nav-link" data-scroll-target="#backtest-como-comparar-modelos"><span class="header-section-number">23</span> Backtest: como comparar modelos?</a></li>
+  <li><a href="#uma-ideia-de-pesquisa" id="toc-uma-ideia-de-pesquisa" class="nav-link" data-scroll-target="#uma-ideia-de-pesquisa"><span class="header-section-number">24</span> Uma ideia de pesquisa</a></li>
+  <li><a href="#atividade-no-r" id="toc-atividade-no-r" class="nav-link" data-scroll-target="#atividade-no-r"><span class="header-section-number">25</span> Atividade no R</a></li>
+  <li><a href="#o-que-aprendemos" id="toc-o-que-aprendemos" class="nav-link" data-scroll-target="#o-que-aprendemos"><span class="header-section-number">26</span> O que aprendemos?</a>
+  <ul class="collapse">
+  <li><a href="#a-conexão-com-o-curso" id="toc-a-conexão-com-o-curso" class="nav-link" data-scroll-target="#a-conexão-com-o-curso"><span class="header-section-number">26.1</span> A conexão com o curso</a></li>
+  </ul></li>
+  <li><a href="#fechamento-para-discussão" id="toc-fechamento-para-discussão" class="nav-link" data-scroll-target="#fechamento-para-discussão"><span class="header-section-number">27</span> Fechamento para discussão</a>
+  <ul class="collapse">
+  <li><a href="#oferta-demanda-e-formação-do-preço" id="toc-oferta-demanda-e-formação-do-preço" class="nav-link" data-scroll-target="#oferta-demanda-e-formação-do-preço"><span class="header-section-number">27.1</span> Oferta, demanda e formação do preço</a></li>
+  </ul></li>
+  <li><a href="#gabarito" id="toc-gabarito" class="nav-link" data-scroll-target="#gabarito"><span class="header-section-number">28</span> Gabarito</a>
+  <ul class="collapse">
+  <li><a href="#exercício-1---árvore-binomial-e-evento-1" id="toc-exercício-1---árvore-binomial-e-evento-1" class="nav-link" data-scroll-target="#exercício-1---árvore-binomial-e-evento-1"><span class="header-section-number">28.1</span> Exercício 1 - árvore binomial e evento</a>
+  <ul class="collapse">
+  <li><a href="#calcule-u-e-d" id="toc-calcule-u-e-d" class="nav-link" data-scroll-target="#calcule-u-e-d"><span class="header-section-number">28.1.1</span> Calcule <span class="math inline">\(u\)</span> e <span class="math inline">\(d\)</span></a></li>
+  <li><a href="#calcule-a-probabilidade-neutra-ao-risco-q" id="toc-calcule-a-probabilidade-neutra-ao-risco-q" class="nav-link" data-scroll-target="#calcule-a-probabilidade-neutra-ao-risco-q"><span class="header-section-number">28.1.2</span> Calcule a probabilidade neutra ao risco <span class="math inline">\(q\)</span></a></li>
+  <li><a href="#calcule-o-preço-do-contrato" id="toc-calcule-o-preço-do-contrato" class="nav-link" data-scroll-target="#calcule-o-preço-do-contrato"><span class="header-section-number">28.1.3</span> Calcule o preço do contrato</a></li>
+  <li><a href="#compare-com-o-valor-esperado-sob-uma-probabilidade-real-p060" id="toc-compare-com-o-valor-esperado-sob-uma-probabilidade-real-p060" class="nav-link" data-scroll-target="#compare-com-o-valor-esperado-sob-uma-probabilidade-real-p060"><span class="header-section-number">28.1.4</span> Compare com o valor esperado sob uma probabilidade real <span class="math inline">\(p=0,60\)</span></a></li>
+  <li><a href="#explique-por-que-q-e-p-não-precisam-ser-iguais" id="toc-explique-por-que-q-e-p-não-precisam-ser-iguais" class="nav-link" data-scroll-target="#explique-por-que-q-e-p-não-precisam-ser-iguais"><span class="header-section-number">28.1.5</span> Explique por que <span class="math inline">\(q\)</span> e <span class="math inline">\(p\)</span> não precisam ser iguais</a></li>
+  </ul></li>
+  <li><a href="#exercício-2---modelo-versus-mercado-1" id="toc-exercício-2---modelo-versus-mercado-1" class="nav-link" data-scroll-target="#exercício-2---modelo-versus-mercado-1"><span class="header-section-number">28.2</span> Exercício 2 - modelo versus mercado</a>
+  <ul class="collapse">
+  <li><a href="#qual-é-a-diferença-modelomercado" id="toc-qual-é-a-diferença-modelomercado" class="nav-link" data-scroll-target="#qual-é-a-diferença-modelomercado"><span class="header-section-number">28.2.1</span> Qual é a diferença modelo–mercado?</a></li>
+  <li><a href="#se-o-contrato-paga-r-1-no-evento-qual-é-o-payoff" id="toc-se-o-contrato-paga-r-1-no-evento-qual-é-o-payoff" class="nav-link" data-scroll-target="#se-o-contrato-paga-r-1-no-evento-qual-é-o-payoff"><span class="header-section-number">28.2.2</span> Se o contrato paga R$ 1 no evento, qual é o payoff?</a></li>
+  <li><a href="#resultado-de-uma-posição-comprada-a-r-055-se-o-evento-ocorrer" id="toc-resultado-de-uma-posição-comprada-a-r-055-se-o-evento-ocorrer" class="nav-link" data-scroll-target="#resultado-de-uma-posição-comprada-a-r-055-se-o-evento-ocorrer"><span class="header-section-number">28.2.3</span> Resultado de uma posição comprada a R$ 0,55 se o evento ocorrer</a></li>
+  <li><a href="#e-se-o-evento-não-ocorrer" id="toc-e-se-o-evento-não-ocorrer" class="nav-link" data-scroll-target="#e-se-o-evento-não-ocorrer"><span class="header-section-number">28.2.4</span> E se o evento não ocorrer?</a></li>
+  <li><a href="#razões-para-a-diferença-entre-62-e-55" id="toc-razões-para-a-diferença-entre-62-e-55" class="nav-link" data-scroll-target="#razões-para-a-diferença-entre-62-e-55"><span class="header-section-number">28.2.5</span> Razões para a diferença entre 62% e 55%</a></li>
+  <li><a href="#a-diferença-prova-que-existe-arbitragem" id="toc-a-diferença-prova-que-existe-arbitragem" class="nav-link" data-scroll-target="#a-diferença-prova-que-existe-arbitragem"><span class="header-section-number">28.2.6</span> A diferença prova que existe arbitragem?</a></li>
+  </ul></li>
+  <li><a href="#exercício-3---betfair-e-odds-1" id="toc-exercício-3---betfair-e-odds-1" class="nav-link" data-scroll-target="#exercício-3---betfair-e-odds-1"><span class="header-section-number">28.3</span> Exercício 3 - Betfair e odds</a>
+  <ul class="collapse">
+  <li><a href="#qual-é-a-probabilidade-implícita-simples" id="toc-qual-é-a-probabilidade-implícita-simples" class="nav-link" data-scroll-target="#qual-é-a-probabilidade-implícita-simples"><span class="header-section-number">28.3.1</span> Qual é a probabilidade implícita simples?</a></li>
+  <li><a href="#o-que-significa-back" id="toc-o-que-significa-back" class="nav-link" data-scroll-target="#o-que-significa-back"><span class="header-section-number">28.3.2</span> O que significa <em>back</em>?</a></li>
+  <li><a href="#o-que-significa-lay" id="toc-o-que-significa-lay" class="nav-link" data-scroll-target="#o-que-significa-lay"><span class="header-section-number">28.3.3</span> O que significa <em>lay</em>?</a></li>
+  <li><a href="#por-que-1o-não-deve-ser-tratado-automaticamente-como-a-probabilidade-verdadeira" id="toc-por-que-1o-não-deve-ser-tratado-automaticamente-como-a-probabilidade-verdadeira" class="nav-link" data-scroll-target="#por-que-1o-não-deve-ser-tratado-automaticamente-como-a-probabilidade-verdadeira"><span class="header-section-number">28.3.4</span> Por que <span class="math inline">\(1/O\)</span> não deve ser tratado automaticamente como a probabilidade verdadeira?</a></li>
+  <li><a href="#como-comissão-e-spread-alteram-a-interpretação" id="toc-como-comissão-e-spread-alteram-a-interpretação" class="nav-link" data-scroll-target="#como-comissão-e-spread-alteram-a-interpretação"><span class="header-section-number">28.3.5</span> Como comissão e spread alteram a interpretação?</a></li>
+  </ul></li>
+  <li><a href="#exercício-4---acompanhar-um-mercado-1" id="toc-exercício-4---acompanhar-um-mercado-1" class="nav-link" data-scroll-target="#exercício-4---acompanhar-um-mercado-1"><span class="header-section-number">28.4</span> Exercício 4 - acompanhar um mercado</a>
+  <ul class="collapse">
+  <li><a href="#calcule-a-variação-da-probabilidade-implícita" id="toc-calcule-a-variação-da-probabilidade-implícita" class="nav-link" data-scroll-target="#calcule-a-variação-da-probabilidade-implícita"><span class="header-section-number">28.4.1</span> Calcule a variação da probabilidade implícita</a></li>
+  <li><a href="#identifique-uma-informação-pública-relevante" id="toc-identifique-uma-informação-pública-relevante" class="nav-link" data-scroll-target="#identifique-uma-informação-pública-relevante"><span class="header-section-number">28.4.2</span> Identifique uma informação pública relevante</a></li>
+  <li><a href="#podemos-afirmar-causalidade-apenas-observando-o-preço" id="toc-podemos-afirmar-causalidade-apenas-observando-o-preço" class="nav-link" data-scroll-target="#podemos-afirmar-causalidade-apenas-observando-o-preço"><span class="header-section-number">28.4.3</span> Podemos afirmar causalidade apenas observando o preço?</a></li>
+  <li><a href="#registre-a-liquidez-ou-o-spread" id="toc-registre-a-liquidez-ou-o-spread" class="nav-link" data-scroll-target="#registre-a-liquidez-ou-o-spread"><span class="header-section-number">28.4.4</span> Registre a liquidez ou o spread</a></li>
+  <li><a href="#descreva-a-regra-de-liquidação" id="toc-descreva-a-regra-de-liquidação" class="nav-link" data-scroll-target="#descreva-a-regra-de-liquidação"><span class="header-section-number">28.4.5</span> Descreva a regra de liquidação</a></li>
+  </ul></li>
+  <li><a href="#exercício-5---pesquisa-agregador-e-mercado-1" id="toc-exercício-5---pesquisa-agregador-e-mercado-1" class="nav-link" data-scroll-target="#exercício-5---pesquisa-agregador-e-mercado-1"><span class="header-section-number">28.5</span> Exercício 5 - pesquisa, agregador e mercado</a>
+  <ul class="collapse">
+  <li><a href="#por-que-os-três-números-podem-ser-diferentes" id="toc-por-que-os-três-números-podem-ser-diferentes" class="nav-link" data-scroll-target="#por-que-os-três-números-podem-ser-diferentes"><span class="header-section-number">28.5.1</span> Por que os três números podem ser diferentes?</a></li>
+  <li><a href="#qual-deles-é-uma-estimativa-estatística" id="toc-qual-deles-é-uma-estimativa-estatística" class="nav-link" data-scroll-target="#qual-deles-é-uma-estimativa-estatística"><span class="header-section-number">28.5.2</span> Qual deles é uma estimativa estatística?</a></li>
+  <li><a href="#qual-deles-é-uma-cotação" id="toc-qual-deles-é-uma-cotação" class="nav-link" data-scroll-target="#qual-deles-é-uma-cotação"><span class="header-section-number">28.5.3</span> Qual deles é uma cotação?</a></li>
+  <li><a href="#qual-deles-depende-diretamente-de-ordens-de-mercado" id="toc-qual-deles-depende-diretamente-de-ordens-de-mercado" class="nav-link" data-scroll-target="#qual-deles-depende-diretamente-de-ordens-de-mercado"><span class="header-section-number">28.5.4</span> Qual deles depende diretamente de ordens de mercado?</a></li>
+  <li><a href="#o-que-seria-necessário-para-testar-qual-método-é-melhor-calibrado" id="toc-o-que-seria-necessário-para-testar-qual-método-é-melhor-calibrado" class="nav-link" data-scroll-target="#o-que-seria-necessário-para-testar-qual-método-é-melhor-calibrado"><span class="header-section-number">28.5.5</span> O que seria necessário para testar qual método é melhor calibrado?</a></li>
+  </ul></li>
+  <li><a href="#referências-e-fontes" id="toc-referências-e-fontes" class="nav-link" data-scroll-target="#referências-e-fontes"><span class="header-section-number">28.6</span> Referências e fontes</a></li>
+  </ul></li>
+  </ul>
+<div class="quarto-alternate-formats"><h2>Other Formats</h2><ul><li><a href="Mercados_previsao_precificacao_eventos--1-.pdf"><i class="bi bi-file-pdf"></i>PDF</a></li></ul></div></nav>
+</div>
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Mercados de previsão e precificação de eventos</h1>
+<p class="subtitle lead">Derivativos e Riscos</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="objetivos-da-aula" class="level1" data-number="1">
+<h1 data-number="1"><span class="header-section-number">1</span> Objetivos da aula</h1>
+<p>Ao final da aula, o estudante deverá ser capaz de:</p>
+<ul>
+<li>distinguir <strong>pesquisa eleitoral</strong>, <strong>agregador de pesquisas</strong> e <strong>mercado de previsão</strong>;</li>
+<li>interpretar o preço de um contrato binário como uma <strong>probabilidade implícita de mercado</strong>, com as devidas ressalvas;</li>
+<li>relacionar um contrato de evento com o payoff de uma <strong>opção digital</strong> (uma opção cujo pagamento no vencimento é essencialmente tudo ou nada);</li>
+<li>recuperar a lógica de <strong>não arbitragem</strong>, <strong>probabilidade neutra ao risco</strong> e <strong>valor presente</strong>;</li>
+<li>entender como a árvore binomial estudada anteriormente aparece como uma ponte para a precificação de eventos;</li>
+<li>discutir risco de modelo, liquidez, spread, custos e regras de liquidação;</li>
+<li>comparar uma estimativa estatística com um preço de mercado (probabilidade implícita) sem assumir previamente que uma delas é “a correta”.</li>
+</ul>
+<blockquote class="blockquote">
+<p><strong>Ideia central</strong></p>
+<p>Até agora, usamos derivativos para transformar expectativas sobre preços de ativos em contratos com payoffs definidos.</p>
+<p>Hoje vamos fazer o movimento inverso: partir de um <strong>evento futuro</strong> e perguntar como ele pode ser transformado em um contrato cujo preço incorpora informação sobre a probabilidade desse evento.</p>
+</blockquote>
+<p><span class="math display">\[
+\boxed{
+\text{pesquisas}
+\;\longrightarrow\;
+\text{agregador}
+\;\longrightarrow\;
+\text{probabilidade}
+\;\longrightarrow\;
+\text{preço de mercado}
+}
+\]</span> <span class="math display">\[
+\boxed{
+\;\longrightarrow\;
+\text{payoff contingente}
+}
+\]</span></p>
+</section>
+<section id="da-estrutura-a-termo-aos-contratos-de-evento" class="level1" data-number="2">
+<h1 data-number="2"><span class="header-section-number">2</span> Da estrutura a termo aos contratos de evento</h1>
+<p>Antes de entrar nas eleições, vale recuperar a sequência que já construímos na disciplina.</p>
+<p>Nos <strong>contratos a termo e futuros</strong>, o payoff depende da diferença entre o preço futuro do ativo e o preço contratado.</p>
+<p>Para uma posição comprada em um contrato a termo com preço <span class="math inline">\(K\)</span>:</p>
+<p><span class="math display">\[
+\Pi_T=S_T-K.
+\]</span></p>
+<p>Para uma posição vendida:</p>
+<p><span class="math display">\[
+\Pi_T=K-S_T.
+\]</span></p>
+<p>Temos, portanto, um payoff <strong>linear</strong> no estado futuro <span class="math inline">\(S_T\)</span>.</p>
+<p>Nas opções, vimos que o payoff deixa de ser linear.</p>
+<p>Para uma call:</p>
+<p><span class="math display">\[
+C_T=\max(S_T-K,0).
+\]</span></p>
+<p>Para uma put:</p>
+<p><span class="math display">\[
+P_T=\max(K-S_T,0).
+\]</span></p>
+<p>Agora aparece uma terceira estrutura:</p>
+<p><span class="math display">\[
+X_T=\mathbf{1}_{\{E\}}.
+\]</span></p>
+<p>O payoff depende de um <strong>evento</strong>, e não de uma distância contínua entre <span class="math inline">\(S_T\)</span> e <span class="math inline">\(K\)</span>.</p>
+<p>Podemos pensar em uma sequência:</p>
+<p><span class="math display">\[
+\boxed{
+\begin{array}{c}
+\text{Termo/Futuro}\\
+S_T-K
+\end{array}
+\quad\longrightarrow\quad
+\begin{array}{c}
+\text{Opção}\\
+\max(S_T-K,0)
+\end{array}
+\quad\longrightarrow\quad
+\begin{array}{c}
+\text{Contrato binário}\\
+\mathbf{1}_{\{E\}}
+\end{array}
+}
+\]</span></p>
+<p>Essa sequência é importante porque mostra que o objeto central continua sendo o mesmo:</p>
+<blockquote class="blockquote">
+<p><strong>um contrato cujo payoff depende do estado futuro da economia.</strong></p>
+</blockquote>
+<p>O que muda é a forma desse payoff.</p>
+<section id="linear-não-linear-e-binário" class="level2" data-number="2.1">
+<h2 data-number="2.1" class="anchored" data-anchor-id="linear-não-linear-e-binário"><span class="header-section-number">2.1</span> Linear, não linear e binário</h2>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Instrumento</th>
+<th>Payoff no vencimento</th>
+<th>Estrutura</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Termo/futuro comprado</td>
+<td><span class="math inline">\(S_T-K\)</span></td>
+<td>linear</td>
+</tr>
+<tr class="even">
+<td>Call</td>
+<td><span class="math inline">\(\max(S_T-K,0)\)</span></td>
+<td>não linear</td>
+</tr>
+<tr class="odd">
+<td>Put</td>
+<td><span class="math inline">\(\max(K-S_T,0)\)</span></td>
+<td>não linear</td>
+</tr>
+<tr class="even">
+<td>Contrato binário</td>
+<td><span class="math inline">\(\mathbf{1}_{\{E\}}\)</span></td>
+<td>discreto</td>
+</tr>
+</tbody>
+</table>
+<p>A árvore binomial é uma ponte natural para o tema.</p>
+<p>Na árvore, primeiro definimos os <strong>estados possíveis</strong> e depois perguntamos:</p>
+<p><span class="math display">\[
+\text{quanto vale hoje um payoff em cada estado?}
+\]</span></p>
+<p>Para uma eleição, os estados podem ser simplesmente:</p>
+<p><span class="math display">\[
+E=\{\text{evento ocorre}\}
+\]</span></p>
+<p>e</p>
+<p><span class="math display">\[
+E^c=\{\text{evento não ocorre}\}.
+\]</span></p>
+<p>O contrato passa a ter:</p>
+<p><span class="math display">\[
+X_E=1,
+\qquad
+X_{E^c}=0.
+\]</span></p>
+<blockquote class="blockquote">
+<p><strong>Observação importante:</strong> nem todo mercado de previsão deve ser tratado como um “derivativo”. Um instrumento pode ter um payoff contingente a um evento e, dependendo de como é estruturado, negociado e regulado, não ser juridicamente classificado como um contrato derivativo. A estrutura econômica que nos interessa aqui é mais específica: o <strong>payoff contingente a um evento</strong> (um pagamento futuro depende da realização de um evento) e sua relação com preço, probabilidade, risco e não arbitragem.</p>
+</blockquote>
+</section>
+</section>
+<section id="três-coisas-diferentes-pesquisa-agregador-e-mercado" class="level1" data-number="3">
+<h1 data-number="3"><span class="header-section-number">3</span> Três coisas diferentes: pesquisa, agregador e mercado</h1>
+<section id="pesquisa-eleitoral" class="level2" data-number="3.1">
+<h2 data-number="3.1" class="anchored" data-anchor-id="pesquisa-eleitoral"><span class="header-section-number">3.1</span> Pesquisa eleitoral</h2>
+<p>Uma pesquisa observa uma <strong>amostra de eleitores</strong> e produz uma estimativa da intenção de voto em determinado momento.</p>
+<p>Uma pesquisa não é uma cotação de mercado. Ela é uma observação estatística sujeita a erro amostral, não amostral, desenho da amostra, questionário, coleta e outros componentes.</p>
+<p>Como exemplo atual, diferentes levantamentos divulgados no fim de setembro de 2026 apresentaram resultados diferentes para a eleição presidencial brasileira. Isso ilustra a heterogeneidade que motiva a agregação estatística.</p>
+</section>
+<section id="agregador-de-pesquisas" class="level2" data-number="3.2">
+<h2 data-number="3.2" class="anchored" data-anchor-id="agregador-de-pesquisas"><span class="header-section-number">3.2</span> Agregador de pesquisas</h2>
+<p>Um agregador tenta combinar vários levantamentos em uma estimativa:</p>
+<p><span class="math display">\[
+\hat p_t
+=
+f\left(
+p_{1,t},p_{2,t},\ldots,p_{J,t};
+\text{precisão};
+\text{recência};
+\text{instituto};
+\text{modelo}
+\right).
+\]</span></p>
+<p>Não existe uma única fórmula de agregação.</p>
+<p>O <strong>PollingData</strong>, por exemplo, descreve seu processo como um agregador que combina diferentes levantamentos em uma única estimativa e informa utilizar o universo de pesquisas publicadas e registradas no TSE, após verificação.</p>
+<blockquote class="blockquote">
+<p><strong>Pesquisa:</strong> observa uma amostra.</p>
+<p><strong>Agregador:</strong> combina pesquisas.</p>
+<p><strong>Mercado:</strong> agrega ordens, preços e expectativas dos participantes.</p>
+</blockquote>
+</section>
+<section id="mercado-de-previsão" class="level2" data-number="3.3">
+<h2 data-number="3.3" class="anchored" data-anchor-id="mercado-de-previsão"><span class="header-section-number">3.3</span> Mercado de previsão</h2>
+<p>Em um mercado de previsão, o objeto negociado é um contrato cujo resultado depende de um evento futuro.</p>
+<p>Exemplo abstrato:</p>
+<blockquote class="blockquote">
+<p>“O evento <span class="math inline">\(E\)</span> ocorrerá?”</p>
+</blockquote>
+<p>O contrato pode pagar:</p>
+<p><span class="math display">\[
+X_T =
+\begin{cases}
+1, &amp; \text{se }E\text{ ocorrer},\\
+0, &amp; \text{se }E\text{ não ocorrer}.
+\end{cases}
+\]</span></p>
+<p>Esse payoff é matematicamente igual ao de uma opção digital binária, embora o contrato de evento não seja necessariamente classificado juridicamente como um derivativo.</p>
+</section>
+</section>
+<section id="kalshi-polymarket-e-betfair-estruturas-diferentes" class="level1" data-number="4">
+<h1 data-number="4"><span class="header-section-number">4</span> Kalshi, Polymarket e Betfair: estruturas diferentes</h1>
+<p>Existem diferentes estruturas de mercado.</p>
+<section id="kalshi" class="level2" data-number="4.1">
+<h2 data-number="4.1" class="anchored" data-anchor-id="kalshi"><span class="header-section-number">4.1</span> Kalshi</h2>
+<p>A Kalshi descreve seus contratos como contratos sobre eventos, nos quais o preço reflete a visão dos participantes sobre a ocorrência do evento. Um contrato “Yes” paga US$ 1 se o evento ocorrer e US$ 0 caso contrário.</p>
+<p>Isso produz uma estrutura próxima de:</p>
+<p><span class="math display">\[
+\text{preço em dólares}
+\approx
+\text{probabilidade implícita}.
+\]</span></p>
+<p>Mas o sinal <span class="math inline">\(\approx\)</span> é importante. Preço de mercado não é automaticamente uma probabilidade real ou “verdadeira”.</p>
+</section>
+<section id="polymarket" class="level2" data-number="4.2">
+<h2 data-number="4.2" class="anchored" data-anchor-id="polymarket"><span class="header-section-number">4.2</span> Polymarket</h2>
+<p>A Polymarket também utiliza contratos associados a eventos. No mercado presidencial brasileiro, a plataforma apresenta contratos separados para candidatos e seus respectivos preços de “Yes” e “No”.</p>
+<p>Hoje <strong>30/09/2026</strong>, a página mostrava aproximadamente 62% para Flávio Bolsonaro e 43% para Luiz Inácio Lula da Silva no contrato geral da eleição presidencial. Esses valores são <strong>cotações de mercado naquele momento</strong>, não resultados eleitorais nem previsões garantidas, e podem mudar continuamente.</p>
+<blockquote class="blockquote">
+<p>Um mercado de “vencedor da eleição” e um mercado de “vencedor do primeiro turno” são contratos diferentes. A definição do evento e a regra de liquidação fazem parte do derivativo.</p>
+</blockquote>
+</section>
+<section id="betfair-exchange" class="level2" data-number="4.3">
+<h2 data-number="4.3" class="anchored" data-anchor-id="betfair-exchange"><span class="header-section-number">4.3</span> Betfair Exchange</h2>
+<p>A Betfair tem uma estrutura diferente. Trata-se de uma <strong>betting exchange</strong>, em que participantes podem fazer <em>back</em> e <em>lay</em>, isto é, assumir posições a favor ou contra determinado resultado.</p>
+<p>As apostas são combinadas entre os participantes, e a plataforma cobra comissão sobre ganhos líquidos em vez de simplesmente funcionar como uma casa tradicional que fixa todas as cotações.</p>
+<p>Isso permite a seguinte analogia:</p>
+<p><span class="math display">\[
+\text{back}
+\quad\leftrightarrow\quad
+\text{posição favorável ao evento}
+\]</span></p>
+<p><span class="math display">\[
+\text{lay}
+\quad\leftrightarrow\quad
+\text{posição contrária ao evento}.
+\]</span></p>
+<p>Na Betfair, a cotação é apresentada em <strong>odds decimais</strong>. Uma conversão simplificada é:</p>
+<p><span class="math display">\[
+p_{\text{implícita}}=\frac{1}{O}.
+\]</span></p>
+<p>Essa conversão deve ser interpretada com cuidado por causa de spread, comissão, liquidez e da estrutura do mercado.</p>
+</section>
+</section>
+<section id="o-contrato-binário" class="level1" data-number="5">
+<h1 data-number="5"><span class="header-section-number">5</span> O contrato binário</h1>
+<p>Vamos esquecer política por um minuto.</p>
+<p>Considere:</p>
+<blockquote class="blockquote">
+<p>“A ação X terminará acima de R$ 100 no vencimento?”</p>
+</blockquote>
+<p>O payoff é:</p>
+<p><span class="math display">\[
+X_T =
+\mathbf{1}_{\{S_T&gt;100\}}
+=
+\begin{cases}
+1,&amp;S_T&gt;100,\\
+0,&amp;S_T\le 100.
+\end{cases}
+\]</span></p>
+<p>Esse é o payoff de uma <strong>opção digital</strong>.</p>
+<p>Compare:</p>
+<section id="call-europeia" class="level2" data-number="5.1">
+<h2 data-number="5.1" class="anchored" data-anchor-id="call-europeia"><span class="header-section-number">5.1</span> Call europeia</h2>
+<p><span class="math display">\[
+C_T=\max(S_T-K,0)
+\]</span></p>
+</section>
+<section id="digital" class="level2" data-number="5.2">
+<h2 data-number="5.2" class="anchored" data-anchor-id="digital"><span class="header-section-number">5.2</span> Digital</h2>
+<p><span class="math display">\[
+D_T=\mathbf{1}_{\{S_T&gt;K\}}.
+\]</span></p>
+<p>A diferença é fundamental:</p>
+<ul>
+<li>a call paga um valor que cresce com <span class="math inline">\(S_T\)</span>;</li>
+<li>a digital paga apenas <strong>0 ou 1</strong>.</li>
+</ul>
+<p>Os mercados de previsão transformam um evento em um payoff contingente simples.</p>
+</section>
+</section>
+<section id="da-árvore-binomial-ao-contrato-de-evento" class="level1" data-number="6">
+<h1 data-number="6"><span class="header-section-number">6</span> Da árvore binomial ao contrato de evento</h1>
+<p>Considere uma árvore de um período:</p>
+<p><span class="math display">\[
+S_0=100,
+\qquad
+S_u=120,
+\qquad
+S_d=80.
+\]</span></p>
+<p>Agora não queremos precificar uma call.</p>
+<p>Queremos precificar:</p>
+<blockquote class="blockquote">
+<p>“O ativo terminará acima de R$ 100?”</p>
+</blockquote>
+<p>Então:</p>
+<p><span class="math display">\[
+D_u=1,
+\qquad
+D_d=0.
+\]</span></p>
+<p>A probabilidade neutra ao risco é:</p>
+<p><span class="math display">\[
+q=
+\frac{(1+r_f)^{\Delta t}-d}{u-d}.
+\]</span></p>
+<p>O preço do contrato é:</p>
+<p><span class="math display">\[
+D_0
+=
+\frac{qD_u+(1-q)D_d}
+{(1+r_f)^{\Delta t}}.
+\]</span></p>
+<p>Como <span class="math inline">\(D_u=1\)</span> e <span class="math inline">\(D_d=0\)</span>:</p>
+<p><span class="math display">\[
+\boxed{
+D_0=
+\frac{q}{(1+r_f)^{\Delta t}}
+}
+\]</span></p>
+<blockquote class="blockquote">
+<p><strong>O mesmo mecanismo que usamos para precificar uma opção pode ser usado para precificar um payoff associado a um evento.</strong></p>
+</blockquote>
+</section>
+<section id="probabilidade-real-não-é-probabilidade-neutra-ao-risco" class="level1" data-number="7">
+<h1 data-number="7"><span class="header-section-number">7</span> Probabilidade real não é probabilidade neutra ao risco</h1>
+<p>Aqui precisamos tomar cuidado.</p>
+<p>Na estatística, podemos ter uma probabilidade real:</p>
+<p><span class="math display">\[
+P(E)=p.
+\]</span></p>
+<p>Na precificação por não arbitragem, aparece uma probabilidade neutra ao risco:</p>
+<p><span class="math display">\[
+Q(E)=q.
+\]</span></p>
+<p>Em um modelo simples, com taxa livre de risco determinística:</p>
+<p><span class="math display">\[
+V_0=e^{-rT}Q(E).
+\]</span></p>
+<p>Para um contrato que paga exatamente R$ 1 se <span class="math inline">\(E\)</span> ocorrer:</p>
+<p><span class="math display">\[
+\boxed{
+V_0=e^{-rT}q
+}
+\]</span></p>
+<p>Não devemos concluir automaticamente que:</p>
+<p><span class="math display">\[
+q=P(E).
+\]</span></p>
+<p>Essa distinção é central em finanças.</p>
+<p>Em mercados de previsão, é comum interpretar o preço de um contrato binário de US$ 1 como uma <strong>probabilidade implícita de mercado</strong>. Essa interpretação é útil, mas não elimina spread, custos, liquidez, taxas, risco e outras fricções.</p>
+</section>
+<section id="exemplo-preço-payoff-e-resultado" class="level1" data-number="8">
+<h1 data-number="8"><span class="header-section-number">8</span> Exemplo: preço, payoff e resultado</h1>
+<p>Suponha um contrato que paga R$ 1 se um determinado evento ocorrer.</p>
+<p>O mercado está negociando o contrato a:</p>
+<p><span class="math display">\[
+P_0=0,58.
+\]</span></p>
+<p>Uma interpretação imediata é:</p>
+<p><span class="math display">\[
+p_{\text{mercado}}\approx58\%.
+\]</span></p>
+<p>Se o evento ocorrer:</p>
+<p><span class="math display">\[
+X_T=1.
+\]</span></p>
+<p>Se não ocorrer:</p>
+<p><span class="math display">\[
+X_T=0.
+\]</span></p>
+<p>Uma posição comprada a R$ 0,58 terá resultado bruto:</p>
+<section id="evento-ocorre" class="level2" data-number="8.1">
+<h2 data-number="8.1" class="anchored" data-anchor-id="evento-ocorre"><span class="header-section-number">8.1</span> Evento ocorre</h2>
+<p><span class="math display">\[
+1-0,58=0,42.
+\]</span></p>
+</section>
+<section id="evento-não-ocorre" class="level2" data-number="8.2">
+<h2 data-number="8.2" class="anchored" data-anchor-id="evento-não-ocorre"><span class="header-section-number">8.2</span> Evento não ocorre</h2>
+<p><span class="math display">\[
+0-0,58=-0,58.
+\]</span></p>
+<p>Logo:</p>
+<p><span class="math display">\[
+\Pi_T=
+\begin{cases}
+0,42,&amp;E,\\
+-0,58,&amp;E^c.
+\end{cases}
+\]</span></p>
+</section>
+</section>
+<section id="valor-esperado-não-é-preço-de-mercado" class="level1" data-number="9">
+<h1 data-number="9"><span class="header-section-number">9</span> Valor esperado não é preço de mercado</h1>
+<p>Suponha que você tenha uma estimativa estatística independente:</p>
+<p><span class="math display">\[
+\hat p=0,65.
+\]</span></p>
+<p>O valor esperado do payoff, sob essa probabilidade, seria:</p>
+<p><span class="math display">\[
+E[X_T]
+=
+0,65(1)+0,35(0)
+=
+0,65.
+\]</span></p>
+<p>Mas o mercado está negociando a:</p>
+<p><span class="math display">\[
+P_0=0,58.
+\]</span></p>
+<p>Temos:</p>
+<p><span class="math display">\[
+\boxed{
+\hat p_{\text{modelo}}-p_{\text{mercado}}
+=
+0,65-0,58
+=
+0,07
+}
+\]</span></p>
+<p>Ou seja, existe uma diferença de <strong>7 pontos percentuais</strong> entre as duas estimativas.</p>
+<p>Isso <strong>não significa automaticamente que o mercado esteja errado</strong>.</p>
+<p>Pode haver:</p>
+<ul>
+<li>erro no modelo estatístico;</li>
+<li>erro de estimação;</li>
+<li>informação incorporada ao mercado e não ao modelo (conjunto de informações diferente);</li>
+<li>liquidez insuficiente;</li>
+<li>spread (bid, ask);</li>
+<li>custos de transação;</li>
+<li>diferenças na definição do evento{*};</li>
+<li>risco de modelo;</li>
+<li>diferenças entre probabilidade real e probabilidade implícita.</li>
+</ul>
+<p>Por isso, nesta aula vamos chamar:</p>
+<p><span class="math display">\[
+\boxed{\text{diferença modelo--mercado}}
+\]</span></p>
+<p>e não simplesmente “mispricing”.</p>
+<section id="definição-do-evento" class="level2" data-number="9.1">
+<h2 data-number="9.1" class="anchored" data-anchor-id="definição-do-evento"><span class="header-section-number">9.1</span> Definição do evento</h2>
+<p>Suponha que o nosso modelo esteja estimando:</p>
+<blockquote class="blockquote">
+<p>“A vence o <strong>segundo turno</strong>.”</p>
+</blockquote>
+<p>Mas o mercado esteja negociando:</p>
+<blockquote class="blockquote">
+<p>“A será o <strong>vencedor da eleição presidencial</strong>.”</p>
+</blockquote>
+<p>À primeira vista, parecem ser o mesmo evento. Mas podem não ser.</p>
+<p>O contrato pode estabelecer regras específicas para situações como:</p>
+<ul>
+<li>desistência de um candidato;</li>
+<li>adiamento da eleição;</li>
+<li>contestação do resultado;</li>
+<li>realização ou não de segundo turno;</li>
+<li>definição oficial do vencedor.</li>
+</ul>
+<p>Portanto, antes de comparar:</p>
+<p><span class="math display">\[
+P_{\text{modelo}}
+\quad\text{vs.}\quad
+P_{\text{mercado}},
+\]</span></p>
+<p>precisamos verificar se ambos estão associados <strong>exatamente ao mesmo evento</strong>.</p>
+<blockquote class="blockquote">
+<p><strong>Antes de comparar probabilidades, precisamos comparar as definições dos eventos.</strong></p>
+</blockquote>
+</section>
+</section>
+<section id="uma-eleição-como-exemplo-de-payoff-contingente" class="level1" data-number="10">
+<h1 data-number="10"><span class="header-section-number">10</span> Uma eleição como exemplo de payoff contingente</h1>
+<p>Agora podemos voltar às eleições.</p>
+<p>Considere:</p>
+<p><span class="math display">\[
+E=
+\{\text{candidato X vence a eleição}\}.
+\]</span></p>
+<p>Um contrato binário poderia ser:</p>
+<p><span class="math display">\[
+X_T=
+\mathbf{1}_{\{E\}}.
+\]</span></p>
+<p>O payoff continua sendo:</p>
+<p><span class="math display">\[
+0\quad\text{ou}\quad1.
+\]</span></p>
+<p>A eleição é apenas o <strong>evento de liquidação</strong>.</p>
+<p>Isso é importante:</p>
+<blockquote class="blockquote">
+<p>O derivativo não precisa ter uma ação, commodity ou taxa de juros como ativo-objeto.</p>
+<p>O estado da natureza pode ser um evento discreto.</p>
+</blockquote>
+<section id="comparação-com-uma-opção-tradicional" class="level2" data-number="10.1">
+<h2 data-number="10.1" class="anchored" data-anchor-id="comparação-com-uma-opção-tradicional"><span class="header-section-number">10.1</span> Comparação com uma opção tradicional</h2>
+<p>Em uma opção tradicional:</p>
+<p><span class="math display">\[
+S_T
+\longrightarrow
+f(S_T).
+\]</span></p>
+<p>Em um contrato de evento:</p>
+<p><span class="math display">\[
+E
+\longrightarrow
+\mathbf{1}_{\{E\}}.
+\]</span></p>
+<p>Em ambos:</p>
+<p><span class="math display">\[
+\boxed{\text{estado futuro}\longrightarrow\text{payoff contingente}}
+\]</span></p>
+</section>
+</section>
+<section id="pesquisas-e-mercados-respondem-perguntas-diferentes" class="level1" data-number="11">
+<h1 data-number="11"><span class="header-section-number">11</span> Pesquisas e mercados respondem perguntas diferentes</h1>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Objeto</th>
+<th>Pergunta principal</th>
+<th>Saída</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Pesquisa</td>
+<td>“Em quem o entrevistado diz que votará?”</td>
+<td>proporções amostrais</td>
+</tr>
+<tr class="even">
+<td>Agregador</td>
+<td>“Como combinar os levantamentos?”</td>
+<td>estimativa agregada</td>
+</tr>
+<tr class="odd">
+<td>Mercado de previsão</td>
+<td>“A que preço os participantes negociam o evento?”</td>
+<td>preço</td>
+</tr>
+<tr class="even">
+<td>Contrato binário</td>
+<td>“Quanto vale o payoff contingente?”</td>
+<td>valor</td>
+</tr>
+<tr class="odd">
+<td>Modelo de precificação</td>
+<td>“Qual seria o valor sob determinadas hipóteses?”</td>
+<td>preço teórico</td>
+</tr>
+</tbody>
+</table>
+<p>A mesma eleição pode aparecer em várias camadas:</p>
+<p><span class="math display">\[
+\boxed{
+\text{pesquisa}
+\rightarrow
+\text{agregação estatística}
+\rightarrow
+\text{probabilidade estimada}
+}
+\]</span></p>
+<p>e, em paralelo:</p>
+<p><span class="math display">\[
+\boxed{
+\text{mercado}
+\rightarrow
+\text{preço}
+\rightarrow
+\text{probabilidade implícita}
+}
+\]</span></p>
+</section>
+<section id="por-que-o-preço-muda" class="level1" data-number="12">
+<h1 data-number="12"><span class="header-section-number">12</span> Por que o preço muda?</h1>
+<p>Imagine que um contrato esteja em:</p>
+<p><span class="math display">\[
+P_t=0,45.
+\]</span></p>
+<p>Uma nova informação chega ao mercado.</p>
+<p>O preço passa para:</p>
+<p><span class="math display">\[
+P_{t+1}=0,52.
+\]</span></p>
+<p>A variação foi:</p>
+<p><span class="math display">\[
+\Delta P=0,07.
+\]</span></p>
+<p>Se interpretarmos o preço como probabilidade implícita:</p>
+<p><span class="math display">\[
+\Delta p\approx7\text{ p.p.}
+\]</span></p>
+<p>Podemos então perguntar:</p>
+<ol type="1">
+<li>houve uma nova pesquisa?</li>
+<li>houve uma notícia?</li>
+<li>houve mudança na liquidez?</li>
+<li>houve entrada de novos participantes?</li>
+<li>o spread mudou?</li>
+<li>houve mudança na definição ou na interpretação do evento?</li>
+<li>o mercado simplesmente incorporou uma nova informação?</li>
+</ol>
+<p>Isso é muito parecido com a análise de movimentos de preços em mercados financeiros.</p>
+</section>
+<section id="odds-preço-e-probabilidade" class="level1" data-number="13">
+<h1 data-number="13"><span class="header-section-number">13</span> Odds, preço e probabilidade</h1>
+<p>Para contratos binários em que o preço está entre 0 e 1:</p>
+<p><span class="math display">\[
+p_{\text{mercado}}\approx P.
+\]</span></p>
+<p>Para odds decimais:</p>
+<p><span class="math display">\[
+p_{\text{implícita}}\approx\frac{1}{O}.
+\]</span></p>
+<p>Exemplo:</p>
+<p><span class="math display">\[
+O=2,00
+\quad\Rightarrow\quad
+p\approx50\%.
+\]</span></p>
+<p>Se:</p>
+<p><span class="math display">\[
+O=1,50,
+\]</span></p>
+<p>então:</p>
+<p><span class="math display">\[
+p\approx66,67\%.
+\]</span></p>
+<p>Se:</p>
+<p><span class="math display">\[
+O=4,00,
+\]</span></p>
+<p>então:</p>
+<p><span class="math display">\[
+p\approx25\%.
+\]</span></p>
+<p>Na Betfair Exchange, porém, existem preços de <em>back</em> e <em>lay</em>, liquidez disponível e comissão. Portanto, uma única conversão <span class="math inline">\(1/O\)</span> não descreve toda a estrutura do livro de ofertas.</p>
+</section>
+<section id="o-papel-da-liquidez" class="level1" data-number="14">
+<h1 data-number="14"><span class="header-section-number">14</span> O papel da liquidez</h1>
+<p>Uma pergunta importante:</p>
+<blockquote class="blockquote">
+<p>Um preço de mercado sempre representa uma informação precisa?</p>
+</blockquote>
+<p>Não necessariamente.</p>
+<p>Imagine:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Mercado</th>
+<th style="text-align: right;">Preço</th>
+<th style="text-align: right;">Liquidez</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A</td>
+<td style="text-align: right;">0,60</td>
+<td style="text-align: right;">alta</td>
+</tr>
+<tr class="even">
+<td>B</td>
+<td style="text-align: right;">0,60</td>
+<td style="text-align: right;">baixa</td>
+</tr>
+</tbody>
+</table>
+<p>O preço observado é o mesmo.</p>
+<p>Mas a informação econômica pode ser diferente.</p>
+<p>Em um mercado líquido:</p>
+<ul>
+<li>há mais ordens;</li>
+<li>spreads tendem a ser menores;</li>
+<li>posições maiores podem ser negociadas;</li>
+<li>o preço pode reagir rapidamente a novas informações.</li>
+</ul>
+<p>Em um mercado pouco líquido:</p>
+<ul>
+<li>pequenas ordens podem mover o preço;</li>
+<li>o spread pode ser grande;</li>
+<li>a última cotação pode não representar o preço de uma transação grande.</li>
+</ul>
+<p>Na Betfair, uma aposta só é efetivamente realizada quando há correspondência entre ordens de participantes; ordens podem permanecer não correspondidas.</p>
+</section>
+<section id="risco-de-um-contrato-binário" class="level1" data-number="15">
+<h1 data-number="15"><span class="header-section-number">15</span> Risco de um contrato binário</h1>
+<p>Se:</p>
+<p><span class="math display">\[
+X_T\sim Bernoulli(p),
+\]</span></p>
+<p>então:</p>
+<p><span class="math display">\[
+E[X_T]=p
+\]</span></p>
+<p>e:</p>
+<p><span class="math display">\[
+Var(X_T)=p(1-p).
+\]</span></p>
+<p>Logo:</p>
+<p><span class="math display">\[
+\boxed{
+\sigma_X=\sqrt{p(1-p)}
+}
+\]</span></p>
+<p>A variância é máxima em:</p>
+<p><span class="math display">\[
+p=0,5.
+\]</span></p>
+<p>Um evento quase certo, com <span class="math inline">\(p\approx0\)</span> ou <span class="math inline">\(p\approx1\)</span>, possui pouca incerteza binária.</p>
+<p>Um evento próximo de <span class="math inline">\(p=0,5\)</span> possui maior incerteza.</p>
+</section>
+<section id="ligação-com-black-scholes" class="level1" data-number="16">
+<h1 data-number="16"><span class="header-section-number">16</span> Ligação com Black-Scholes</h1>
+<p>A call europeia tem payoff:</p>
+<p><span class="math display">\[
+C_T=\max(S_T-K,0).
+\]</span></p>
+<p>Uma opção digital tem:</p>
+<p><span class="math display">\[
+D_T=\mathbf{1}_{\{S_T&gt;K\}}.
+\]</span></p>
+<p>Black-Scholes precifica a call:</p>
+<p><span class="math display">\[
+C_0
+=
+S_0N(d_1)-Ke^{-rT}N(d_2).
+\]</span></p>
+<p>A digital tem uma estrutura diferente, mas continua sendo um derivativo cujo payoff depende do estado futuro.</p>
+<p>A ideia conceitual é:</p>
+<p><span class="math display">\[
+\boxed{
+\text{Black-Scholes}
+\quad\longrightarrow\quad
+\text{payoff contingente}
+}
+\]</span></p>
+<p>e os mercados de previsão dão um exemplo extremamente simples:</p>
+<p><span class="math display">\[
+\boxed{
+\text{evento}
+\quad\longrightarrow\quad
+\text{payoff 0/1}
+}
+\]</span></p>
+</section>
+<section id="da-árvore-binomial-ao-mercado-de-previsão" class="level1" data-number="17">
+<h1 data-number="17"><span class="header-section-number">17</span> Da árvore binomial ao mercado de previsão</h1>
+<p>Resumo.</p>
+<section id="passo-1---estados-futuros" class="level2" data-number="17.1">
+<h2 data-number="17.1" class="anchored" data-anchor-id="passo-1---estados-futuros"><span class="header-section-number">17.1</span> Passo 1 - estados futuros</h2>
+<p><span class="math display">\[
+u,\ d.
+\]</span></p>
+</section>
+<section id="passo-2---payoff" class="level2" data-number="17.2">
+<h2 data-number="17.2" class="anchored" data-anchor-id="passo-2---payoff"><span class="header-section-number">17.2</span> Passo 2 - payoff</h2>
+<p><span class="math display">\[
+X_u,\ X_d.
+\]</span></p>
+</section>
+<section id="passo-3---probabilidade-neutra-ao-risco" class="level2" data-number="17.3">
+<h2 data-number="17.3" class="anchored" data-anchor-id="passo-3---probabilidade-neutra-ao-risco"><span class="header-section-number">17.3</span> Passo 3 - probabilidade neutra ao risco</h2>
+<p><span class="math display">\[
+q=
+\frac{R-d}{u-d}.
+\]</span></p>
+</section>
+<section id="passo-4---preço" class="level2" data-number="17.4">
+<h2 data-number="17.4" class="anchored" data-anchor-id="passo-4---preço"><span class="header-section-number">17.4</span> Passo 4 - preço</h2>
+<p><span class="math display">\[
+X_0
+=
+\frac{qX_u+(1-q)X_d}{R}.
+\]</span></p>
+</section>
+<section id="passo-5---evento-binário" class="level2" data-number="17.5">
+<h2 data-number="17.5" class="anchored" data-anchor-id="passo-5---evento-binário"><span class="header-section-number">17.5</span> Passo 5 - evento binário</h2>
+<p>Se:</p>
+<p><span class="math display">\[
+X_u=1,\qquad X_d=0,
+\]</span></p>
+<p>então:</p>
+<p><span class="math display">\[
+X_0=\frac{q}{R}.
+\]</span></p>
+<p>Portanto:</p>
+<p><span class="math display">\[
+\boxed{
+\text{mercado de previsão}
+\;\text{pode ser estudado como um caso de payoff contingente binário}
+}
+\]</span></p>
+</section>
+</section>
+<section id="exercício-1---árvore-binomial-e-evento" class="level1" data-number="18">
+<h1 data-number="18"><span class="header-section-number">18</span> Exercício 1 - árvore binomial e evento</h1>
+<p>Considere:</p>
+<p><span class="math display">\[
+S_0=100,
+\qquad
+S_u=120,
+\qquad
+S_d=80,
+\]</span></p>
+<p>com:</p>
+<p><span class="math display">\[
+r_f=5\%
+\]</span></p>
+<p>por período.</p>
+<p>Considere um contrato que paga R$ 1 se o estado “up” ocorrer e R$ 0 se o estado “down” ocorrer.</p>
+<section id="perguntas" class="level2" data-number="18.1">
+<h2 data-number="18.1" class="anchored" data-anchor-id="perguntas"><span class="header-section-number">18.1</span> Perguntas</h2>
+<ol type="1">
+<li>Calcule <span class="math inline">\(u\)</span> e <span class="math inline">\(d\)</span>.</li>
+<li>Calcule a probabilidade neutra ao risco <span class="math inline">\(q\)</span>.</li>
+<li>Calcule o preço do contrato.</li>
+<li>Compare o resultado com o valor esperado sob uma probabilidade real <span class="math inline">\(p=0,60\)</span>.</li>
+<li>Explique por que <span class="math inline">\(q\)</span> e <span class="math inline">\(p\)</span> não precisam ser iguais.</li>
+</ol>
+</section>
+</section>
+<section id="exercício-2---modelo-versus-mercado" class="level1" data-number="19">
+<h1 data-number="19"><span class="header-section-number">19</span> Exercício 2 - modelo versus mercado</h1>
+<p>Suponha que um agregador produza:</p>
+<p><span class="math display">\[
+\hat p=0,62.
+\]</span></p>
+<p>Um contrato binário correspondente está sendo negociado a:</p>
+<p><span class="math display">\[
+P=0,55.
+\]</span></p>
+<section id="perguntas-1" class="level2" data-number="19.1">
+<h2 data-number="19.1" class="anchored" data-anchor-id="perguntas-1"><span class="header-section-number">19.1</span> Perguntas</h2>
+<ol type="1">
+<li>Qual é a diferença modelo–mercado?</li>
+<li>Se o contrato paga R$ 1 no evento, qual é o payoff?</li>
+<li>Qual é o resultado de uma posição comprada a R$ 0,55 se o evento ocorrer?</li>
+<li>E se não ocorrer?</li>
+<li>Liste pelo menos quatro razões pelas quais a diferença entre 62% e 55% pode existir.</li>
+<li>Essa diferença, sozinha, prova que existe arbitragem? Justifique.</li>
+</ol>
+</section>
+</section>
+<section id="exercício-3---betfair-e-odds" class="level1" data-number="20">
+<h1 data-number="20"><span class="header-section-number">20</span> Exercício 3 - Betfair e odds</h1>
+<p>Considere uma cotação decimal hipotética:</p>
+<p><span class="math display">\[
+O=2,40.
+\]</span></p>
+<section id="perguntas-2" class="level2" data-number="20.1">
+<h2 data-number="20.1" class="anchored" data-anchor-id="perguntas-2"><span class="header-section-number">20.1</span> Perguntas</h2>
+<ol type="1">
+<li>Qual é a probabilidade implícita simples?</li>
+<li>O que significa <em>back</em>?</li>
+<li>O que significa <em>lay</em>?</li>
+<li>Por que a probabilidade implícita de <span class="math inline">\(1/O\)</span> não deve ser tratada automaticamente como a probabilidade verdadeira?</li>
+<li>Como comissão e spread alteram a interpretação?</li>
+</ol>
+</section>
+</section>
+<section id="exercício-4---acompanhar-um-mercado" class="level1" data-number="21">
+<h1 data-number="21"><span class="header-section-number">21</span> Exercício 4 - acompanhar um mercado</h1>
+<p>Escolha um mercado de evento disponível publicamente.</p>
+<p>Registre, em três momentos:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Momento</th>
+<th style="text-align: right;">Preço/odd</th>
+<th style="text-align: right;">Probabilidade implícita</th>
+<th>Observação</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span class="math inline">\(t_1\)</span></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(t_2\)</span></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(t_3\)</span></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Depois:</p>
+<ol type="1">
+<li>calcule a variação da probabilidade implícita;</li>
+<li>identifique alguma informação pública relevante que tenha surgido entre os momentos;</li>
+<li>discuta se é possível afirmar causalidade apenas observando o preço;</li>
+<li>registre a liquidez ou o spread, quando disponível;</li>
+<li>descreva a regra de liquidação do contrato.</li>
+</ol>
+<blockquote class="blockquote">
+<p><strong>Objetivo:</strong> estudar a mecânica do mercado, não recomendar apostas ou posições.</p>
+</blockquote>
+</section>
+<section id="exercício-5---pesquisa-agregador-e-mercado" class="level1" data-number="22">
+<h1 data-number="22"><span class="header-section-number">22</span> Exercício 5 - pesquisa, agregador e mercado</h1>
+<p>Imagine que, no mesmo dia, tenhamos:</p>
+<p><span class="math display">\[
+\hat p_{\text{pesquisa}}=0,54
+\]</span></p>
+<p><span class="math display">\[
+p_{\text{agregador}}=0,57
+\]</span></p>
+<p>e um contrato de mercado em:</p>
+<p><span class="math display">\[
+p_{\text{mercado}}=0,61.
+\]</span></p>
+<ol type="1">
+<li>Por que os três números podem ser diferentes?</li>
+<li>Qual deles é uma estimativa estatística?</li>
+<li>Qual deles é uma cotação?</li>
+<li>Qual deles depende diretamente de ordens de mercado?</li>
+<li>O que seria necessário para testar empiricamente qual método é melhor calibrado?</li>
+</ol>
+</section>
+<section id="backtest-como-comparar-modelos" class="level1" data-number="23">
+<h1 data-number="23"><span class="header-section-number">23</span> Backtest: como comparar modelos?</h1>
+<p>A comparação séria não deve ser feita olhando apenas para um dia.</p>
+<p>Suponha que tenhamos probabilidades estimadas para vários eventos históricos:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Evento</th>
+<th style="text-align: right;">Probabilidade estimada <span class="math inline">\((p_i)\)</span></th>
+<th style="text-align: right;">Resultado <span class="math inline">\((y_i)\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td style="text-align: right;">0,70</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td style="text-align: right;">0,55</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td style="text-align: right;">0,40</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td style="text-align: right;">0,80</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td style="text-align: right;">0,35</td>
+<td style="text-align: right;">1</td>
+</tr>
+</tbody>
+</table>
+<p>Podemos utilizar o <strong>Brier Score</strong>:</p>
+<p><span class="math display">\[
+BS
+=
+\frac{1}{N}
+\sum_{i=1}^N
+(p_i-y_i)^2.
+\]</span></p>
+<p>Quanto menor o Brier Score, menor o erro quadrático médio das probabilidades.</p>
+<p>Também podemos estudar:</p>
+<ul>
+<li>calibração;</li>
+<li>log loss;</li>
+<li>erro absoluto;</li>
+<li>discriminação;</li>
+<li>estabilidade temporal;</li>
+<li>sensibilidade a novas informações.</li>
+</ul>
+<p>Essa é uma aplicação natural do <strong>backtesting</strong>.</p>
+</section>
+<section id="uma-ideia-de-pesquisa" class="level1" data-number="24">
+<h1 data-number="24"><span class="header-section-number">24</span> Uma ideia de pesquisa</h1>
+<p>Temos três objetos:</p>
+<p><span class="math display">\[
+\hat p_{\text{pesquisas}},
+\qquad
+\hat p_{\text{agregador}},
+\qquad
+p_{\text{mercado}}.
+\]</span></p>
+<p>Podemos perguntar:</p>
+<blockquote class="blockquote">
+<p><strong>Qual deles apresenta melhor calibração histórica?</strong></p>
+</blockquote>
+<p>Para cada data <span class="math inline">\(t\)</span>, podemos registrar:</p>
+<p><span class="math display">\[
+(p_t,y_t)
+\]</span></p>
+<p>e calcular:</p>
+<p><span class="math display">\[
+BS=
+\frac{1}{T}
+\sum_{t=1}^{T}(p_t-y_t)^2.
+\]</span></p>
+<p>Também podemos separar por horizonte:</p>
+<p><span class="math display">\[
+D-30,\ D-15,\ D-7,\ D-1.
+\]</span></p>
+<p>Assim, a pergunta deixa de ser:</p>
+<blockquote class="blockquote">
+<p>“Quem acertou a eleição?”</p>
+</blockquote>
+<p>e passa a ser:</p>
+<blockquote class="blockquote">
+<p><strong>“Como as probabilidades se comportam quando avaliadas como previsões probabilísticas?”</strong></p>
+</blockquote>
+<p>Essa é uma pergunta estatística e financeira muito mais interessante.</p>
+</section>
+<section id="atividade-no-r" class="level1" data-number="25">
+<h1 data-number="25"><span class="header-section-number">25</span> Atividade no R</h1>
+<p>Uma atividade simples pode usar uma base histórica contendo:</p>
+<ul>
+<li>data da estimativa;</li>
+<li>fonte;</li>
+<li>candidato/evento;</li>
+<li>probabilidade;</li>
+<li>resultado final.</li>
+</ul>
+<p>Um cálculo simples do Brier Score:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>── Attaching core tidyverse packages ──────────────────────── tidyverse 2.0.0 ──
+✔ dplyr     1.2.1     ✔ readr     2.2.0
+✔ forcats   1.0.1     ✔ stringr   1.6.0
+✔ ggplot2   4.0.3     ✔ tibble    3.3.1
+✔ lubridate 1.9.5     ✔ tidyr     1.3.2
+✔ purrr     1.2.2     
+── Conflicts ────────────────────────────────────────── tidyverse_conflicts() ──
+✖ dplyr::filter() masks stats::filter()
+✖ dplyr::lag()    masks stats::lag()
+ℹ Use the conflicted package (&lt;http://conflicted.r-lib.org/&gt;) to force all conflicts to become errors</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>dados <span class="ot">&lt;-</span> <span class="fu">tibble</span>(</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">evento =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">5</span>,</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">p =</span> <span class="fu">c</span>(<span class="fl">0.70</span>, <span class="fl">0.55</span>, <span class="fl">0.40</span>, <span class="fl">0.80</span>, <span class="fl">0.35</span>),</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">y =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">1</span>)</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>brier <span class="ot">&lt;-</span> <span class="fu">mean</span>((dados<span class="sc">$</span>p <span class="sc">-</span> dados<span class="sc">$</span>y)<span class="sc">^</span><span class="dv">2</span>)</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>brier</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0.203</code></pre>
+</div>
+</div>
+<p>Comparando dois modelos:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>comparacao <span class="ot">&lt;-</span> <span class="fu">tibble</span>(</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">modelo =</span> <span class="fu">c</span>(<span class="st">"Agregador"</span>, <span class="st">"Mercado"</span>),</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">brier =</span> <span class="fu">c</span>(</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mean</span>((<span class="fu">c</span>(<span class="fl">0.70</span>, <span class="fl">0.55</span>, <span class="fl">0.40</span>, <span class="fl">0.80</span>, <span class="fl">0.35</span>) <span class="sc">-</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>          <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">1</span>))<span class="sc">^</span><span class="dv">2</span>),</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mean</span>((<span class="fu">c</span>(<span class="fl">0.65</span>, <span class="fl">0.60</span>, <span class="fl">0.45</span>, <span class="fl">0.75</span>, <span class="fl">0.30</span>) <span class="sc">-</span></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>          <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">1</span>))<span class="sc">^</span><span class="dv">2</span>)</span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>comparacao</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 2 × 2
+  modelo    brier
+  &lt;chr&gt;     &lt;dbl&gt;
+1 Agregador 0.203
+2 Mercado   0.248</code></pre>
+</div>
+</div>
+<p>O objetivo é avaliar <strong>qualidade probabilística</strong> usando dados históricos.</p>
+</section>
+<section id="o-que-aprendemos" class="level1" data-number="26">
+<h1 data-number="26"><span class="header-section-number">26</span> O que aprendemos?</h1>
+<p>A sequência completa pode ser resumida assim:</p>
+<p><span class="math display">\[
+\boxed{
+\text{informação}
+\rightarrow
+\text{probabilidade}
+\rightarrow
+\text{contrato}
+\rightarrow
+\text{preço}
+}
+\]</span></p>
+<p>Uma pesquisa fornece uma medida estatística.</p>
+<p>Um agregador combina informações.</p>
+<p>Um mercado transforma expectativas dos participantes em preços.</p>
+<p>Um derivativo transforma estados futuros em payoffs.</p>
+<p>E a teoria de não arbitragem fornece uma linguagem para conectar essas ideias.</p>
+<section id="a-conexão-com-o-curso" class="level2" data-number="26.1">
+<h2 data-number="26.1" class="anchored" data-anchor-id="a-conexão-com-o-curso"><span class="header-section-number">26.1</span> A conexão com o curso</h2>
+<p>Vocês já estudaram:</p>
+<p><span class="math display">\[
+\boxed{
+\text{Futuros}
+\rightarrow
+\text{Opções}
+\rightarrow
+\text{Árvore binomial}
+\rightarrow
+\text{Black-Scholes}
+}
+\]</span></p>
+<p>Agora podemos acrescentar:</p>
+<p><span class="math display">\[
+\boxed{
+\text{derivativos de eventos}
+\rightarrow
+\text{contratos binários}
+\rightarrow
+\text{mercados de previsão}
+}
+\]</span></p>
+<p>A matemática básica continua sendo:</p>
+<p><span class="math display">\[
+\boxed{
+\text{payoff contingente + probabilidade + desconto + não arbitragem}
+}
+\]</span></p>
+</section>
+</section>
+<section id="fechamento-para-discussão" class="level1" data-number="27">
+<h1 data-number="27"><span class="header-section-number">27</span> Fechamento para discussão</h1>
+<blockquote class="blockquote">
+<p><strong>Se duas pessoas possuem probabilidades diferentes para o mesmo evento, como um mercado transforma essas opiniões diferentes em um único preço?</strong></p>
+</blockquote>
+<p>A partir daí, podemos discutir:</p>
+<ul>
+<li>formação de preços;</li>
+<li>oferta e demanda;</li>
+<li>informação privada;</li>
+<li>liquidez;</li>
+<li>arbitragem;</li>
+<li>risco;</li>
+<li>market makers;</li>
+<li>vieses (comportamentais);</li>
+<li>calibração;</li>
+<li>eficiência de mercado;</li>
+<li>e, finalmente, a diferença entre <strong>preço</strong>, <strong>probabilidade</strong> e <strong>previsão</strong>.</li>
+</ul>
+<section id="oferta-demanda-e-formação-do-preço" class="level2" data-number="27.1">
+<h2 data-number="27.1" class="anchored" data-anchor-id="oferta-demanda-e-formação-do-preço"><span class="header-section-number">27.1</span> Oferta, demanda e formação do preço</h2>
+<p>Quando participantes possuem opiniões diferentes sobre o mesmo evento, essas opiniões se manifestam por meio de ordens de compra e venda.</p>
+<p>O preço de mercado emerge do encontro entre oferta e demanda.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="oferta_demanda_equilibrio.png" class="img-fluid figure-img"></p>
+<figcaption>Oferta e demanda na formação do preço</figcaption>
+</figure>
+</div>
+<p>Nesse exemplo, o ponto de interseção entre as curvas de oferta e demanda representa o equilíbrio de mercado.</p>
+<p>Uma mudança na demanda pode deslocar o equilíbrio, alterando simultaneamente o preço e a quantidade negociada. —</p>
+</section>
+</section>
+<section id="gabarito" class="level1" data-number="28">
+<h1 data-number="28"><span class="header-section-number">28</span> Gabarito</h1>
+<section id="exercício-1---árvore-binomial-e-evento-1" class="level2" data-number="28.1">
+<h2 data-number="28.1" class="anchored" data-anchor-id="exercício-1---árvore-binomial-e-evento-1"><span class="header-section-number">28.1</span> Exercício 1 - árvore binomial e evento</h2>
+<p>Considere:</p>
+<p><span class="math display">\[
+S_0=100,
+\qquad
+S_u=120,
+\qquad
+S_d=80,
+\qquad
+r_f=5\%.
+\]</span></p>
+<p>O contrato paga R$ 1 se ocorrer o estado <em>up</em> e R$ 0 caso ocorra <em>down</em>.</p>
+<section id="calcule-u-e-d" class="level3" data-number="28.1.1">
+<h3 data-number="28.1.1" class="anchored" data-anchor-id="calcule-u-e-d"><span class="header-section-number">28.1.1</span> Calcule <span class="math inline">\(u\)</span> e <span class="math inline">\(d\)</span></h3>
+<p>Os fatores de alta e baixa são:</p>
+<p><span class="math display">\[
+u=\frac{S_u}{S_0}
+=\frac{120}{100}
+=1,20
+\]</span></p>
+<p>e</p>
+<p><span class="math display">\[
+d=\frac{S_d}{S_0}
+=\frac{80}{100}
+=0,80.
+\]</span></p>
+<p>Portanto:</p>
+<p><span class="math display">\[
+\boxed{u=1,20,\qquad d=0,80}
+\]</span></p>
+</section>
+<section id="calcule-a-probabilidade-neutra-ao-risco-q" class="level3" data-number="28.1.2">
+<h3 data-number="28.1.2" class="anchored" data-anchor-id="calcule-a-probabilidade-neutra-ao-risco-q"><span class="header-section-number">28.1.2</span> Calcule a probabilidade neutra ao risco <span class="math inline">\(q\)</span></h3>
+<p>Na árvore binomial:</p>
+<p><span class="math display">\[
+q=\frac{(1+r_f)-d}{u-d}.
+\]</span></p>
+<p>Substituindo:</p>
+<p><span class="math display">\[
+q=
+\frac{1,05-0,80}{1,20-0,80}
+=
+\frac{0,25}{0,40}
+=
+0,625.
+\]</span></p>
+<p>Portanto:</p>
+<p><span class="math display">\[
+\boxed{q=62,5\%}
+\]</span></p>
+</section>
+<section id="calcule-o-preço-do-contrato" class="level3" data-number="28.1.3">
+<h3 data-number="28.1.3" class="anchored" data-anchor-id="calcule-o-preço-do-contrato"><span class="header-section-number">28.1.3</span> Calcule o preço do contrato</h3>
+<p>O payoff é:</p>
+<p><span class="math display">\[
+X_u=1,
+\qquad
+X_d=0.
+\]</span></p>
+<p>O preço hoje é o valor esperado descontado sob a medida neutra ao risco:</p>
+<p><span class="math display">\[
+V_0=
+\frac{qX_u+(1-q)X_d}{1+r_f}.
+\]</span></p>
+<p>Logo:</p>
+<p><span class="math display">\[
+V_0=
+\frac{0,625(1)+0,375(0)}{1,05}
+=
+\frac{0,625}{1,05}
+\approx0,5952.
+\]</span></p>
+<p>Portanto:</p>
+<p><span class="math display">\[
+\boxed{V_0\approx R\$0,5952}
+\]</span></p>
+<p>ou aproximadamente <strong>R$ 0,60</strong>.</p>
+</section>
+<section id="compare-com-o-valor-esperado-sob-uma-probabilidade-real-p060" class="level3" data-number="28.1.4">
+<h3 data-number="28.1.4" class="anchored" data-anchor-id="compare-com-o-valor-esperado-sob-uma-probabilidade-real-p060"><span class="header-section-number">28.1.4</span> Compare com o valor esperado sob uma probabilidade real <span class="math inline">\(p=0,60\)</span></h3>
+<p>Sob a probabilidade real:</p>
+<p><span class="math display">\[
+P(up)=0,60.
+\]</span></p>
+<p>O valor esperado do payoff no vencimento é:</p>
+<p><span class="math display">\[
+E_P[X_T]
+=
+0,60(1)+0,40(0)
+=
+0,60.
+\]</span></p>
+<p>Portanto:</p>
+<p><span class="math display">\[
+\boxed{E_P[X_T]=R\$0,60}
+\]</span></p>
+<p>Se descontarmos esse valor a uma taxa de 5%:</p>
+<p><span class="math display">\[
+\frac{0,60}{1,05}
+\approx0,5714.
+\]</span></p>
+<p>Assim:</p>
+<p><span class="math display">\[
+\boxed{\text{valor presente descontado sob }P\approx R\$0,5714}
+\]</span></p>
+<p>enquanto o preço de não arbitragem obtido com a medida neutra ao risco é:</p>
+<p><span class="math display">\[
+\boxed{V_0\approx R\$0,5952}.
+\]</span></p>
+</section>
+<section id="explique-por-que-q-e-p-não-precisam-ser-iguais" class="level3" data-number="28.1.5">
+<h3 data-number="28.1.5" class="anchored" data-anchor-id="explique-por-que-q-e-p-não-precisam-ser-iguais"><span class="header-section-number">28.1.5</span> Explique por que <span class="math inline">\(q\)</span> e <span class="math inline">\(p\)</span> não precisam ser iguais</h3>
+<p>Temos:</p>
+<p><span class="math display">\[
+p=60\%
+\]</span></p>
+<p>e</p>
+<p><span class="math display">\[
+q=62,5\%.
+\]</span></p>
+<p>A probabilidade <span class="math inline">\(p\)</span> representa a probabilidade real ou estatística atribuída ao evento.</p>
+<p>Já <span class="math inline">\(q\)</span> é a probabilidade neutra ao risco utilizada para obter o preço por não arbitragem.</p>
+<p>Portanto:</p>
+<p><span class="math display">\[
+\boxed{P(E)\neq Q(E)\quad\text{em geral}.}
+\]</span></p>
+<p>A medida <span class="math inline">\(Q\)</span> é construída para que os preços dos ativos possam ser obtidos como expectativas descontadas, e não necessariamente para representar a frequência real dos eventos.</p>
+<hr>
+</section>
+</section>
+<section id="exercício-2---modelo-versus-mercado-1" class="level2" data-number="28.2">
+<h2 data-number="28.2" class="anchored" data-anchor-id="exercício-2---modelo-versus-mercado-1"><span class="header-section-number">28.2</span> Exercício 2 - modelo versus mercado</h2>
+<p>Temos:</p>
+<p><span class="math display">\[
+\hat p=0,62
+\]</span></p>
+<p>e:</p>
+<p><span class="math display">\[
+P=0,55.
+\]</span></p>
+<section id="qual-é-a-diferença-modelomercado" class="level3" data-number="28.2.1">
+<h3 data-number="28.2.1" class="anchored" data-anchor-id="qual-é-a-diferença-modelomercado"><span class="header-section-number">28.2.1</span> Qual é a diferença modelo–mercado?</h3>
+<p><span class="math display">\[
+\Delta p
+=
+\hat p-P
+\]</span></p>
+<p><span class="math display">\[
+\Delta p=0,62-0,55=0,07.
+\]</span></p>
+<p>Portanto:</p>
+<p><span class="math display">\[
+\boxed{\Delta p=7\text{ p.p.}}
+\]</span></p>
+<p>O modelo atribui uma probabilidade 7 pontos percentuais maior que a cotação de mercado.</p>
+</section>
+<section id="se-o-contrato-paga-r-1-no-evento-qual-é-o-payoff" class="level3" data-number="28.2.2">
+<h3 data-number="28.2.2" class="anchored" data-anchor-id="se-o-contrato-paga-r-1-no-evento-qual-é-o-payoff"><span class="header-section-number">28.2.2</span> Se o contrato paga R$ 1 no evento, qual é o payoff?</h3>
+<p><span class="math display">\[
+X_T=
+\begin{cases}
+1,&amp;\text{se o evento ocorrer},\\
+0,&amp;\text{caso contrário}.
+\end{cases}
+\]</span></p>
+<p>Portanto:</p>
+<p><span class="math display">\[
+\boxed{X_T\in\{0,1\}}
+\]</span></p>
+<p>dependendo da realização do evento.</p>
+</section>
+<section id="resultado-de-uma-posição-comprada-a-r-055-se-o-evento-ocorrer" class="level3" data-number="28.2.3">
+<h3 data-number="28.2.3" class="anchored" data-anchor-id="resultado-de-uma-posição-comprada-a-r-055-se-o-evento-ocorrer"><span class="header-section-number">28.2.3</span> Resultado de uma posição comprada a R$ 0,55 se o evento ocorrer</h3>
+<p>O comprador paga:</p>
+<p><span class="math display">\[
+R\$0,55.
+\]</span></p>
+<p>Se o evento ocorrer, recebe:</p>
+<p><span class="math display">\[
+R\$1,00.
+\]</span></p>
+<p>Logo, o resultado líquido é:</p>
+<p><span class="math display">\[
+1-0,55=0,45.
+\]</span></p>
+<p>Portanto:</p>
+<p><span class="math display">\[
+\boxed{+\text{R\$0,45}}
+\]</span></p>
+</section>
+<section id="e-se-o-evento-não-ocorrer" class="level3" data-number="28.2.4">
+<h3 data-number="28.2.4" class="anchored" data-anchor-id="e-se-o-evento-não-ocorrer"><span class="header-section-number">28.2.4</span> E se o evento não ocorrer?</h3>
+<p>O contrato vale zero.</p>
+<p>O comprador perde o valor pago:</p>
+<p><span class="math display">\[
+0-0,55=-0,55.
+\]</span></p>
+<p>Portanto:</p>
+<p><span class="math display">\[
+\boxed{-\text{R\$0,55}}
+\]</span></p>
+</section>
+<section id="razões-para-a-diferença-entre-62-e-55" class="level3" data-number="28.2.5">
+<h3 data-number="28.2.5" class="anchored" data-anchor-id="razões-para-a-diferença-entre-62-e-55"><span class="header-section-number">28.2.5</span> Razões para a diferença entre 62% e 55%</h3>
+<p>A diferença pode decorrer de vários fatores:</p>
+<ol type="1">
+<li>erro de especificação do modelo estatístico;</li>
+<li>erro de estimação;</li>
+<li>informação incorporada ao mercado que ainda não está no modelo;</li>
+<li>baixa liquidez;</li>
+<li>spread entre compra e venda;</li>
+<li>custos de transação;</li>
+<li>diferenças na definição ou regra de liquidação do evento;</li>
+<li>risco de modelo;</li>
+<li>diferenças entre probabilidade estatística e probabilidade implícita de mercado.</li>
+</ol>
+</section>
+<section id="a-diferença-prova-que-existe-arbitragem" class="level3" data-number="28.2.6">
+<h3 data-number="28.2.6" class="anchored" data-anchor-id="a-diferença-prova-que-existe-arbitragem"><span class="header-section-number">28.2.6</span> A diferença prova que existe arbitragem?</h3>
+<p><strong>Não.</strong></p>
+<p>A diferença:</p>
+<p><span class="math display">\[
+62\%-55\%=7\text{ p.p.}
+\]</span></p>
+<p>não é suficiente para concluir que existe arbitragem.</p>
+<p>É necessário verificar, entre outras coisas:</p>
+<ul>
+<li>se os dois contratos representam exatamente o mesmo evento;</li>
+<li>se é possível negociar nas cotações observadas;</li>
+<li>o spread;</li>
+<li>a liquidez;</li>
+<li>os custos de transação;</li>
+<li>as regras de liquidação;</li>
+<li>a possibilidade de montar uma estratégia que elimine o risco.</li>
+</ul>
+<p>Portanto:</p>
+<p><span class="math display">\[
+\boxed{\text{diferença de preço}\neq\text{arbitragem automaticamente}}
+\]</span></p>
+<hr>
+</section>
+</section>
+<section id="exercício-3---betfair-e-odds-1" class="level2" data-number="28.3">
+<h2 data-number="28.3" class="anchored" data-anchor-id="exercício-3---betfair-e-odds-1"><span class="header-section-number">28.3</span> Exercício 3 - Betfair e odds</h2>
+<p>Considere:</p>
+<p><span class="math display">\[
+O=2,40.
+\]</span></p>
+<section id="qual-é-a-probabilidade-implícita-simples" class="level3" data-number="28.3.1">
+<h3 data-number="28.3.1" class="anchored" data-anchor-id="qual-é-a-probabilidade-implícita-simples"><span class="header-section-number">28.3.1</span> Qual é a probabilidade implícita simples?</h3>
+<p>Para uma odd decimal:</p>
+<p><span class="math display">\[
+p_{\text{implícita}}=\frac{1}{O}.
+\]</span></p>
+<p>Logo:</p>
+<p><span class="math display">\[
+p_{\text{implícita}}
+=
+\frac{1}{2,40}
+=
+0,4167.
+\]</span></p>
+<p>Portanto:</p>
+<p><span class="math display">\[
+\boxed{p_{\text{implícita}}\approx41,67\%}
+\]</span></p>
+</section>
+<section id="o-que-significa-back" class="level3" data-number="28.3.2">
+<h3 data-number="28.3.2" class="anchored" data-anchor-id="o-que-significa-back"><span class="header-section-number">28.3.2</span> O que significa <em>back</em>?</h3>
+<p><strong>Back</strong> significa apostar a favor de determinado resultado.</p>
+<p>Se o resultado ocorrer, o apostador recebe o retorno correspondente à cotação negociada.</p>
+</section>
+<section id="o-que-significa-lay" class="level3" data-number="28.3.3">
+<h3 data-number="28.3.3" class="anchored" data-anchor-id="o-que-significa-lay"><span class="header-section-number">28.3.3</span> O que significa <em>lay</em>?</h3>
+<p><strong>Lay</strong> significa assumir uma posição contra determinado resultado.</p>
+<p>Quem faz <em>lay</em> aceita a posição de contraparte de quem está apostando a favor.</p>
+<p>De forma simplificada:</p>
+<blockquote class="blockquote">
+<p><em>Back</em>: apostar a favor.</p>
+</blockquote>
+<blockquote class="blockquote">
+<p><em>Lay</em>: apostar contra.</p>
+</blockquote>
+</section>
+<section id="por-que-1o-não-deve-ser-tratado-automaticamente-como-a-probabilidade-verdadeira" class="level3" data-number="28.3.4">
+<h3 data-number="28.3.4" class="anchored" data-anchor-id="por-que-1o-não-deve-ser-tratado-automaticamente-como-a-probabilidade-verdadeira"><span class="header-section-number">28.3.4</span> Por que <span class="math inline">\(1/O\)</span> não deve ser tratado automaticamente como a probabilidade verdadeira?</h3>
+<p>Porque:</p>
+<p><span class="math display">\[
+\frac{1}{O}
+\]</span></p>
+<p>é uma <strong>probabilidade implícita na cotação</strong>, e não uma observação direta da probabilidade verdadeira do evento.</p>
+<p>Ela pode refletir:</p>
+<ul>
+<li>margem;</li>
+<li>comissão;</li>
+<li>liquidez;</li>
+<li>spread;</li>
+<li>comportamento dos participantes;</li>
+<li>informação disponível;</li>
+<li>condições de mercado.</li>
+</ul>
+<p>Portanto:</p>
+<p><span class="math display">\[
+\boxed{
+p_{\text{implícita}}
+\neq
+p_{\text{verdadeira}}
+\quad\text{necessariamente}.
+}
+\]</span></p>
+</section>
+<section id="como-comissão-e-spread-alteram-a-interpretação" class="level3" data-number="28.3.5">
+<h3 data-number="28.3.5" class="anchored" data-anchor-id="como-comissão-e-spread-alteram-a-interpretação"><span class="header-section-number">28.3.5</span> Como comissão e spread alteram a interpretação?</h3>
+<p>O preço disponível para comprar pode ser diferente do preço disponível para vender.</p>
+<p>Assim, podemos ter:</p>
+<p><span class="math display">\[
+Bid&lt;Ask.
+\]</span></p>
+<p>Além disso, uma comissão reduz o retorno líquido de uma operação.</p>
+<p>Portanto, a transformação:</p>
+<p><span class="math display">\[
+p=\frac{1}{O}
+\]</span></p>
+<p>é uma forma simples de interpretar a cotação, mas não representa necessariamente a probabilidade líquida que o participante efetivamente enfrenta.</p>
+<hr>
+</section>
+</section>
+<section id="exercício-4---acompanhar-um-mercado-1" class="level2" data-number="28.4">
+<h2 data-number="28.4" class="anchored" data-anchor-id="exercício-4---acompanhar-um-mercado-1"><span class="header-section-number">28.4</span> Exercício 4 - acompanhar um mercado</h2>
+<p>Este exercício é empírico e, portanto, não possui uma única resposta numérica.</p>
+<p>Um exemplo de preenchimento seria:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Momento</th>
+<th style="text-align: right;">Preço/odd</th>
+<th style="text-align: right;">Probabilidade implícita</th>
+<th>Observação</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span class="math inline">\(t_1\)</span></td>
+<td style="text-align: right;">0,52</td>
+<td style="text-align: right;">52%</td>
+<td>Situação inicial</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(t_2\)</span></td>
+<td style="text-align: right;">0,58</td>
+<td style="text-align: right;">58%</td>
+<td>Nova informação divulgada</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(t_3\)</span></td>
+<td style="text-align: right;">0,55</td>
+<td style="text-align: right;">55%</td>
+<td>Movimento posterior</td>
+</tr>
+</tbody>
+</table>
+<section id="calcule-a-variação-da-probabilidade-implícita" class="level3" data-number="28.4.1">
+<h3 data-number="28.4.1" class="anchored" data-anchor-id="calcule-a-variação-da-probabilidade-implícita"><span class="header-section-number">28.4.1</span> Calcule a variação da probabilidade implícita</h3>
+<p>Entre <span class="math inline">\(t_1\)</span> e <span class="math inline">\(t_2\)</span>:</p>
+<p><span class="math display">\[
+58\%-52\%=6\text{ p.p.}
+\]</span></p>
+<p>Entre <span class="math inline">\(t_2\)</span> e <span class="math inline">\(t_3\)</span>:</p>
+<p><span class="math display">\[
+55\%-58\%=-3\text{ p.p.}
+\]</span></p>
+</section>
+<section id="identifique-uma-informação-pública-relevante" class="level3" data-number="28.4.2">
+<h3 data-number="28.4.2" class="anchored" data-anchor-id="identifique-uma-informação-pública-relevante"><span class="header-section-number">28.4.2</span> Identifique uma informação pública relevante</h3>
+<ul>
+<li>divulgação de pesquisa;</li>
+<li>declaração de candidato;</li>
+<li>notícia econômica;</li>
+<li>evento político;</li>
+<li>mudança relevante nas condições do evento.</li>
+</ul>
+</section>
+<section id="podemos-afirmar-causalidade-apenas-observando-o-preço" class="level3" data-number="28.4.3">
+<h3 data-number="28.4.3" class="anchored" data-anchor-id="podemos-afirmar-causalidade-apenas-observando-o-preço"><span class="header-section-number">28.4.3</span> Podemos afirmar causalidade apenas observando o preço?</h3>
+<p><strong>Não.</strong></p>
+<p>Podemos observar uma associação temporal entre uma informação e uma mudança no preço, mas isso, isoladamente, não demonstra causalidade.</p>
+<p>Podem existir outras informações ou acontecimentos simultâneos.</p>
+</section>
+<section id="registre-a-liquidez-ou-o-spread" class="level3" data-number="28.4.4">
+<h3 data-number="28.4.4" class="anchored" data-anchor-id="registre-a-liquidez-ou-o-spread"><span class="header-section-number">28.4.4</span> Registre a liquidez ou o spread</h3>
+<p>Quando disponível, registre:</p>
+<p><span class="math display">\[
+Bid,\qquad Ask
+\]</span></p>
+<p>e, eventualmente:</p>
+<p><span class="math display">\[
+Spread=Ask-Bid.
+\]</span></p>
+<p>Quanto menor a liquidez, maior pode ser a dificuldade de interpretar um preço isolado como uma estimativa precisa.</p>
+</section>
+<section id="descreva-a-regra-de-liquidação" class="level3" data-number="28.4.5">
+<h3 data-number="28.4.5" class="anchored" data-anchor-id="descreva-a-regra-de-liquidação"><span class="header-section-number">28.4.5</span> Descreva a regra de liquidação</h3>
+<p>É necessário descrever <strong>exatamente quando o contrato paga 1 e quando paga 0</strong>.</p>
+<p>Essa questão é fundamental:</p>
+<p><span class="math display">\[
+\boxed{
+\text{evento bem definido}
+\rightarrow
+\text{payoff bem definido}
+}
+\]</span></p>
+<hr>
+</section>
+</section>
+<section id="exercício-5---pesquisa-agregador-e-mercado-1" class="level2" data-number="28.5">
+<h2 data-number="28.5" class="anchored" data-anchor-id="exercício-5---pesquisa-agregador-e-mercado-1"><span class="header-section-number">28.5</span> Exercício 5 - pesquisa, agregador e mercado</h2>
+<p>Imagine que, no mesmo dia, tenhamos:</p>
+<p><span class="math display">\[
+\hat p_{\text{pesquisa}}=0,54
+\]</span></p>
+<p><span class="math display">\[
+p_{\text{agregador}}=0,57
+\]</span></p>
+<p>e:</p>
+<p><span class="math display">\[
+p_{\text{mercado}}=0,61.
+\]</span></p>
+<section id="por-que-os-três-números-podem-ser-diferentes" class="level3" data-number="28.5.1">
+<h3 data-number="28.5.1" class="anchored" data-anchor-id="por-que-os-três-números-podem-ser-diferentes"><span class="header-section-number">28.5.1</span> Por que os três números podem ser diferentes?</h3>
+<p>Porque eles representam objetos diferentes.</p>
+<p>A pesquisa é uma estimativa baseada em uma <strong>amostra de entrevistados</strong>.</p>
+<p>O agregador combina pesquisas e utiliza um <strong>modelo estatístico</strong>.</p>
+<p>O mercado produz uma <strong>cotação resultante das negociações entre participantes</strong>.</p>
+<p>Além disso, podem existir diferenças de:</p>
+<ul>
+<li>informação;</li>
+<li>metodologia;</li>
+<li>momento de observação;</li>
+<li>liquidez;</li>
+<li>custos;</li>
+<li>definição do evento;</li>
+<li>modelo estatístico.</li>
+</ul>
+</section>
+<section id="qual-deles-é-uma-estimativa-estatística" class="level3" data-number="28.5.2">
+<h3 data-number="28.5.2" class="anchored" data-anchor-id="qual-deles-é-uma-estimativa-estatística"><span class="header-section-number">28.5.2</span> Qual deles é uma estimativa estatística?</h3>
+<p>As duas primeiras:</p>
+<p><span class="math display">\[
+\boxed{\hat p_{\text{pesquisa}}=0,54}
+\]</span></p>
+<p>e</p>
+<p><span class="math display">\[
+\boxed{p_{\text{agregador}}=0,57}.
+\]</span></p>
+<p>A pesquisa estima a proporção na população a partir de uma amostra, enquanto o agregador produz uma estimativa baseada em várias pesquisas e em um modelo.</p>
+</section>
+<section id="qual-deles-é-uma-cotação" class="level3" data-number="28.5.3">
+<h3 data-number="28.5.3" class="anchored" data-anchor-id="qual-deles-é-uma-cotação"><span class="header-section-number">28.5.3</span> Qual deles é uma cotação?</h3>
+<p><span class="math display">\[
+\boxed{p_{\text{mercado}}=0,61}
+\]</span></p>
+<p>é uma <strong>cotação de mercado</strong>, e não uma estimativa estatística no mesmo sentido das anteriores.</p>
+</section>
+<section id="qual-deles-depende-diretamente-de-ordens-de-mercado" class="level3" data-number="28.5.4">
+<h3 data-number="28.5.4" class="anchored" data-anchor-id="qual-deles-depende-diretamente-de-ordens-de-mercado"><span class="header-section-number">28.5.4</span> Qual deles depende diretamente de ordens de mercado?</h3>
+<p>O terceiro:</p>
+<p><span class="math display">\[
+\boxed{p_{\text{mercado}}=0,61}.
+\]</span></p>
+<p>Ele resulta das condições de negociação, incluindo ordens de compra e venda, liquidez e formação de preços.</p>
+</section>
+<section id="o-que-seria-necessário-para-testar-qual-método-é-melhor-calibrado" class="level3" data-number="28.5.5">
+<h3 data-number="28.5.5" class="anchored" data-anchor-id="o-que-seria-necessário-para-testar-qual-método-é-melhor-calibrado"><span class="header-section-number">28.5.5</span> O que seria necessário para testar qual método é melhor calibrado?</h3>
+<p>Precisamos de <strong>muitos eventos e previsões feitas antes da realização dos eventos</strong>.</p>
+<p>Podemos comparar:</p>
+<p><span class="math display">\[
+\hat p_{\text{pesquisa},t},
+\qquad
+\hat p_{\text{agregador},t},
+\qquad
+p_{\text{mercado},t}
+\]</span></p>
+<p>com o resultado efetivamente observado:</p>
+<p><span class="math display">\[
+Y_t\in\{0,1\}.
+\]</span></p>
+<p>Depois podemos avaliar a <strong>calibração</strong>.</p>
+<p>Por exemplo, se um conjunto de previsões atribui aproximadamente 60% de probabilidade a vários eventos, queremos verificar se esses eventos ocorrem aproximadamente 60% das vezes.</p>
+<p>Também podemos utilizar métricas como o <strong>Brier Score</strong>:</p>
+<p><span class="math display">\[
+BS=
+\frac{1}{T}
+\sum_{t=1}^{T}
+(\hat p_t-Y_t)^2.
+\]</span></p>
+<p>Quanto menor o Brier Score, melhor o desempenho preditivo segundo essa métrica.</p>
+<p>Também podemos analisar:</p>
+<ul>
+<li>calibração;</li>
+<li><em>log loss</em>;</li>
+<li>Brier Score;</li>
+<li>erro absoluto;</li>
+<li>desempenho fora da amostra.</li>
+</ul>
+<p>O ponto fundamental é que <strong>não basta comparar 54%, 57% e 61% em um único momento</strong>. Para avaliar qual método apresenta melhor calibração, precisamos observar <strong>previsões repetidas e resultados realizados</strong>.</p>
+</section>
+</section>
+<section id="referências-e-fontes" class="level2" data-number="28.6">
+<h2 data-number="28.6" class="anchored" data-anchor-id="referências-e-fontes"><span class="header-section-number">28.6</span> Referências e fontes</h2>
+<ul>
+<li><p>Kalshi. <em>How are prices determined?</em><br>
+https://help.kalshi.com/en/articles/13823836-how-are-prices-determined</p></li>
+<li><p>Kalshi. <em>What are prediction markets?</em><br>
+https://help.kalshi.com/en/articles/13823766-what-are-prediction-markets</p></li>
+<li><p>Polymarket. <em>Brazil Presidential Election.</em><br>
+https://polymarket.us/event/pres-bra-2026-10-04</p></li>
+<li><p>Betfair Exchange. <em>What is the Betfair Exchange?</em><br>
+https://betting.betfair.com/how-to-use-betfair-exchange/beginner-guides/what-is-the-betfair-exchange-010819-51.html</p></li>
+<li><p>Betfair Support. <em>Back and Lay.</em><br>
+https://support.betfair.com/app/answers/detail/417/exchange-what-does-the-term-lay-mean-and-what-is-a-lay-bet/</p></li>
+<li><p>PollingData. <em>Agregador de Pesquisas.</em><br>
+https://flex.pollingdata.com.br/pdvoto</p></li>
+<li><p>Wikipedia <em>Pesquisas para presidente - 2026.</em><br>
+https://pt.wikipedia.org/wiki/Pesquisas_de_opini%C3%A3o_para_a_elei%C3%A7%C3%A3o_presidencial_no_Brasil_em_2026</p></li>
+</ul>
+</section>
+</section>
+
+</main>
+<!-- /main column -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

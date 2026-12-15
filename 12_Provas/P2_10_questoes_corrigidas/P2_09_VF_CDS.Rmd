@@ -1,0 +1,63 @@
+```{r data_generation, echo = FALSE, results = "hide"}
+
+library(exams)
+
+banco_itens <- c(
+  "O spread de um CDS representa o custo periódico da proteção, segundo as condições contratuais.",
+  "A LGD corresponde à parcela percentual da exposição ao risco de crédito que não é recuperada em caso de inadimplência.",
+  "Quanto maior a taxa de recuperação, menor a perda potencial associada ao default, mantidos os demais fatores constantes.",
+  "O risco de contraparte decorre da possibilidade de o vendedor da proteção não cumprir as suas obrigações contratuais em caso de ocorrência do evento de crédito.",
+  "Chamadas de margem podem ocorrer antes de um evento de default, em função da reavaliação a mercado das posições e das condições estabelecidas contratualmente.",
+  "O spread de um CDS pode refletir, além do risco de default, fatores como liquidez, aversão ao risco e risco de contraparte.",
+  "O spread de um CDS representa diretamente a probabilidade física de default da entidade de referência.",
+  "Uma recuperação maior aumenta a LGD, mantidas as demais condições.",
+  "Em um CDS, o comprador de proteção recebe sempre o valor integral do nocional, independentemente da taxa de recuperação.",
+  "O risco de contraparte é irrelevante quando o CDS é negociado bilateralmente.",
+  "A utilização de contratos de CDS elimina o risco de inadimplência da entidade de referência no sistema financeiro, pois transfere integralmente esse risco para o vendedor da proteção.",
+  "A chamada de colateral só pode ocorrer depois do pagamento final por default."
+)
+banco_gabarito <- c(TRUE, TRUE, TRUE, TRUE, TRUE, TRUE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE)
+
+# Sorteia seis afirmações sem reposição; a ordem sorteada é mantida
+idx <- sample(seq_along(banco_itens), size = 6, replace = FALSE)
+itens <- banco_itens[idx]
+gabarito <- banco_gabarito[idx]
+exsolution <- paste(as.integer(gabarito), collapse = "")
+
+# Uma linha de solução para cada uma das seis afirmações apresentadas
+solucao_itens <- ifelse(
+  gabarito,
+  paste0("Verdadeira - ", itens),
+  paste0("Falsa - ", itens)
+)
+```
+
+Question
+========
+
+Julgue as afirmações sobre CDS. Assinale todas as verdadeiras.
+As opções são selecionadas aleatoriamente de um banco de doze itens (com 6V e 6F). O número de afirmações verdadeiras pode variar entre 0 e 6.
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(itens, markup = "markdown")
+```
+
+Solution
+========
+
+O gabarito desta versão é apresentado abaixo. Cada classificação
+corresponde, na mesma ordem, a uma das seis afirmações exibidas
+no enunciado.
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(solucao_itens, markup = "markdown")
+```
+
+Meta-information
+================
+
+exname: P2_09_VF_CDS
+extype: mchoice
+exsolution: `r exsolution`
+expoints: 1
+exshuffle: FALSE

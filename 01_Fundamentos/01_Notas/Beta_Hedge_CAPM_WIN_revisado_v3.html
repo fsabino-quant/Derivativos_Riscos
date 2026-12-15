@@ -1,0 +1,2196 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.26">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Derivativos e Riscos">
+
+<title>Beta Hedge: CAPM, Beta e Futuros de Ibovespa</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="Beta_Hedge_CAPM_WIN_revisado_v3_files/libs/clipboard/clipboard.min.js"></script>
+<script src="Beta_Hedge_CAPM_WIN_revisado_v3_files/libs/quarto-html/quarto.js" type="module"></script>
+<script src="Beta_Hedge_CAPM_WIN_revisado_v3_files/libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="Beta_Hedge_CAPM_WIN_revisado_v3_files/libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="Beta_Hedge_CAPM_WIN_revisado_v3_files/libs/quarto-html/popper.min.js"></script>
+<script src="Beta_Hedge_CAPM_WIN_revisado_v3_files/libs/quarto-html/tippy.umd.min.js"></script>
+<script src="Beta_Hedge_CAPM_WIN_revisado_v3_files/libs/quarto-html/anchor.min.js"></script>
+<link href="Beta_Hedge_CAPM_WIN_revisado_v3_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="Beta_Hedge_CAPM_WIN_revisado_v3_files/libs/quarto-html/quarto-syntax-highlighting-587c61ba64f3a5504c4d52d930310e48.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="Beta_Hedge_CAPM_WIN_revisado_v3_files/libs/bootstrap/bootstrap.min.js"></script>
+<link href="Beta_Hedge_CAPM_WIN_revisado_v3_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="Beta_Hedge_CAPM_WIN_revisado_v3_files/libs/bootstrap/bootstrap-9e3ffae467580fdb927a41352e75a2e0.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="quarto-light">
+
+<div id="quarto-content" class="page-columns page-rows-contents page-layout-article">
+<div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+  <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#objetivos" id="toc-objetivos" class="nav-link active" data-scroll-target="#objetivos"><span class="header-section-number">1</span> Objetivos</a></li>
+  <li><a href="#da-diversificação-ao-capm" id="toc-da-diversificação-ao-capm" class="nav-link" data-scroll-target="#da-diversificação-ao-capm"><span class="header-section-number">2</span> Da diversificação ao CAPM</a></li>
+  <li><a href="#o-que-significa-o-beta" id="toc-o-que-significa-o-beta" class="nav-link" data-scroll-target="#o-que-significa-o-beta"><span class="header-section-number">3</span> O que significa o beta?</a>
+  <ul class="collapse">
+  <li><a href="#interpretação" id="toc-interpretação" class="nav-link" data-scroll-target="#interpretação"><span class="header-section-number">3.1</span> Interpretação</a></li>
+  </ul></li>
+  <li><a href="#o-beta-de-uma-carteira" id="toc-o-beta-de-uma-carteira" class="nav-link" data-scroll-target="#o-beta-de-uma-carteira"><span class="header-section-number">4</span> O beta de uma carteira</a></li>
+  <li><a href="#risco-sistemático-e-risco-específico" id="toc-risco-sistemático-e-risco-específico" class="nav-link" data-scroll-target="#risco-sistemático-e-risco-específico"><span class="header-section-number">5</span> Risco sistemático e risco específico</a></li>
+  <li><a href="#estimando-o-beta-na-prática" id="toc-estimando-o-beta-na-prática" class="nav-link" data-scroll-target="#estimando-o-beta-na-prática"><span class="header-section-number">6</span> Estimando o beta na prática</a></li>
+  <li><a href="#futuros-de-ibovespa" id="toc-futuros-de-ibovespa" class="nav-link" data-scroll-target="#futuros-de-ibovespa"><span class="header-section-number">7</span> Futuros de Ibovespa</a></li>
+  <li><a href="#compra-e-venda-do-futuro" id="toc-compra-e-venda-do-futuro" class="nav-link" data-scroll-target="#compra-e-venda-do-futuro"><span class="header-section-number">8</span> Compra e venda do futuro</a></li>
+  <li><a href="#a-lógica-do-beta-hedge" id="toc-a-lógica-do-beta-hedge" class="nav-link" data-scroll-target="#a-lógica-do-beta-hedge"><span class="header-section-number">9</span> A lógica do beta hedge</a></li>
+  <li><a href="#carteira-futuros" id="toc-carteira-futuros" class="nav-link" data-scroll-target="#carteira-futuros"><span class="header-section-number">10</span> Carteira + futuros</a>
+  <ul class="collapse">
+  <li><a href="#exposição-da-carteira" id="toc-exposição-da-carteira" class="nav-link" data-scroll-target="#exposição-da-carteira"><span class="header-section-number">10.1</span> Exposição da carteira</a></li>
+  <li><a href="#o-que-acontece-quando-vendemos-win" id="toc-o-que-acontece-quando-vendemos-win" class="nav-link" data-scroll-target="#o-que-acontece-quando-vendemos-win"><span class="header-section-number">10.2</span> O que acontece quando vendemos WIN?</a></li>
+  <li><a href="#exposição-líquida" id="toc-exposição-líquida" class="nav-link" data-scroll-target="#exposição-líquida"><span class="header-section-number">10.3</span> Exposição líquida</a></li>
+  <li><a href="#de-onde-vem-o-beta-final" id="toc-de-onde-vem-o-beta-final" class="nav-link" data-scroll-target="#de-onde-vem-o-beta-final"><span class="header-section-number">10.4</span> De onde vem o beta final?</a></li>
+  <li><a href="#exemplo-1---hedge-parcial" id="toc-exemplo-1---hedge-parcial" class="nav-link" data-scroll-target="#exemplo-1---hedge-parcial"><span class="header-section-number">10.5</span> Exemplo 1 - Hedge parcial</a></li>
+  <li><a href="#exemplo-2---hedge-completo" id="toc-exemplo-2---hedge-completo" class="nav-link" data-scroll-target="#exemplo-2---hedge-completo"><span class="header-section-number">10.6</span> Exemplo 2 - Hedge completo</a></li>
+  </ul></li>
+  <li><a href="#atingindo-um-beta-alvo" id="toc-atingindo-um-beta-alvo" class="nav-link" data-scroll-target="#atingindo-um-beta-alvo"><span class="header-section-number">11</span> Atingindo um beta-alvo</a></li>
+  <li><a href="#neutralizando-o-beta" id="toc-neutralizando-o-beta" class="nav-link" data-scroll-target="#neutralizando-o-beta"><span class="header-section-number">12</span> Neutralizando o beta</a></li>
+  <li><a href="#exemplo-neutralização" id="toc-exemplo-neutralização" class="nav-link" data-scroll-target="#exemplo-neutralização"><span class="header-section-number">13</span> Exemplo: neutralização</a>
+  <ul class="collapse">
+  <li><a href="#valor-de-um-win" id="toc-valor-de-um-win" class="nav-link" data-scroll-target="#valor-de-um-win"><span class="header-section-number">13.1</span> Valor de um WIN</a></li>
+  <li><a href="#quantidade" id="toc-quantidade" class="nav-link" data-scroll-target="#quantidade"><span class="header-section-number">13.2</span> Quantidade</a></li>
+  </ul></li>
+  <li><a href="#verificando-o-hedge" id="toc-verificando-o-hedge" class="nav-link" data-scroll-target="#verificando-o-hedge"><span class="header-section-number">14</span> Verificando o hedge</a></li>
+  <li><a href="#intuição-o-que-acontece-quando-o-mercado-cai" id="toc-intuição-o-que-acontece-quando-o-mercado-cai" class="nav-link" data-scroll-target="#intuição-o-que-acontece-quando-o-mercado-cai"><span class="header-section-number">15</span> Intuição: o que acontece quando o mercado cai?</a></li>
+  <li><a href="#hedge-parcial" id="toc-hedge-parcial" class="nav-link" data-scroll-target="#hedge-parcial"><span class="header-section-number">16</span> Hedge parcial</a></li>
+  <li><a href="#aumentando-o-beta" id="toc-aumentando-o-beta" class="nav-link" data-scroll-target="#aumentando-o-beta"><span class="header-section-number">17</span> Aumentando o beta</a></li>
+  <li><a href="#uma-observação-sobre-o-beta-do-futuro" id="toc-uma-observação-sobre-o-beta-do-futuro" class="nav-link" data-scroll-target="#uma-observação-sobre-o-beta-do-futuro"><span class="header-section-number">18</span> Uma observação sobre o beta do futuro</a></li>
+  <li><a href="#por-que-o-beta-hedge-não-elimina-todo-o-risco" id="toc-por-que-o-beta-hedge-não-elimina-todo-o-risco" class="nav-link" data-scroll-target="#por-que-o-beta-hedge-não-elimina-todo-o-risco"><span class="header-section-number">19</span> Por que o beta hedge não elimina todo o risco?</a>
+  <ul class="collapse">
+  <li><a href="#risco-específico" id="toc-risco-específico" class="nav-link" data-scroll-target="#risco-específico"><span class="header-section-number">19.1</span> Risco específico</a></li>
+  <li><a href="#exposição-a-outros-fatores" id="toc-exposição-a-outros-fatores" class="nav-link" data-scroll-target="#exposição-a-outros-fatores"><span class="header-section-number">19.2</span> Exposição a outros fatores</a></li>
+  <li><a href="#erro-na-estimativa-do-beta" id="toc-erro-na-estimativa-do-beta" class="nav-link" data-scroll-target="#erro-na-estimativa-do-beta"><span class="header-section-number">19.3</span> Erro na estimativa do beta</a></li>
+  <li><a href="#mudança-no-beta-da-carteira" id="toc-mudança-no-beta-da-carteira" class="nav-link" data-scroll-target="#mudança-no-beta-da-carteira"><span class="header-section-number">19.4</span> Mudança no beta da carteira</a></li>
+  <li><a href="#diferença-entre-a-carteira-e-o-ibovespa" id="toc-diferença-entre-a-carteira-e-o-ibovespa" class="nav-link" data-scroll-target="#diferença-entre-a-carteira-e-o-ibovespa"><span class="header-section-number">19.5</span> Diferença entre a carteira e o Ibovespa</a></li>
+  </ul></li>
+  <li><a href="#risco-de-basis" id="toc-risco-de-basis" class="nav-link" data-scroll-target="#risco-de-basis"><span class="header-section-number">20</span> Risco de basis</a>
+  <ul class="collapse">
+  <li><a href="#exemplo" id="toc-exemplo" class="nav-link" data-scroll-target="#exemplo"><span class="header-section-number">20.1</span> Exemplo</a></li>
+  </ul></li>
+  <li><a href="#resumo" id="toc-resumo" class="nav-link" data-scroll-target="#resumo"><span class="header-section-number">21</span> Resumo</a></li>
+  <li><a href="#ajuste-diário" id="toc-ajuste-diário" class="nav-link" data-scroll-target="#ajuste-diário"><span class="header-section-number">22</span> Ajuste diário</a>
+  <ul class="collapse">
+  <li><a href="#exemplo-1" id="toc-exemplo-1" class="nav-link" data-scroll-target="#exemplo-1"><span class="header-section-number">22.1</span> Exemplo</a></li>
+  </ul></li>
+  <li><a href="#beta-hedge-versus-hedge-de-mínima-variância" id="toc-beta-hedge-versus-hedge-de-mínima-variância" class="nav-link" data-scroll-target="#beta-hedge-versus-hedge-de-mínima-variância"><span class="header-section-number">23</span> Beta hedge versus hedge de mínima variância</a>
+  <ul class="collapse">
+  <li><a href="#beta-hedge" id="toc-beta-hedge" class="nav-link" data-scroll-target="#beta-hedge"><span class="header-section-number">23.1</span> Beta hedge</a></li>
+  <li><a href="#hedge-de-mínima-variância" id="toc-hedge-de-mínima-variância" class="nav-link" data-scroll-target="#hedge-de-mínima-variância"><span class="header-section-number">23.2</span> Hedge de mínima variância</a>
+  <ul class="collapse">
+  <li><a href="#de-onde-vem-a-razão-de-hedge-ótima" id="toc-de-onde-vem-a-razão-de-hedge-ótima" class="nav-link" data-scroll-target="#de-onde-vem-a-razão-de-hedge-ótima"><span class="header-section-number">23.2.1</span> De onde vem a razão de hedge ótima?</a></li>
+  <li><a href="#como-interpretar-h" id="toc-como-interpretar-h" class="nav-link" data-scroll-target="#como-interpretar-h"><span class="header-section-number">23.2.2</span> Como interpretar <span class="math inline">\(h^*\)</span>?</a></li>
+  </ul></li>
+  <li><a href="#do-hedge-ratio-para-o-número-de-contratos" id="toc-do-hedge-ratio-para-o-número-de-contratos" class="nav-link" data-scroll-target="#do-hedge-ratio-para-o-número-de-contratos"><span class="header-section-number">23.3</span> Do hedge ratio para o número de contratos</a></li>
+  <li><a href="#beta-hedge-hedge-de-mínima-variância" id="toc-beta-hedge-hedge-de-mínima-variância" class="nav-link" data-scroll-target="#beta-hedge-hedge-de-mínima-variância"><span class="header-section-number">23.4</span> Beta hedge × hedge de mínima variância</a></li>
+  <li><a href="#exemplo-hedge-de-mínima-variância" id="toc-exemplo-hedge-de-mínima-variância" class="nav-link" data-scroll-target="#exemplo-hedge-de-mínima-variância"><span class="header-section-number">23.5</span> Exemplo: hedge de mínima variância</a>
+  <ul class="collapse">
+  <li><a href="#passo-1---calcular-a-razão-de-hedge" id="toc-passo-1---calcular-a-razão-de-hedge" class="nav-link" data-scroll-target="#passo-1---calcular-a-razão-de-hedge"><span class="header-section-number">23.5.1</span> Passo 1 - calcular a razão de hedge</a></li>
+  <li><a href="#passo-2---transformar-a-exposição-em-contratos" id="toc-passo-2---transformar-a-exposição-em-contratos" class="nav-link" data-scroll-target="#passo-2---transformar-a-exposição-em-contratos"><span class="header-section-number">23.5.2</span> Passo 2 - transformar a exposição em contratos</a></li>
+  <li><a href="#por-que-144-corresponde-a-72-de-um-hedge-de-100" id="toc-por-que-144-corresponde-a-72-de-um-hedge-de-100" class="nav-link" data-scroll-target="#por-que-144-corresponde-a-72-de-um-hedge-de-100"><span class="header-section-number">23.5.3</span> Por que 14,4 corresponde a 72% de um hedge de 100%?</a></li>
+  <li><a href="#interpretação-1" id="toc-interpretação-1" class="nav-link" data-scroll-target="#interpretação-1"><span class="header-section-number">23.5.4</span> Interpretação</a></li>
+  </ul></li>
+  </ul></li>
+  <li><a href="#diversificação-capm-e-derivativos" id="toc-diversificação-capm-e-derivativos" class="nav-link" data-scroll-target="#diversificação-capm-e-derivativos"><span class="header-section-number">24</span> Diversificação, CAPM e derivativos</a></li>
+  <li><a href="#exemplo-integrado" id="toc-exemplo-integrado" class="nav-link" data-scroll-target="#exemplo-integrado"><span class="header-section-number">25</span> Exemplo integrado</a>
+  <ul class="collapse">
+  <li><a href="#passo-1---valor-de-um-win" id="toc-passo-1---valor-de-um-win" class="nav-link" data-scroll-target="#passo-1---valor-de-um-win"><span class="header-section-number">25.1</span> Passo 1 - valor de um WIN</a></li>
+  <li><a href="#passo-2---redução-desejada-do-beta" id="toc-passo-2---redução-desejada-do-beta" class="nav-link" data-scroll-target="#passo-2---redução-desejada-do-beta"><span class="header-section-number">25.2</span> Passo 2 - redução desejada do beta</a></li>
+  <li><a href="#passo-3---quantidade-de-contratos" id="toc-passo-3---quantidade-de-contratos" class="nav-link" data-scroll-target="#passo-3---quantidade-de-contratos"><span class="header-section-number">25.3</span> Passo 3 - quantidade de contratos</a></li>
+  <li><a href="#passo-4---beta-efetivo" id="toc-passo-4---beta-efetivo" class="nav-link" data-scroll-target="#passo-4---beta-efetivo"><span class="header-section-number">25.4</span> Passo 4 - beta efetivo</a></li>
+  </ul></li>
+  <li><a href="#exercício-em-excel" id="toc-exercício-em-excel" class="nav-link" data-scroll-target="#exercício-em-excel"><span class="header-section-number">26</span> Exercício em Excel</a>
+  <ul class="collapse">
+  <li><a href="#perguntas" id="toc-perguntas" class="nav-link" data-scroll-target="#perguntas"><span class="header-section-number">26.1</span> Perguntas</a></li>
+  <li><a href="#fórmulas" id="toc-fórmulas" class="nav-link" data-scroll-target="#fórmulas"><span class="header-section-number">26.2</span> Fórmulas</a></li>
+  </ul></li>
+  <li><a href="#exercício-conceitual" id="toc-exercício-conceitual" class="nav-link" data-scroll-target="#exercício-conceitual"><span class="header-section-number">27</span> Exercício conceitual</a></li>
+  <li><a href="#fechamento" id="toc-fechamento" class="nav-link" data-scroll-target="#fechamento"><span class="header-section-number">28</span> Fechamento</a></li>
+  </ul>
+<div class="quarto-alternate-formats"><h2>Other Formats</h2><ul><li><a href="Beta_Hedge_CAPM_WIN_revisado_v3.pdf"><i class="bi bi-file-pdf"></i>PDF</a></li></ul></div></nav>
+</div>
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Beta Hedge: CAPM, Beta e Futuros de Ibovespa</h1>
+<p class="subtitle lead">Como alterar ou neutralizar a exposição de uma carteira ao mercado</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Author</div>
+    <div class="quarto-title-meta-contents">
+             <p>Derivativos e Riscos </p>
+          </div>
+  </div>
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="objetivos" class="level1" data-number="1">
+<h1 data-number="1"><span class="header-section-number">1</span> Objetivos</h1>
+<p>Ao final desta aula, o aluno deverá ser capaz de:</p>
+<ul>
+<li>interpretar o beta de uma carteira em relação ao mercado;</li>
+<li>entender como contratos futuros de Ibovespa podem alterar a exposição ao mercado;</li>
+<li>calcular a quantidade de contratos <strong>WIN</strong> necessária para atingir um beta desejado;</li>
+<li>distinguir <strong>beta hedge</strong> de <strong>hedge de mínima variância</strong>;</li>
+<li>compreender por que um hedge com futuros não é, em geral, perfeito.</li>
+</ul>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Important
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>Ideia central</strong></p>
+<p>O CAPM fornece a interpretação econômica do <strong>beta</strong>. O futuro de Ibovespa fornece uma ferramenta para adicionar uma exposição ao mercado com sinal positivo ou negativo e, assim, <strong>alterar a exposição da carteira ao fator mercado</strong>.</p>
+</div>
+</div>
+</section>
+<section id="da-diversificação-ao-capm" class="level1" data-number="2">
+<h1 data-number="2"><span class="header-section-number">2</span> Da diversificação ao CAPM</h1>
+<p>Na teoria de Markowitz, a diversificação permite reduzir o risco específico (também chamado de idiossincrático) dos ativos.</p>
+<p>Quando combinamos ativos de risco e um ativo livre de risco, podemos obter diferentes combinações de risco e retorno. O CAPM leva essa estrutura adiante e relaciona o retorno esperado de um ativo ou carteira ao seu <strong>risco sistemático</strong>.</p>
+<p>A equação do CAPM é:</p>
+<p><span class="math display">\[
+E(R_i)
+=
+R_f+
+\beta_i
+\left[
+E(R_M)-R_f
+\right].
+\]</span></p>
+<p>em que:</p>
+<ul>
+<li><span class="math inline">\(E(R_i)\)</span> é o retorno esperado do ativo ou carteira;</li>
+<li><span class="math inline">\(R_f\)</span> é a taxa livre de risco;</li>
+<li><span class="math inline">\(E(R_M)\)</span> é o retorno esperado da carteira de mercado;</li>
+<li><span class="math inline">\(\beta_i\)</span> mede a exposição do ativo ou carteira ao mercado.</li>
+</ul>
+<p>O prêmio de risco do mercado é:</p>
+<p><span class="math display">\[
+E(R_M)-R_f.
+\]</span></p>
+<p>A ideia que interessa para esta aula é simples:</p>
+<blockquote class="blockquote">
+<p><strong>O CAPM transforma a exposição ao mercado em uma medida: o beta.</strong></p>
+</blockquote>
+<p>Isso permite pensar em uma carteira não apenas pelo seu valor, mas também pela sua <strong>exposição ao fator mercado</strong>.</p>
+</section>
+<section id="o-que-significa-o-beta" class="level1" data-number="3">
+<h1 data-number="3"><span class="header-section-number">3</span> O que significa o beta?</h1>
+<p>O beta mede a sensibilidade do retorno de um ativo ou carteira às variações do mercado.</p>
+<p>Uma representação empírica é:</p>
+<p><span class="math display">\[
+R_{i,t}-R_{f,t}
+=
+\alpha_i+
+\beta_i
+(R_{M,t}-R_{f,t})
++
+\varepsilon_{i,t}.
+\]</span></p>
+<p>O beta pode ser estimado por:</p>
+<p><span class="math display">\[
+\boxed{
+\hat{\beta}_i
+=
+\frac{\operatorname{Cov}(R_i,R_M)}
+{\operatorname{Var}(R_M)}
+}
+\]</span></p>
+<p>Para uma carteira:</p>
+<p><span class="math display">\[
+\boxed{
+\hat{\beta}_P
+=
+\frac{\operatorname{Cov}(R_P,R_M)}
+{\operatorname{Var}(R_M)}
+}
+\]</span></p>
+<section id="interpretação" class="level2" data-number="3.1">
+<h2 data-number="3.1" class="anchored" data-anchor-id="interpretação"><span class="header-section-number">3.1</span> Interpretação</h2>
+<ul>
+<li><span class="math inline">\(\beta_P&gt;1\)</span>: a carteira tende a variar mais que o mercado;</li>
+<li><span class="math inline">\(\beta_P=1\)</span>: exposição aproximadamente igual à do mercado;</li>
+<li><span class="math inline">\(0&lt;\beta_P&lt;1\)</span>: a carteira tende a variar menos que o mercado;</li>
+<li><span class="math inline">\(\beta_P=0\)</span>: ausência de exposição linear ao fator mercado;</li>
+<li><span class="math inline">\(\beta_P&lt;0\)</span>: exposição em sentido contrário ao mercado.</li>
+</ul>
+<p>Por exemplo, se:</p>
+<p><span class="math display">\[
+\beta_P=1{,}30,
+\]</span></p>
+<p>uma variação de <span class="math inline">\(1\%\)</span> no mercado está associada, em média, a uma variação de aproximadamente <span class="math inline">\(1{,}30\%\)</span> no retorno da carteira.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Note
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>Beta não é volatilidade.</strong></p>
+<p>A volatilidade mede a dispersão dos retornos da própria carteira. O beta mede a <strong>sensibilidade ao mercado</strong>.</p>
+</div>
+</div>
+</section>
+</section>
+<section id="o-beta-de-uma-carteira" class="level1" data-number="4">
+<h1 data-number="4"><span class="header-section-number">4</span> O beta de uma carteira</h1>
+<p>Se uma carteira contém vários ativos, seu beta pode ser obtido, sob as condições usuais, como a média ponderada dos betas dos ativos:</p>
+<p><span class="math display">\[
+\boxed{
+\beta_P
+=
+\sum_{i=1}^{n}w_i\beta_i
+}
+\]</span></p>
+<p>em que:</p>
+<ul>
+<li><span class="math inline">\(w_i\)</span> é o peso do ativo <span class="math inline">\(i\)</span> na carteira;</li>
+<li><span class="math inline">\(\beta_i\)</span> é o beta do ativo <span class="math inline">\(i\)</span>.</li>
+</ul>
+<p>Isso ajuda a interpretar uma carteira como uma combinação de exposições ao mercado.</p>
+<p>Por exemplo, uma carteira pode ter:</p>
+<p><span class="math display">\[
+\beta_P=1{,}20.
+\]</span></p>
+<p>Nesse caso, sua exposição ao mercado é aproximadamente 20% maior que a de uma carteira com beta igual a 1.</p>
+</section>
+<section id="risco-sistemático-e-risco-específico" class="level1" data-number="5">
+<h1 data-number="5"><span class="header-section-number">5</span> Risco sistemático e risco específico</h1>
+<p>Uma representação simplificada do retorno da carteira é:</p>
+<p><span class="math display">\[
+R_P
+=
+\alpha_P+
+\beta_PR_M+
+\varepsilon_P.
+\]</span></p>
+<p>Temos dois componentes importantes:</p>
+<p><span class="math display">\[
+\underbrace{\beta_PR_M}_{\text{exposição ao mercado}}
+\qquad+\qquad
+\underbrace{\varepsilon_P}_{\text{componente específico}}.
+\]</span></p>
+<p>O primeiro está relacionado ao <strong>risco sistemático</strong>.</p>
+<p>O segundo representa a parcela do retorno que não é explicada pelo mercado.</p>
+<p>A diversificação ajuda a reduzir o risco específico. Já o beta hedge procura reduzir ou modificar a exposição ao mercado.</p>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Important
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>Diversificação e derivativos cumprem papéis diferentes.</strong></p>
+<p>A diversificação reduz principalmente o risco específico. O uso de futuros pode alterar a exposição ao risco sistemático.</p>
+</div>
+</div>
+</section>
+<section id="estimando-o-beta-na-prática" class="level1" data-number="6">
+<h1 data-number="6"><span class="header-section-number">6</span> Estimando o beta na prática</h1>
+<p>Uma forma prática de estimar o beta de uma carteira é utilizar seus retornos históricos e os retornos do Ibovespa:</p>
+<p><span class="math display">\[
+R_{P,t}
+=
+\alpha_P+
+\beta_PR_{M,t}
++
+\varepsilon_t.
+\]</span></p>
+<p>O coeficiente angular da regressão fornece uma estimativa do beta:</p>
+<p><span class="math display">\[
+\hat{\beta}_P.
+\]</span></p>
+<p>Esse ponto será importante no hedge: <strong>o beta utilizado é uma estimativa histórica e pode mudar ao longo do tempo</strong>.</p>
+</section>
+<section id="futuros-de-ibovespa" class="level1" data-number="7">
+<h1 data-number="7"><span class="header-section-number">7</span> Futuros de Ibovespa</h1>
+<p>A B3 oferece contratos futuros de Ibovespa em diferentes tamanhos. Para esta aula, vamos trabalhar principalmente com o <strong>mini índice (WIN)</strong>.</p>
+<p>No WIN:</p>
+<p><span class="math display">\[
+\boxed{
+R\$0{,}20\text{ por ponto por contrato}
+}
+\]</span></p>
+<p>Se o Ibovespa estiver em <span class="math inline">\(P_F\)</span> pontos, o valor de referência de um contrato WIN é:</p>
+<p><span class="math display">\[
+\boxed{
+V_F=0{,}20P_F
+}
+\]</span></p>
+<p>Por exemplo, se:</p>
+<p><span class="math display">\[
+P_F=120.000,
+\]</span></p>
+<p>então:</p>
+<p><span class="math display">\[
+V_F
+=
+0{,}20\times120.000
+=
+R\$24.000.
+\]</span></p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Note
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Esse é o <strong>valor de referência</strong> do contrato. Não significa que o investidor precise desembolsar R$ 24.000 para abrir a posição. Futuros são negociados com margem e possuem ajuste diário.</p>
+</div>
+</div>
+</section>
+<section id="compra-e-venda-do-futuro" class="level1" data-number="8">
+<h1 data-number="8"><span class="header-section-number">8</span> Compra e venda do futuro</h1>
+<p>A relação básica é:</p>
+<p><strong>Posição comprada:</strong></p>
+<p><span class="math display">\[
+P_F\uparrow
+\quad\Rightarrow\quad
+\text{ganho}
+\]</span></p>
+<p><strong>Posição vendida:</strong></p>
+<p><span class="math display">\[
+P_F\downarrow
+\quad\Rightarrow\quad
+\text{ganho}
+\]</span></p>
+<p>Portanto, uma posição vendida em WIN cria uma exposição negativa ao mercado.</p>
+<p>Isso é útil para uma carteira de ações com beta positivo.</p>
+<p>Se a carteira tem:</p>
+<p><span class="math display">\[
+\beta_P&gt;0,
+\]</span></p>
+<p>podemos vender WIN para reduzir essa exposição.</p>
+</section>
+<section id="a-lógica-do-beta-hedge" class="level1" data-number="9">
+<h1 data-number="9"><span class="header-section-number">9</span> A lógica do beta hedge</h1>
+<p>Considere uma carteira com:</p>
+<ul>
+<li>valor <span class="math inline">\(V_P\)</span>;</li>
+<li>beta <span class="math inline">\(\beta_P\)</span>.</li>
+</ul>
+<p>Uma medida simples da exposição da carteira ao mercado é:</p>
+<p><span class="math display">\[
+\boxed{
+\beta_PV_P
+}
+\]</span></p>
+<p>Por exemplo:</p>
+<p><span class="math display">\[
+V_P=R\$1.000.000
+\]</span></p>
+<p>e:</p>
+<p><span class="math display">\[
+\beta_P=1{,}20.
+\]</span></p>
+<p>Então:</p>
+<p><span class="math display">\[
+\beta_PV_P
+=
+1{,}20\times1.000.000
+=
+R\$1.200.000.
+\]</span></p>
+<p>Interpretamos esse valor como a <strong>exposição da carteira ao fator mercado</strong>, em termos monetários.</p>
+<p>Isso não significa que a carteira vale R$1.200.000. A carteira continua valendo R$1.000.000. Os R$1.200.000 representam uma <strong>exposição equivalente ao mercado</strong>.</p>
+<p>Por exemplo, se o mercado variar 1%, a variação aproximada no valor da carteira será:</p>
+<p><span class="math display">\[
+\Delta V_P
+\approx
+\beta_PV_P\times1\%
+\]</span></p>
+<p>Assim:</p>
+<p><span class="math display">\[
+\Delta V_P
+\approx
+1.200.000\times1\%
+=
+R\$12.000.
+\]</span></p>
+<p>Ou seja, uma variação de 1% no mercado corresponde, aproximadamente, a uma variação de R$12.000 no valor da carteira.</p>
+<p>Para reduzir essa exposição, podemos vender contratos futuros.</p>
+</section>
+<section id="carteira-futuros" class="level1" data-number="10">
+<h1 data-number="10"><span class="header-section-number">10</span> Carteira + futuros</h1>
+<p>A ideia é simples: <strong>a carteira tem uma exposição positiva ao mercado, e a venda de contratos futuros cria uma exposição negativa que pode compensá-la.</strong></p>
+<section id="exposição-da-carteira" class="level2" data-number="10.1">
+<h2 data-number="10.1" class="anchored" data-anchor-id="exposição-da-carteira"><span class="header-section-number">10.1</span> Exposição da carteira</h2>
+<p>A carteira vale <span class="math inline">\(V_P\)</span> e possui beta <span class="math inline">\(\beta_P\)</span>.</p>
+<p>Sua exposição ao mercado, em termos monetários, é:</p>
+<p><span class="math display">\[
+\beta_PV_P
+\]</span></p>
+<hr>
+</section>
+<section id="o-que-acontece-quando-vendemos-win" class="level2" data-number="10.2">
+<h2 data-number="10.2" class="anchored" data-anchor-id="o-que-acontece-quando-vendemos-win"><span class="header-section-number">10.2</span> O que acontece quando vendemos WIN?</h2>
+<p>Suponha que vendemos <span class="math inline">\(N\)</span> contratos.</p>
+<p>Cada contrato WIN possui um valor de referência:</p>
+<p><span class="math display">\[
+V_F=0{,}20P_F
+\]</span></p>
+<p>Portanto, <span class="math inline">\(N\)</span> contratos representam uma exposição de:</p>
+<p><span class="math display">\[
+NV_F
+\]</span></p>
+<p>Mas estamos <strong>vendidos</strong> nos contratos. Por isso, essa exposição entra com sinal negativo:</p>
+<p><span class="math display">\[
+-NV_F
+\]</span></p>
+<p>A lógica econômica é:</p>
+<ul>
+<li>se o mercado <strong>cai</strong>, a carteira tende a perder;</li>
+<li>mas a posição <strong>vendida em futuros tende a ganhar</strong>;</li>
+<li>se o mercado <strong>sobe</strong>, a carteira tende a ganhar;</li>
+<li>mas a posição <strong>vendida em futuros tende a perder</strong>.</li>
+</ul>
+<p>O futuro funciona, portanto, como uma exposição negativa ao mercado.</p>
+<hr>
+</section>
+<section id="exposição-líquida" class="level2" data-number="10.3">
+<h2 data-number="10.3" class="anchored" data-anchor-id="exposição-líquida"><span class="header-section-number">10.3</span> Exposição líquida</h2>
+<p>Antes do hedge, temos:</p>
+<p><span class="math display">\[
+\beta_PV_P
+\]</span></p>
+<p>Depois de vender os futuros, temos:</p>
+<p><span class="math display">\[
+\boxed{
+\beta_PV_P-NV_F
+}
+\]</span></p>
+<p>Essa é a <strong>exposição líquida ao mercado</strong>.</p>
+<p>O objetivo de um hedge perfeito seria fazer essa expressão igual a zero:</p>
+<p><span class="math display">\[
+\beta_PV_P-NV_F=0
+\]</span></p>
+<p>Logo:</p>
+<p><span class="math display">\[
+NV_F=\beta_PV_P
+\]</span></p>
+<p>Ou seja:</p>
+<blockquote class="blockquote">
+<p><strong>O valor de referência total dos contratos vendidos deve compensar a exposição da carteira ao mercado.</strong></p>
+</blockquote>
+<hr>
+</section>
+<section id="de-onde-vem-o-beta-final" class="level2" data-number="10.4">
+<h2 data-number="10.4" class="anchored" data-anchor-id="de-onde-vem-o-beta-final"><span class="header-section-number">10.4</span> De onde vem o beta final?</h2>
+<p>Queremos expressar essa exposição em termos de beta.</p>
+<p>Partimos de:</p>
+<p><span class="math display">\[
+\beta_PV_P-NV_F
+\]</span></p>
+<p>Dividindo tudo pelo valor da carteira <span class="math inline">\(V_P\)</span>:</p>
+<p><span class="math display">\[
+\frac{\beta_PV_P-NV_F}{V_P}
+\]</span></p>
+<p>Distribuindo:</p>
+<p><span class="math display">\[
+\beta_P-\frac{NV_F}{V_P}
+\]</span></p>
+<p>Portanto:</p>
+<p><span class="math display">\[
+\boxed{
+\beta_{\text{final}}
+=
+\beta_P-
+\frac{NV_F}{V_P}
+}
+\]</span></p>
+<p>Essa fórmula mostra exatamente <strong>quanto do beta original permanece depois do hedge</strong>.</p>
+</section>
+<section id="exemplo-1---hedge-parcial" class="level2" data-number="10.5">
+<h2 data-number="10.5" class="anchored" data-anchor-id="exemplo-1---hedge-parcial"><span class="header-section-number">10.5</span> Exemplo 1 - Hedge parcial</h2>
+<p>Suponha:</p>
+<p><span class="math display">\[
+V_P=R\$1.000.000
+\]</span></p>
+<p><span class="math display">\[
+\beta_P=1{,}20
+\]</span></p>
+<p>e venda de futuros equivalente a:</p>
+<p><span class="math display">\[
+NV_F=R\$800.000
+\]</span></p>
+<p>Então:</p>
+<p><span class="math display">\[
+\beta_{\text{final}}
+=
+1{,}20-
+\frac{800.000}{1.000.000}
+\]</span></p>
+<p><span class="math display">\[
+\boxed{
+\beta_{\text{final}}=0{,}40
+}
+\]</span></p>
+<p>Ou seja, o hedge reduziu o beta da carteira de <strong>1,20 para 0,40</strong>.</p>
+<p>A exposição líquida passa a ser:</p>
+<p><span class="math display">\[
+\beta_PV_P-NV_F
+=
+1{,}20\times1.000.000-800.000
+=
+R\$400.000
+\]</span></p>
+<p>Assim, uma variação de 1% no mercado produziria, aproximadamente:</p>
+<p><span class="math display">\[
+400.000\times1\%=R\$4.000
+\]</span></p>
+<p>O hedge, portanto, reduziu a exposição de uma variação aproximada de <strong>R$12.000 para R$4.000</strong> a cada 1% de variação do mercado.</p>
+<hr>
+</section>
+<section id="exemplo-2---hedge-completo" class="level2" data-number="10.6">
+<h2 data-number="10.6" class="anchored" data-anchor-id="exemplo-2---hedge-completo"><span class="header-section-number">10.6</span> Exemplo 2 - Hedge completo</h2>
+<p>Se quisermos <strong>zerar completamente o beta</strong>, precisamos que:</p>
+<p><span class="math display">\[
+NV_F=\beta_PV_P
+\]</span></p>
+<p>Com:</p>
+<p><span class="math display">\[
+V_P=R\$1.000.000
+\]</span></p>
+<p>e:</p>
+<p><span class="math display">\[
+\beta_P=1{,}20
+\]</span></p>
+<p>temos:</p>
+<p><span class="math display">\[
+NV_F
+=
+1{,}20\times1.000.000
+=
+R\$1.200.000
+\]</span></p>
+<p>Portanto, devemos vender contratos cujo valor de referência total seja de <strong>R$1.200.000</strong>.</p>
+<p>Nesse caso:</p>
+<p><span class="math display">\[
+\beta_{\text{final}}
+=
+1{,}20-
+\frac{1.200.000}{1.000.000}
+=
+0
+\]</span></p>
+<p>A exposição líquida será:</p>
+<p><span class="math display">\[
+\beta_PV_P-NV_F
+=
+1.200.000-1.200.000
+=
+0
+\]</span></p>
+<p>Assim, para uma variação de 1% no mercado:</p>
+<p><span class="math display">\[
+0\times1\%=R\$0
+\]</span></p>
+<p><strong>Essa é a lógica central do beta hedge:</strong> determinar quantos contratos vendidos são necessários para reduzir a exposição ao mercado ao nível desejado - eventualmente, até zero.</p>
+</section>
+</section>
+<section id="atingindo-um-beta-alvo" class="level1" data-number="11">
+<h1 data-number="11"><span class="header-section-number">11</span> Atingindo um beta-alvo</h1>
+<p>Suponha que o gestor queira atingir:</p>
+<p><span class="math display">\[
+\beta^*.
+\]</span></p>
+<p>Então:</p>
+<p><span class="math display">\[
+\beta^*
+=
+\beta_P-
+\frac{NV_F}{V_P}.
+\]</span></p>
+<p>Isolando <span class="math inline">\(N\)</span>:</p>
+<p><span class="math display">\[
+\frac{NV_F}{V_P}
+=
+\beta_P-\beta^*
+\]</span></p>
+<p>e:</p>
+<p><span class="math display">\[
+\boxed{
+N
+=
+\frac{V_P}{V_F}
+(\beta_P-\beta^*)
+}
+\]</span></p>
+<p>Como:</p>
+<p><span class="math display">\[
+V_F=0{,}20P_F,
+\]</span></p>
+<p>podemos escrever:</p>
+<p><span class="math display">\[
+\boxed{
+N
+=
+\frac{V_P}{0{,}20P_F}
+(\beta_P-\beta^*)
+}
+\]</span></p>
+<p>A interpretação é direta:</p>
+<p><span class="math display">\[
+\boxed{
+\text{Quantidade de WIN}
+=
+\frac{\text{valor da carteira}}
+{\text{valor de um WIN}}
+\times
+\text{redução desejada do beta}
+}
+\]</span></p>
+</section>
+<section id="neutralizando-o-beta" class="level1" data-number="12">
+<h1 data-number="12"><span class="header-section-number">12</span> Neutralizando o beta</h1>
+<p>Um caso particular é o hedge completo:</p>
+<p><span class="math display">\[
+\beta^*=0.
+\]</span></p>
+<p>Nesse caso:</p>
+<p><span class="math display">\[
+\boxed{
+N
+=
+\frac{V_P\beta_P}{V_F}
+}
+\]</span></p>
+<p>ou:</p>
+<p><span class="math display">\[
+\boxed{
+N
+=
+\frac{V_P\beta_P}
+{0{,}20P_F}
+}
+\]</span></p>
+<p>Se <span class="math inline">\(\beta_P&gt;0\)</span>, o resultado indica uma posição <strong>vendida</strong> em WIN.</p>
+</section>
+<section id="exemplo-neutralização" class="level1" data-number="13">
+<h1 data-number="13"><span class="header-section-number">13</span> Exemplo: neutralização</h1>
+<p>Considere:</p>
+<p><span class="math display">\[
+V_P=R\$1.000.000
+\]</span></p>
+<p>e:</p>
+<p><span class="math display">\[
+\beta_P=1{,}20.
+\]</span></p>
+<p>Suponha:</p>
+<p><span class="math display">\[
+P_F=120.000.
+\]</span></p>
+<section id="valor-de-um-win" class="level2" data-number="13.1">
+<h2 data-number="13.1" class="anchored" data-anchor-id="valor-de-um-win"><span class="header-section-number">13.1</span> Valor de um WIN</h2>
+<p><span class="math display">\[
+V_F
+=
+0{,}20\times120.000
+=
+R\$24.000.
+\]</span></p>
+</section>
+<section id="quantidade" class="level2" data-number="13.2">
+<h2 data-number="13.2" class="anchored" data-anchor-id="quantidade"><span class="header-section-number">13.2</span> Quantidade</h2>
+<p>Para <span class="math inline">\(\beta^*=0\)</span>:</p>
+<p><span class="math display">\[
+N
+=
+\frac{1.000.000}{24.000}
+\times1{,}20
+=
+50.
+\]</span></p>
+<p>Portanto:</p>
+<p><span class="math display">\[
+\boxed{
+50\text{ WIN vendidos}
+}
+\]</span></p>
+</section>
+</section>
+<section id="verificando-o-hedge" class="level1" data-number="14">
+<h1 data-number="14"><span class="header-section-number">14</span> Verificando o hedge</h1>
+<p>A exposição da carteira é:</p>
+<p><span class="math display">\[
+\beta_PV_P
+=
+1{,}20\times1.000.000
+=
+R\$1.200.000.
+\]</span></p>
+<p>A exposição correspondente aos 50 WIN é:</p>
+<p><span class="math display">\[
+50\times24.000
+=
+R\$1.200.000.
+\]</span></p>
+<p>Assim:</p>
+<p><span class="math display">\[
+R\$1.200.000-R\$1.200.000=0.
+\]</span></p>
+<p>O beta da posição combinada é aproximadamente:</p>
+<p><span class="math display">\[
+\boxed{
+\beta_{\text{final}}=0
+}
+\]</span></p>
+</section>
+<section id="intuição-o-que-acontece-quando-o-mercado-cai" class="level1" data-number="15">
+<h1 data-number="15"><span class="header-section-number">15</span> Intuição: o que acontece quando o mercado cai?</h1>
+<p>Suponha que o Ibovespa caia <span class="math inline">\(5\%\)</span>.</p>
+<p>Com:</p>
+<p><span class="math display">\[
+\beta_P=1{,}20,
+\]</span></p>
+<p>a carteira teria, aproximadamente:</p>
+<p><span class="math display">\[
+1{,}20\times(-5\%)
+=
+-6\%.
+\]</span></p>
+<p>Em uma carteira de R$ 1 milhão:</p>
+<p><span class="math display">\[
+\Delta V_P\approx-R\$60.000.
+\]</span></p>
+<p>Os 50 WIN vendidos geram um ganho de aproximadamente:</p>
+<p><span class="math display">\[
++R\$60.000.
+\]</span></p>
+<p>Portanto:</p>
+<p><span class="math display">\[
+\boxed{
+\Delta V_P+\Delta V_F
+\approx0
+}
+\]</span></p>
+<p>O hedge reduz a sensibilidade da carteira à queda do mercado.</p>
+<p>O mesmo raciocínio vale para uma alta: a carteira tende a ganhar, enquanto os futuros vendidos tendem a perder.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Note
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>O objetivo do hedge não é prever a direção do mercado. É <strong>controlar a exposição da carteira ao mercado</strong>.</p>
+</div>
+</div>
+</section>
+<section id="hedge-parcial" class="level1" data-number="16">
+<h1 data-number="16"><span class="header-section-number">16</span> Hedge parcial</h1>
+<p>Nem sempre o objetivo é zerar o beta.</p>
+<p>Suponha:</p>
+<p><span class="math display">\[
+\beta_P=1{,}20
+\]</span></p>
+<p>e o gestor queira:</p>
+<p><span class="math display">\[
+\beta^*=0{,}40.
+\]</span></p>
+<p>A redução desejada é:</p>
+<p><span class="math display">\[
+1{,}20-0{,}40=0{,}80.
+\]</span></p>
+<p>Com:</p>
+<p><span class="math display">\[
+V_P=R\$1.000.000
+\]</span></p>
+<p>e:</p>
+<p><span class="math display">\[
+V_F=R\$24.000,
+\]</span></p>
+<p>temos:</p>
+<p><span class="math display">\[
+N
+=
+\frac{1.000.000}{24.000}
+\times0{,}80
+=
+33{,}33.
+\]</span></p>
+<p>Como os contratos são inteiros, será necessário escolher entre 33 e 34 contratos e depois calcular o beta efetivo.</p>
+</section>
+<section id="aumentando-o-beta" class="level1" data-number="17">
+<h1 data-number="17"><span class="header-section-number">17</span> Aumentando o beta</h1>
+<p>A lógica também funciona no sentido contrário.</p>
+<p>Se:</p>
+<p><span class="math display">\[
+\beta^*&gt;\beta_P,
+\]</span></p>
+<p>então:</p>
+<p><span class="math display">\[
+N&lt;0.
+\]</span></p>
+<p>O sinal negativo indica que a posição deve ser <strong>comprada</strong> em WIN.</p>
+<p>Portanto, os futuros podem ser utilizados para:</p>
+<ul>
+<li>reduzir o beta;</li>
+<li>neutralizar o beta;</li>
+<li>aumentar o beta;</li>
+<li>atingir um beta-alvo.</li>
+</ul>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Important
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>O futuro permite <strong>controlar a exposição ao mercado</strong>.</p>
+</div>
+</div>
+</section>
+<section id="uma-observação-sobre-o-beta-do-futuro" class="level1" data-number="18">
+<h1 data-number="18"><span class="header-section-number">18</span> Uma observação sobre o beta do futuro</h1>
+<p>Nesta aula, estamos usando o futuro de Ibovespa para proteger uma carteira em relação ao próprio mercado representado pelo Ibovespa.</p>
+<p>Por isso, trabalhamos com a aproximação:</p>
+<p><span class="math display">\[
+\beta_F\approx1.
+\]</span></p>
+<p>Uma formulação mais geral seria:</p>
+<p><span class="math display">\[
+\beta^*
+=
+\beta_P
+-
+\beta_F
+\frac{NV_F}{V_P}.
+\]</span></p>
+<p>Se <span class="math inline">\(\beta_F=1\)</span>, recuperamos:</p>
+<p><span class="math display">\[
+\beta^*
+=
+\beta_P
+-
+\frac{NV_F}{V_P}.
+\]</span></p>
+<p>Essa hipótese simplifica a interpretação e é adequada para a introdução ao beta hedge.</p>
+</section>
+<section id="por-que-o-beta-hedge-não-elimina-todo-o-risco" class="level1" data-number="19">
+<h1 data-number="19"><span class="header-section-number">19</span> Por que o beta hedge não elimina todo o risco?</h1>
+<p>Mesmo que:</p>
+<p><span class="math display">\[
+\beta_{\text{final}}=0,
+\]</span></p>
+<p>isso não significa que a carteira esteja livre de risco.</p>
+<p>O beta hedge procura neutralizar principalmente a <strong>exposição ao fator mercado</strong>. Permanecem outros componentes de risco.</p>
+<section id="risco-específico" class="level2" data-number="19.1">
+<h2 data-number="19.1" class="anchored" data-anchor-id="risco-específico"><span class="header-section-number">19.1</span> Risco específico</h2>
+<p>É o risco próprio dos ativos que compõem a carteira.</p>
+<p>Por exemplo, uma ação pode cair devido a uma decisão da empresa, a um resultado ruim ou a um problema específico do setor, enquanto o Ibovespa permanece praticamente estável.</p>
+<p>Esse risco não é eliminado pela venda de contratos futuros de Ibovespa.</p>
+<p>Assim:</p>
+<p><span class="math display">\[
+\boxed{
+\text{hedge do mercado}
+\neq
+\text{hedge do risco específico}
+}
+\]</span></p>
+</section>
+<section id="exposição-a-outros-fatores" class="level2" data-number="19.2">
+<h2 data-number="19.2" class="anchored" data-anchor-id="exposição-a-outros-fatores"><span class="header-section-number">19.2</span> Exposição a outros fatores</h2>
+<p>O CAPM considera essencialmente um único fator: o mercado.</p>
+<p>Na prática, os retornos podem também depender de outros fatores, como:</p>
+<ul>
+<li>juros;</li>
+<li>câmbio;</li>
+<li>commodities;</li>
+<li>fatores setoriais;</li>
+<li>tamanho e estilo das empresas.</li>
+</ul>
+<p>Uma posição vendida em WIN procura proteger principalmente contra movimentos do mercado acionário representado pelo Ibovespa.</p>
+</section>
+<section id="erro-na-estimativa-do-beta" class="level2" data-number="19.3">
+<h2 data-number="19.3" class="anchored" data-anchor-id="erro-na-estimativa-do-beta"><span class="header-section-number">19.3</span> Erro na estimativa do beta</h2>
+<p>O beta utilizado no hedge é normalmente estimado a partir de dados históricos:</p>
+<p><span class="math display">\[
+\hat{\beta}_P.
+\]</span></p>
+<p>Mas o beta verdadeiro da carteira pode ser diferente:</p>
+<p><span class="math display">\[
+\hat{\beta}_P\neq\beta_P.
+\]</span></p>
+<p>Por exemplo, suponha que o gestor estime:</p>
+<p><span class="math display">\[
+\hat{\beta}_P=1{,}20,
+\]</span></p>
+<p>mas o verdadeiro beta seja:</p>
+<p><span class="math display">\[
+\beta_P=1{,}35.
+\]</span></p>
+<p>O hedge será calculado para uma exposição menor do que a exposição efetiva da carteira.</p>
+<p>Portanto, permanecerá uma exposição residual ao mercado.</p>
+</section>
+<section id="mudança-no-beta-da-carteira" class="level2" data-number="19.4">
+<h2 data-number="19.4" class="anchored" data-anchor-id="mudança-no-beta-da-carteira"><span class="header-section-number">19.4</span> Mudança no beta da carteira</h2>
+<p>O beta da carteira pode mudar ao longo do tempo.</p>
+<p>Por exemplo, se o gestor alterar significativamente a composição da carteira, o beta também pode mudar.</p>
+<p>Assim, uma quantidade de WIN que inicialmente produzia:</p>
+<p><span class="math display">\[
+\beta_{\text{final}}\approx0
+\]</span></p>
+<p>pode deixar de neutralizar a carteira depois de uma mudança importante em sua composição.</p>
+</section>
+<section id="diferença-entre-a-carteira-e-o-ibovespa" class="level2" data-number="19.5">
+<h2 data-number="19.5" class="anchored" data-anchor-id="diferença-entre-a-carteira-e-o-ibovespa"><span class="header-section-number">19.5</span> Diferença entre a carteira e o Ibovespa</h2>
+<p>Uma carteira pode ter:</p>
+<p><span class="math display">\[
+\beta_P\approx1,
+\]</span></p>
+<p>mas isso não significa que ela replique o Ibovespa.</p>
+<p>A carteira pode ter empresas, setores e pesos diferentes do índice.</p>
+<p>Por isso, mesmo que o Ibovespa caia, a carteira pode cair mais ou menos que o índice.</p>
+<p>Essa diferença também reduz a efetividade do hedge.</p>
+</section>
+</section>
+<section id="risco-de-basis" class="level1" data-number="20">
+<h1 data-number="20"><span class="header-section-number">20</span> Risco de basis</h1>
+<p>O <strong>risco de basis</strong> surge porque o preço do instrumento utilizado no hedge e o preço do ativo que queremos proteger <strong>não precisam variar exatamente da mesma forma</strong>.</p>
+<p>No nosso caso, estamos utilizando o WIN para proteger uma carteira de ações.</p>
+<p>Podemos pensar na relação:</p>
+<p><span class="math display">\[
+\text{carteira}
+\longleftrightarrow
+\text{Ibovespa à vista}
+\longleftrightarrow
+\text{WIN}.
+\]</span></p>
+<p>O WIN está fortemente relacionado ao Ibovespa, mas:</p>
+<p><span class="math display">\[
+\boxed{
+\Delta F\neq\Delta S
+}
+\]</span></p>
+<p>em geral.</p>
+<p>Podemos definir o basis, por exemplo, como:</p>
+<p><span class="math display">\[
+B_t=S_t-F_t,
+\]</span></p>
+<p>em que:</p>
+<ul>
+<li><span class="math inline">\(S_t\)</span> é o nível do Ibovespa à vista;</li>
+<li><span class="math inline">\(F_t\)</span> é o preço do futuro.</li>
+</ul>
+<p>Se essa diferença se altera durante o hedge, o resultado obtido com o futuro pode não compensar exatamente a variação do ativo protegido.</p>
+<section id="exemplo" class="level2" data-number="20.1">
+<h2 data-number="20.1" class="anchored" data-anchor-id="exemplo"><span class="header-section-number">20.1</span> Exemplo</h2>
+<p>Suponha inicialmente:</p>
+<p><span class="math display">\[
+S_0=120.000
+\]</span></p>
+<p>e:</p>
+<p><span class="math display">\[
+F_0=121.000.
+\]</span></p>
+<p>O investidor vende o futuro.</p>
+<p>Depois:</p>
+<p><span class="math display">\[
+S_1=114.000
+\]</span></p>
+<p>e:</p>
+<p><span class="math display">\[
+F_1=114.500.
+\]</span></p>
+<p>O Ibovespa caiu:</p>
+<p><span class="math display">\[
+120.000-114.000
+=
+6.000\text{ pontos}.
+\]</span></p>
+<p>O futuro caiu:</p>
+<p><span class="math display">\[
+121.000-114.500
+=
+6.500\text{ pontos}.
+\]</span></p>
+<p>Como o investidor está vendido no futuro, ele obtém ganho com a queda.</p>
+<p>Entretanto:</p>
+<p><span class="math display">\[
+\Delta F\neq\Delta S.
+\]</span></p>
+<p>Portanto, o ganho no futuro não precisa compensar exatamente a perda da carteira.</p>
+<p>Essa diferença é uma fonte de <strong>risco de basis</strong>.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Note
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>No caso do WIN, não devemos imaginar que o risco de basis seja normalmente enorme. O futuro de Ibovespa é justamente um instrumento fortemente relacionado ao mercado que queremos proteger.</p>
+<p>O ponto é que a relação não é perfeita. Em condições normais, a diferença pode ser relativamente pequena, mas ela pode gerar um resultado residual no hedge.</p>
+</div>
+</div>
+</section>
+</section>
+<section id="resumo" class="level1" data-number="21">
+<h1 data-number="21"><span class="header-section-number">21</span> Resumo</h1>
+<p>Mesmo com:</p>
+<p><span class="math display">\[
+\beta_{\text{final}}=0,
+\]</span></p>
+<p>podem permanecer:</p>
+<ul>
+<li><strong>risco específico</strong> dos ativos;</li>
+<li><strong>exposição a outros fatores</strong>;</li>
+<li><strong>erro na estimativa do beta</strong>;</li>
+<li><strong>mudanças no beta da carteira</strong>;</li>
+<li><strong>diferenças entre a carteira e o Ibovespa</strong>;</li>
+<li><strong>risco de basis</strong>;</li>
+<li><strong>efeito do arredondamento da quantidade de contratos</strong>.</li>
+</ul>
+<p>Portanto:</p>
+<p><span class="math display">\[
+\boxed{
+\text{Beta hedge}
+\neq
+\text{eliminação do risco}
+}
+\]</span></p>
+<p>e sim:</p>
+<p><span class="math display">\[
+\boxed{
+\text{Beta hedge}
+=
+\text{redução da exposição ao fator mercado}
+}
+\]</span></p>
+<p>Essa distinção será importante para entender o próximo conceito: o <strong>hedge de mínima variância</strong>.</p>
+</section>
+<section id="ajuste-diário" class="level1" data-number="22">
+<h1 data-number="22"><span class="header-section-number">22</span> Ajuste diário</h1>
+<p>O resultado financeiro do futuro é realizado por meio do <strong>ajuste diário</strong>.</p>
+<p>Para uma posição vendida em WIN, uma representação simplificada do ajuste entre dois dias é:</p>
+<p><span class="math display">\[
+AD_t
+=
+(PA_{t-1}-PA_t)
+\times0{,}20
+\times N.
+\]</span></p>
+<p>em que:</p>
+<ul>
+<li><span class="math inline">\(PA_t\)</span> é o <strong>preço de ajuste do contrato no dia <span class="math inline">\(t\)</span></strong>;</li>
+<li><span class="math inline">\(PA_{t-1}\)</span> é o <strong>preço de ajuste do contrato no dia anterior</strong>;</li>
+<li><span class="math inline">\(N\)</span> é o número de contratos;</li>
+<li>0,20 é o valor financeiro de cada ponto do WIN.</li>
+</ul>
+<p>Se:</p>
+<p><span class="math display">\[
+PA_t&lt;PA_{t-1},
+\]</span></p>
+<p>o preço do futuro caiu e o <strong>vendedor obtém ganho</strong>.</p>
+<p>Se:</p>
+<p><span class="math display">\[
+PA_t&gt;PA_{t-1},
+\]</span></p>
+<p>o preço do futuro subiu e o <strong>vendedor obtém perda</strong>.</p>
+<section id="exemplo-1" class="level2" data-number="22.1">
+<h2 data-number="22.1" class="anchored" data-anchor-id="exemplo-1"><span class="header-section-number">22.1</span> Exemplo</h2>
+<p>Considere uma posição de <strong>50 WIN vendidos</strong>.</p>
+<p>No dia anterior:</p>
+<p><span class="math display">\[
+PA_{t-1}=120.000
+\]</span></p>
+<p>No dia atual:</p>
+<p><span class="math display">\[
+PA_t=118.000.
+\]</span></p>
+<p>Como o preço caiu, a posição vendida apresenta ganho:</p>
+<p><span class="math display">\[
+AD_t
+=
+(120.000-118.000)
+\times0{,}20
+\times50
+=
+R\$20.000.
+\]</span></p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Note
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>O ajuste diário é parte fundamental da operação. O ganho ou a perda não fica simplesmente acumulado até o vencimento: a posição é ajustada financeiramente ao longo do tempo.</p>
+</div>
+</div>
+</section>
+</section>
+<section id="beta-hedge-versus-hedge-de-mínima-variância" class="level1" data-number="23">
+<h1 data-number="23"><span class="header-section-number">23</span> Beta hedge versus hedge de mínima variância</h1>
+<p>Os dois conceitos estão relacionados, mas respondem a perguntas diferentes.</p>
+<section id="beta-hedge" class="level2" data-number="23.1">
+<h2 data-number="23.1" class="anchored" data-anchor-id="beta-hedge"><span class="header-section-number">23.1</span> Beta hedge</h2>
+<p>No beta hedge, queremos atingir determinado nível de exposição ao mercado:</p>
+<p><span class="math display">\[
+\boxed{
+\beta_{\text{final}}=\beta^*
+}
+\]</span></p>
+<p>A pergunta é:</p>
+<blockquote class="blockquote">
+<p><strong>Quantos contratos devo negociar para atingir determinado beta?</strong></p>
+</blockquote>
+</section>
+<section id="hedge-de-mínima-variância" class="level2" data-number="23.2">
+<h2 data-number="23.2" class="anchored" data-anchor-id="hedge-de-mínima-variância"><span class="header-section-number">23.2</span> Hedge de mínima variância</h2>
+<p>O hedge de mínima variância parte de uma pergunta diferente daquela do <strong>beta hedge</strong>.</p>
+<p>No beta hedge, queremos escolher a posição em futuros para atingir um <strong>beta-alvo</strong>.</p>
+<p>No hedge de mínima variância, queremos escolher a <strong>intensidade do hedge</strong> que torna o retorno da posição protegida o menos volátil possível.</p>
+<p>Considere:</p>
+<ul>
+<li><span class="math inline">\(R_P\)</span>: retorno da posição que queremos proteger;</li>
+<li><span class="math inline">\(R_F\)</span>: retorno do futuro;</li>
+<li><span class="math inline">\(h\)</span>: <strong>razão de hedge</strong>, isto é, a proporção da exposição da posição protegida que será coberta pelo futuro.</li>
+</ul>
+<p>Para uma posição vendida em futuros, podemos representar o retorno protegido por:</p>
+<p><span class="math display">\[
+R_H=R_P-hR_F.
+\]</span></p>
+<p>Aqui, <span class="math inline">\(h\)</span> <strong>não é o número de contratos</strong>. É uma proporção. O número de contratos será calculado posteriormente, levando em conta o tamanho da posição e o valor de referência de cada contrato.</p>
+<p>Queremos escolher <span class="math inline">\(h\)</span> de forma que a variância de <span class="math inline">\(R_H\)</span> seja a menor possível:</p>
+<p><span class="math display">\[
+\boxed{
+\min_h
+\operatorname{Var}(R_P-hR_F)
+}
+\]</span></p>
+<section id="de-onde-vem-a-razão-de-hedge-ótima" class="level3" data-number="23.2.1">
+<h3 data-number="23.2.1" class="anchored" data-anchor-id="de-onde-vem-a-razão-de-hedge-ótima"><span class="header-section-number">23.2.1</span> De onde vem a razão de hedge ótima?</h3>
+<p>Expandindo a variância:</p>
+<p><span class="math display">\[
+\operatorname{Var}(R_P-hR_F)
+=
+\operatorname{Var}(R_P)
++h^2\operatorname{Var}(R_F)
+-2h\operatorname{Cov}(R_P,R_F).
+\]</span></p>
+<p>O primeiro termo,</p>
+<p><span class="math display">\[
+\operatorname{Var}(R_P),
+\]</span></p>
+<p>não depende de <span class="math inline">\(h\)</span>.</p>
+<p>Os outros termos mostram o efeito da posição em futuros sobre o risco da carteira.</p>
+<p>Derivando em relação a <span class="math inline">\(h\)</span>:</p>
+<p><span class="math display">\[
+\frac{\partial}{\partial h}
+\operatorname{Var}(R_P-hR_F)
+=
+2h\operatorname{Var}(R_F)
+-2\operatorname{Cov}(R_P,R_F).
+\]</span></p>
+<p>No ponto de mínimo:</p>
+<p><span class="math display">\[
+2h\operatorname{Var}(R_F)
+-2\operatorname{Cov}(R_P,R_F)=0.
+\]</span></p>
+<p>Logo:</p>
+<p><span class="math display">\[
+\boxed{
+h^*
+=
+\frac{\operatorname{Cov}(R_P,R_F)}
+{\operatorname{Var}(R_F)}
+}
+\]</span></p>
+</section>
+<section id="como-interpretar-h" class="level3" data-number="23.2.2">
+<h3 data-number="23.2.2" class="anchored" data-anchor-id="como-interpretar-h"><span class="header-section-number">23.2.2</span> Como interpretar <span class="math inline">\(h^*\)</span>?</h3>
+<p>A razão de hedge ótima <span class="math inline">\(h^*\)</span> depende da relação estatística entre os retornos da posição protegida e do futuro:</p>
+<ol type="1">
+<li><p><strong>Covariância</strong> entre os retornos:</p>
+<p><span class="math display">\[\operatorname{Cov}(R_P,R_F)\]</span></p>
+<p>mede como os dois retornos tendem a variar conjuntamente.</p></li>
+<li><p><strong>Variância do futuro</strong>:</p>
+<p><span class="math display">\[\operatorname{Var}(R_F)\]</span></p>
+<p>mede a variabilidade do retorno do instrumento utilizado no hedge.</p></li>
+</ol>
+<p>Assim, <span class="math inline">\(h^*\)</span> indica <strong>qual proporção da exposição da posição protegida deve ser coberta pelo futuro para minimizar a variância do retorno protegido</strong>.</p>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Important
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Não confunda as três grandezas:</p>
+<ul>
+<li><strong><span class="math inline">\(\beta\)</span></strong> = exposição da carteira ao fator mercado;</li>
+<li><strong><span class="math inline">\(h^*\)</span></strong> = razão ótima de hedge de mínima variância;</li>
+<li><strong><span class="math inline">\(N^*\)</span></strong> = número teórico de contratos futuros.</li>
+</ul>
+</div>
+</div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Note
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Quando o futuro utilizado representa o próprio mercado em relação ao qual o beta é calculado, temos, sob essa especificação:</p>
+<p><span class="math display">\[
+h^*
+=
+\frac{\operatorname{Cov}(R_P,R_F)}
+{\operatorname{Var}(R_F)}
+\approx
+\beta_P.
+\]</span></p>
+<p>Isso explica por que <span class="math inline">\(h^*\)</span> pode coincidir numericamente com o beta em um hedge com futuro de índice. Conceitualmente, porém, <strong>beta e hedge ratio respondem a perguntas diferentes</strong>.</p>
+</div>
+</div>
+<p>O hedge de mínima variância não procura necessariamente eliminar todo o risco. Ele procura encontrar a <strong>combinação que produz a menor variância possível</strong>.</p>
+</section>
+</section>
+<section id="do-hedge-ratio-para-o-número-de-contratos" class="level2" data-number="23.3">
+<h2 data-number="23.3" class="anchored" data-anchor-id="do-hedge-ratio-para-o-número-de-contratos"><span class="header-section-number">23.3</span> Do hedge ratio para o número de contratos</h2>
+<p>Agora transformamos a proporção <span class="math inline">\(h^*\)</span> em uma quantidade de contratos.</p>
+<p>Se:</p>
+<ul>
+<li><span class="math inline">\(Q_A\)</span> = valor da posição a ser protegida;</li>
+<li><span class="math inline">\(Q_F\)</span> = valor de referência de um contrato futuro;</li>
+</ul>
+<p>então:</p>
+<p><span class="math display">\[
+\boxed{
+N^*
+=
+h^*
+\frac{Q_A}{Q_F}
+}
+\]</span></p>
+<p>Ou seja, primeiro calculamos <strong>a proporção ótima de exposição ao futuro</strong> e depois convertemos essa proporção em <strong>número de contratos</strong>.</p>
+</section>
+<section id="beta-hedge-hedge-de-mínima-variância" class="level2" data-number="23.4">
+<h2 data-number="23.4" class="anchored" data-anchor-id="beta-hedge-hedge-de-mínima-variância"><span class="header-section-number">23.4</span> Beta hedge × hedge de mínima variância</h2>
+<p>As duas abordagens estão relacionadas, mas respondem a perguntas diferentes:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Estratégia</th>
+<th>Pergunta principal</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Beta hedge</strong></td>
+<td>Quantos futuros preciso para atingir determinado beta?</td>
+</tr>
+<tr class="even">
+<td><strong>Hedge de mínima variância</strong></td>
+<td>Quantos futuros minimizam a variância do retorno protegido?</td>
+</tr>
+</tbody>
+</table>
+<p>No beta hedge, o foco está na <strong>exposição ao fator de mercado</strong>.</p>
+<p>No hedge de mínima variância, o foco está diretamente na <strong>redução da variância</strong>.</p>
+</section>
+<section id="exemplo-hedge-de-mínima-variância" class="level2" data-number="23.5">
+<h2 data-number="23.5" class="anchored" data-anchor-id="exemplo-hedge-de-mínima-variância"><span class="header-section-number">23.5</span> Exemplo: hedge de mínima variância</h2>
+<p>Considere uma carteira de ações no valor de:</p>
+<p><span class="math display">\[
+Q_A=R\$1.000.000.
+\]</span></p>
+<p>Queremos proteger essa carteira utilizando contratos futuros.</p>
+<p>A partir de dados históricos, estimamos:</p>
+<p><span class="math display">\[
+\operatorname{Cov}(R_P,R_F)=0{,}00018
+\]</span></p>
+<p>e:</p>
+<p><span class="math display">\[
+\operatorname{Var}(R_F)=0{,}00025.
+\]</span></p>
+<section id="passo-1---calcular-a-razão-de-hedge" class="level3" data-number="23.5.1">
+<h3 data-number="23.5.1" class="anchored" data-anchor-id="passo-1---calcular-a-razão-de-hedge"><span class="header-section-number">23.5.1</span> Passo 1 - calcular a razão de hedge</h3>
+<p>A razão de hedge de mínima variância é:</p>
+<p><span class="math display">\[
+h^*
+=
+\frac{\operatorname{Cov}(R_P,R_F)}
+{\operatorname{Var}(R_F)}
+\]</span></p>
+<p>Logo:</p>
+<p><span class="math display">\[
+h^*
+=
+\frac{0{,}00018}{0{,}00025}
+=
+0{,}72.
+\]</span></p>
+<p>Portanto:</p>
+<p><span class="math display">\[
+\boxed{h^*=0{,}72}
+\]</span></p>
+<p>Isso significa que a exposição financeira ao futuro deve corresponder a <strong>72% do valor da posição protegida</strong>.</p>
+<p>Neste exemplo, a posição protegida vale R$ 1.000.000. Portanto, a exposição ótima ao futuro é:</p>
+<p><span class="math display">\[
+0{,}72\times1.000.000
+=
+R\$720.000.
+\]</span></p>
+</section>
+<section id="passo-2---transformar-a-exposição-em-contratos" class="level3" data-number="23.5.2">
+<h3 data-number="23.5.2" class="anchored" data-anchor-id="passo-2---transformar-a-exposição-em-contratos"><span class="header-section-number">23.5.2</span> Passo 2 - transformar a exposição em contratos</h3>
+<p>Suponha agora que cada contrato futuro represente:</p>
+<p><span class="math display">\[
+Q_F=R\$50.000.
+\]</span></p>
+<p>Então:</p>
+<p><span class="math display">\[
+N^*
+=
+h^*
+\frac{Q_A}{Q_F}
+\]</span></p>
+<p>e:</p>
+<p><span class="math display">\[
+N^*
+=
+0{,}72
+\times
+\frac{1.000.000}{50.000}
+=
+14{,}4.
+\]</span></p>
+<p>Portanto:</p>
+<p><span class="math display">\[
+\boxed{N^*=14{,}4}
+\]</span></p>
+<p>é o <strong>número teórico de contratos</strong>.</p>
+<p>Como os contratos são indivisíveis, precisamos escolher um número inteiro.</p>
+</section>
+<section id="por-que-144-corresponde-a-72-de-um-hedge-de-100" class="level3" data-number="23.5.3">
+<h3 data-number="23.5.3" class="anchored" data-anchor-id="por-que-144-corresponde-a-72-de-um-hedge-de-100"><span class="header-section-number">23.5.3</span> Por que 14,4 corresponde a 72% de um hedge de 100%?</h3>
+<p>Um hedge de 100% do valor financeiro da posição exigiria:</p>
+<p><span class="math display">\[
+N_{100\%}
+=
+\frac{Q_A}{Q_F}
+=
+\frac{1.000.000}{50.000}
+=
+20
+\]</span></p>
+<p>contratos.</p>
+<p>Aplicando a razão de hedge ótima:</p>
+<p><span class="math display">\[
+N^*
+=
+h^*N_{100\%}
+=
+0{,}72\times20
+=
+14{,}4.
+\]</span></p>
+<p>Portanto, dizer que a quantidade ótima corresponde a <strong>72% da quantidade de um hedge de 100%</strong> significa apenas que:</p>
+<blockquote class="blockquote">
+<p>a exposição ao futuro escolhida pelo critério de mínima variância é 72% da exposição que corresponderia a cobrir 100% do valor financeiro da posição.</p>
+</blockquote>
+<p><strong>Isso não significa que o hedge elimina 72% do risco.</strong> O objetivo de <span class="math inline">\(h^*\)</span> é minimizar a variância do retorno protegido.</p>
+</section>
+<section id="interpretação-1" class="level3" data-number="23.5.4">
+<h3 data-number="23.5.4" class="anchored" data-anchor-id="interpretação-1"><span class="header-section-number">23.5.4</span> Interpretação</h3>
+<p>O resultado depende da relação histórica entre os retornos da carteira e do futuro. Se eles não se movimentarem perfeitamente juntos, um hedge financeiro de 100% pode não ser a quantidade que minimiza a variância.</p>
+<p>Neste exemplo:</p>
+<p><span class="math display">\[
+\boxed{
+h^*=0{,}72
+\quad\Rightarrow\quad
+N^*=14{,}4
+}
+\]</span></p>
+<p>Assim, o primeiro número é a <strong>razão de hedge</strong> e o segundo é o <strong>número teórico de contratos</strong>.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Note
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>A sequência é:</p>
+<p><span class="math display">\[
+\boxed{
+\text{retornos}
+\rightarrow
+h^*
+\rightarrow
+\text{exposição ótima ao futuro}
+\rightarrow
+N^*
+}
+\]</span></p>
+</div>
+</div>
+</section>
+</section>
+</section>
+<section id="diversificação-capm-e-derivativos" class="level1" data-number="24">
+<h1 data-number="24"><span class="header-section-number">24</span> Diversificação, CAPM e derivativos</h1>
+<p>Podemos reunir toda a lógica:</p>
+<p><span class="math display">\[
+\boxed{
+\text{Diversificação}
+\rightarrow
+\text{redução do risco específico}
+}
+\]</span></p>
+<p><span class="math display">\[
+\boxed{
+\text{CAPM}
+\rightarrow
+\beta
+\rightarrow
+\text{risco sistemático}
+}
+\]</span></p>
+<p><span class="math display">\[
+\boxed{
+\text{Futuro de Ibovespa}
+\rightarrow
+\text{alteração da exposição ao mercado}
+}
+\]</span></p>
+<p><span class="math display">\[
+\boxed{
+\text{Beta hedge}
+\rightarrow
+\beta_P\longrightarrow\beta^*
+}
+\]</span></p>
+<p><span class="math display">\[
+\boxed{
+\text{Mínima variância}
+\rightarrow
+\min\operatorname{Var}(R_H)
+}
+\]</span></p>
+<p>Essa sequência conecta a teoria de portfólio ao uso de derivativos.</p>
+</section>
+<section id="exemplo-integrado" class="level1" data-number="25">
+<h1 data-number="25"><span class="header-section-number">25</span> Exemplo integrado</h1>
+<p>Considere:</p>
+<p><span class="math display">\[
+V_P=R\$2.000.000
+\]</span></p>
+<p>com:</p>
+<p><span class="math display">\[
+\beta_P=1{,}30.
+\]</span></p>
+<p>O Ibovespa futuro está em:</p>
+<p><span class="math display">\[
+P_F=130.000.
+\]</span></p>
+<p>O gestor deseja:</p>
+<p><span class="math display">\[
+\beta^*=0{,}40.
+\]</span></p>
+<section id="passo-1---valor-de-um-win" class="level2" data-number="25.1">
+<h2 data-number="25.1" class="anchored" data-anchor-id="passo-1---valor-de-um-win"><span class="header-section-number">25.1</span> Passo 1 - valor de um WIN</h2>
+<p><span class="math display">\[
+V_F
+=
+0{,}20\times130.000
+=
+R\$26.000.
+\]</span></p>
+</section>
+<section id="passo-2---redução-desejada-do-beta" class="level2" data-number="25.2">
+<h2 data-number="25.2" class="anchored" data-anchor-id="passo-2---redução-desejada-do-beta"><span class="header-section-number">25.2</span> Passo 2 - redução desejada do beta</h2>
+<p><span class="math display">\[
+1{,}30-0{,}40
+=
+0{,}90.
+\]</span></p>
+</section>
+<section id="passo-3---quantidade-de-contratos" class="level2" data-number="25.3">
+<h2 data-number="25.3" class="anchored" data-anchor-id="passo-3---quantidade-de-contratos"><span class="header-section-number">25.3</span> Passo 3 - quantidade de contratos</h2>
+<p><span class="math display">\[
+N
+=
+\frac{2.000.000}{26.000}
+\times0{,}90
+\approx69{,}23.
+\]</span></p>
+<p>Portanto, a posição teórica é:</p>
+<p><span class="math display">\[
+N\approx69{,}23.
+\]</span></p>
+<p>Na prática:</p>
+<p><span class="math display">\[
+\boxed{
+69\text{ WIN vendidos}
+}
+\]</span></p>
+</section>
+<section id="passo-4---beta-efetivo" class="level2" data-number="25.4">
+<h2 data-number="25.4" class="anchored" data-anchor-id="passo-4---beta-efetivo"><span class="header-section-number">25.4</span> Passo 4 - beta efetivo</h2>
+<p>Com 69 contratos:</p>
+<p><span class="math display">\[
+\beta_{\text{final}}
+=
+1{,}30-
+\frac{69\times26.000}{2.000.000}.
+\]</span></p>
+<p>Logo:</p>
+<p><span class="math display">\[
+\boxed{
+\beta_{\text{final}}\approx0{,}403
+}
+\]</span></p>
+<p>O beta ficou muito próximo do objetivo de 0,40.</p>
+</section>
+</section>
+<section id="exercício-em-excel" class="level1" data-number="26">
+<h1 data-number="26"><span class="header-section-number">26</span> Exercício em Excel</h1>
+<p>Considere uma carteira com:</p>
+<ul>
+<li>valor: R$ 1.500.000;</li>
+<li>beta: 1,10;</li>
+<li>Ibovespa futuro: 125.000 pontos;</li>
+<li>beta-alvo: 0,25.</li>
+</ul>
+<section id="perguntas" class="level2" data-number="26.1">
+<h2 data-number="26.1" class="anchored" data-anchor-id="perguntas"><span class="header-section-number">26.1</span> Perguntas</h2>
+<ol type="1">
+<li>Qual é o valor de referência de um contrato WIN?</li>
+<li>Qual é a quantidade teórica de contratos?</li>
+<li>O investidor deve comprar ou vender WIN?</li>
+<li>Quantos contratos inteiros devem ser utilizados?</li>
+<li>Qual será o beta efetivo após o arredondamento?</li>
+<li>O que acontece se for utilizado um contrato a mais?</li>
+<li>E um contrato a menos?</li>
+</ol>
+</section>
+<section id="fórmulas" class="level2" data-number="26.2">
+<h2 data-number="26.2" class="anchored" data-anchor-id="fórmulas"><span class="header-section-number">26.2</span> Fórmulas</h2>
+<p>Valor do WIN:</p>
+<p><span class="math display">\[
+\boxed{
+V_F=0{,}20P_F
+}
+\]</span></p>
+<p>Quantidade:</p>
+<p><span class="math display">\[
+\boxed{
+N=
+\frac{V_P}{V_F}
+(\beta_P-\beta^*)
+}
+\]</span></p>
+<p>Beta efetivo:</p>
+<p><span class="math display">\[
+\boxed{
+\beta_{\text{final}}
+=
+\beta_P-
+\frac{NV_F}{V_P}
+}
+\]</span></p>
+</section>
+</section>
+<section id="exercício-conceitual" class="level1" data-number="27">
+<h1 data-number="27"><span class="header-section-number">27</span> Exercício conceitual</h1>
+<p>Uma carteira possui:</p>
+<p><span class="math display">\[
+\beta_P=1{,}40.
+\]</span></p>
+<p>O gestor vende contratos futuros de Ibovespa.</p>
+<p><strong>Pergunta:</strong> o que acontece com o beta da posição combinada?</p>
+<p>Se a quantidade vendida for suficiente para neutralizar a exposição:</p>
+<p><span class="math display">\[
+\beta_{\text{final}}=0.
+\]</span></p>
+<p>Se o hedge for parcial:</p>
+<p><span class="math display">\[
+0&lt;\beta_{\text{final}}&lt;1{,}40.
+\]</span></p>
+<p>Se a posição vendida for excessiva:</p>
+<p><span class="math display">\[
+\beta_{\text{final}}&lt;0.
+\]</span></p>
+<p>Nesse último caso, a posição combinada passou de uma exposição positiva para uma exposição líquida negativa ao mercado.</p>
+</section>
+<section id="fechamento" class="level1" data-number="28">
+<h1 data-number="28"><span class="header-section-number">28</span> Fechamento</h1>
+<p>A lógica da aula pode ser resumida em:</p>
+<p><span class="math display">\[
+\boxed{
+\text{Markowitz}
+\rightarrow
+\text{CAPM}
+\rightarrow
+\beta
+\rightarrow
+\text{exposição ao mercado}
+\rightarrow
+\text{WIN}
+\rightarrow
+\beta^*
+}
+\]</span></p>
+<p>O CAPM fornece a interpretação econômica do beta.</p>
+<p>O futuro de Ibovespa permite adicionar uma exposição positiva ou negativa ao mercado.</p>
+<p>Com isso, podemos:</p>
+<ul>
+<li>reduzir a exposição ao mercado;</li>
+<li>neutralizar o beta;</li>
+<li>aumentar a exposição ao mercado;</li>
+<li>atingir um beta-alvo.</li>
+</ul>
+<p>A fórmula central é:</p>
+<p><span class="math display">\[
+\boxed{
+N=
+\frac{V_P}{0{,}20P_F}
+(\beta_P-\beta^*)
+}
+\]</span></p>
+<p>Quando o objetivo deixa de ser atingir um beta específico e passa a ser <strong>minimizar a variância do retorno protegido</strong>, entramos no hedge de mínima variância. Primeiro obtemos a razão ótima <span class="math inline">\(h^*\)</span>; depois a transformamos em número de contratos:</p>
+<p><span class="math display">\[
+\boxed{
+N^*
+=
+h^*
+\frac{Q_A}{Q_F}
+}
+\]</span></p>
+<p>com:</p>
+<p><span class="math display">\[
+\boxed{
+h^*
+=
+\frac{\operatorname{Cov}(R_P,R_F)}
+{\operatorname{Var}(R_F)}
+}
+\]</span></p>
+<p>Assim, a passagem para a próxima etapa é natural:</p>
+<p><span class="math display">\[
+\boxed{
+\text{Beta hedge}
+\rightarrow
+\text{Hedge de mínima variância}
+}
+\]</span></p>
+</section>
+
+</main>
+<!-- /main column -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

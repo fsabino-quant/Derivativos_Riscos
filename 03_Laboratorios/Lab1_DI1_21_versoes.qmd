@@ -1,0 +1,55 @@
+# Lab 1 - Hedge de DI1
+
+## Estrutura
+
+Todos os alunos receberam o mesmo problema econômico e o mesmo conjunto de tarefas. O que muda é a **data inicial** e o **valor da dívida**. Cada aluno deve buscar os dados de mercado do contrato indicado para a sua versão.
+
+O objetivo é evitar que todos trabalhem exatamente com os mesmos PUs e ajustes, sem transformar o laboratório em 21 exercícios completamente diferentes.
+
+## Versões
+
+| Aluno | Data inicial | Contrato | Vencimento | Dívida |
+|---|---:|---|---:|---:|
+| ADRIANO MENEGHETTI TONIOLO | 02/10/2020 | DI1F21 | 04/01/2021 | R$ 4.600.000 |
+| ALAN DE VARGAS ABRAHAO | 05/10/2020 | DI1F21 | 04/01/2021 | R$ 4.800.000 |
+| BERNARDO FERNANDES CHEVARRIA | 06/10/2020 | DI1F21 | 04/01/2021 | R$ 5.000.000 |
+| BERNARDO ROA GIANNI | 07/10/2020 | DI1F21 | 04/01/2021 | R$ 5.200.000 |
+| EDUARDO SEVERO MARTINS | 08/10/2020 | DI1F21 | 04/01/2021 | R$ 5.400.000 |
+| EDUARDO SPOLTI BERTOLDI | 09/10/2020 | DI1F21 | 04/01/2021 | R$ 5.600.000 |
+| FELIPE FLORES MANICA DA CRUZ | 13/10/2020 | DI1F21 | 04/01/2021 | R$ 5.800.000 |
+| GABRIELA RODRIGUES SPIES | 14/10/2020 | DI1F21 | 04/01/2021 | R$ 6.000.000 |
+| JOAO DE ABREU TEIXEIRA | 15/10/2020 | DI1F21 | 04/01/2021 | R$ 6.200.000 |
+| JOAO GUILHERME SEFRIN LOPES | 16/10/2020 | DI1F21 | 04/01/2021 | R$ 6.400.000 |
+| JOAO VITOR OLBERMANN SCHUH | 19/10/2020 | DI1F21 | 04/01/2021 | R$ 6.600.000 |
+| LEONARDO CARVALHO RIBEIRO DA SILVA | 20/10/2020 | DI1F21 | 04/01/2021 | R$ 6.800.000 |
+| LUIZ FELIPE SCHEUER GOMES | 21/10/2020 | DI1F21 | 04/01/2021 | R$ 7.000.000 |
+| NICOLAS FRANCISKI VALLADARES PROPP | 22/10/2020 | DI1F21 | 04/01/2021 | R$ 7.200.000 |
+| PEDRO JOSSO TOMAZINI | 23/10/2020 | DI1F21 | 04/01/2021 | R$ 7.400.000 |
+| RENAN MARTINS FERREIRA | 26/10/2020 | DI1F21 | 04/01/2021 | R$ 7.600.000 |
+| SOFIA MARQUES EZECHIELLO | 27/10/2020 | DI1F21 | 04/01/2021 | R$ 7.800.000 |
+| VINICIUS CAREGNATO GARCIA | 28/10/2020 | DI1F21 | 04/01/2021 | R$ 8.000.000 |
+| VINICIUS SANTOS HOMES | 29/10/2020 | DI1F21 | 04/01/2021 | R$ 8.200.000 |
+| VITOR DE ALMEIDA NETTO | 30/09/2020 | DI1F21 | 04/01/2021 | R$ 4.200.000 |
+| VITOR MATHEUS CRUZ DE ARAUJO | 01/10/2020 | DI1F21 | 04/01/2021 | R$ 4.400.000 |
+
+## Entrega
+
+Sem programação. A entrega pode ser feita em Excel, com as fontes dos dados indicadas.
+
+### Dados que o aluno deve coletar
+
+- PU de ajuste do contrato na data inicial e nas cinco sessões seguintes;
+- taxa DI/DI-over correspondente a cada dia;
+- calendário de negociação necessário para determinar os dias úteis;
+- fonte dos dados utilizada.
+
+### Questões
+1. Justificar a posição comprada/vendida em DI1.
+2. Informe o PU de ajuste do contrato na data inicial e nas cinco sessões seguintes. Indique a fonte dos dados e apresente brevemente os passos utilizados para localizar e obter as informações.
+3. Calcular a taxa implícita do DI1 a partir dos PUs observados, apresentando a fórmula utilizada e os principais passos do cálculo.
+4. Dimensionar o número de contratos.
+5. Calcular ajuste diário e acumulado.
+6. Calcular custo da dívida.
+7. Comparar sem hedge e com hedge.
+8. Interpretar economicamente a proteção.
+9. Discutir riscos residuais e diferenças entre teoria e prática.

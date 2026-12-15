@@ -1,0 +1,54 @@
+
+```{r data_generation, echo = FALSE, results = "hide"}
+library(exams)
+
+delta <- sample(seq(0.30, 0.80, by = 0.05), 1)
+gamma <- sample(seq(0.015, 0.075, by = 0.005), 1)
+S0 <- sample(40:80, 1)
+dS <- sample(c(-3, -2, -1, 1, 2, 3), 1)
+S1 <- S0 + dS
+
+resposta <- delta * dS + 0.5 * gamma * dS^2
+```
+
+Question
+========
+
+Uma opção tem Delta = `r delta` e Gamma = `r gamma`. O spot varia de $`r S0`$ para $`r S1`$. Use
+
+$$
+\Delta V \approx \Delta\,\Delta S+\frac12\Gamma(\Delta S)^2.
+$$
+
+Calcule a variação aproximada do prêmio em reais.
+
+Solution
+========
+
+Primeiro,
+
+$$
+\Delta S=S_1-S_0.
+$$
+
+O termo linear é
+
+$$
+\Delta\Delta S
+$$
+
+e o termo de convexidade é
+
+$$
+\frac12\Gamma(\Delta S)^2.
+$$
+
+Some os dois termos para obter a variação aproximada do prêmio.
+
+Meta-information
+================
+exname: L3_02_Taylor_Delta_Gamma
+extype: num
+exsolution: `r sprintf("%.6f", resposta)`
+expoints: 1
+extol: 0.001

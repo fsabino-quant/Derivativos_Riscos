@@ -1,0 +1,70 @@
+
+```{r data_generation, echo = FALSE, results = "hide"}
+library(exams)
+
+banco_itens <- c(
+  "O Delta hedge estático mantém a quantidade inicial do ativo até o próximo ajuste.",
+  "Uma mudança no preço do ativo-objeto (spot) pode alterar o Delta da opção, gerando exposição residual no hedge.",
+  "O rebalanceamento periódico pode reduzir o erro do hedge.",
+  "Um hedge dinâmico envolve ajustes sucessivos na posição do ativo-objeto.",
+  "Custos de transação podem reduzir o resultado de um hedge dinâmico.",
+  "Uma posição no ativo-objeto tem Gamma igual a zero.",
+  "O hedge estático atualiza automaticamente o Delta a cada variação do spot.",
+  "O rebalanceamento elimina todo o risco de mercado da opção.",
+  "Uma posição no ativo-objeto neutraliza simultaneamente Delta e Gamma.",
+  "Custos de transação não afetam o resultado de um hedge dinâmico.",
+  "O Delta hedge garante compensação exata em qualquer trajetória do ativo.",
+  "O Delta de uma opção não muda quando o spot muda."
+)
+
+banco_gabarito <- c(
+  TRUE, TRUE, TRUE, TRUE, TRUE, TRUE,
+  FALSE, FALSE, FALSE, FALSE, FALSE, FALSE
+)
+
+idx <- sample(seq_along(banco_itens), size = 6, replace = FALSE)
+
+itens <- banco_itens[idx]
+gabarito <- banco_gabarito[idx]
+
+exsolution <- paste(as.integer(gabarito), collapse = "")
+```
+
+Question
+========
+
+Julgue as afirmações sobre hedge Delta estático e rebalanceamento.
+
+A quantidade de afirmações verdadeiras é aleatória, podendo variar entre zero e seis. Foram programadas seis afirmações verdadeiras e seis falsas, das quais seis são sorteadas.
+
+Marque todas as afirmações que considerar verdadeiras.
+
+```{r, echo=FALSE, results="asis"}
+answerlist(itens, markup = "markdown")
+```
+
+Solution
+========
+
+As afirmações verdadeiras e falsas são apresentadas abaixo, na mesma ordem em que aparecem no enunciado.
+
+```{r, echo=FALSE, results="asis"}
+answerlist(
+  ifelse(gabarito, "Verdadeira", "Falsa"),
+  markup = "markdown"
+)
+```
+
+O Delta hedge estático mantém a quantidade inicial do ativo-objeto, sem ajustes contínuos. Entretanto, como o Delta da opção pode mudar com o preço do ativo, surge uma exposição residual.
+
+O hedge dinâmico procura reduzir esse erro por meio de rebalanceamentos sucessivos. Contudo, os ajustes não eliminam completamente o risco, e os custos de transação podem reduzir o resultado da estratégia.
+
+Uma posição no ativo-objeto apresenta Gamma igual a zero. Portanto, ela pode neutralizar a exposição Delta, mas não neutraliza, por si só, a exposição Gamma da opção.
+
+Meta-information
+================
+exname: L3_04_DeltaHedge_Rebalanceamento
+extype: mchoice
+exsolution: `r exsolution`
+expoints: 1
+exshuffle: TRUE

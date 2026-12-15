@@ -1,0 +1,92 @@
+
+```{r data_generation, echo = FALSE, results = "hide"}
+library(exams)
+
+# Parâmetros aleatórios
+N <- sample(c(250000, 500000, 750000, 1000000), 1)
+S <- sample(c(4.80, 4.90, 5.00, 5.10, 5.20), 1)
+Fu <- round(S * sample(c(1.01, 1.015, 1.02, 1.025), 1), 3)
+
+# Cupom cambial em taxa decimal
+c <- sample(c(0.008, 0.010, 0.012, 0.014), 1)
+
+DC <- sample(c(180, 270, 360), 1)
+
+# Cálculo da ponta cambial
+resposta <- N * ((Fu / S) * (1 + c * DC / 360) - 1)
+
+# Tolerância em reais
+tolerancia <- 1
+```
+
+Question
+========
+
+Considere nocional em reais
+
+$$
+N = \texttt{`r format(N, big.mark=".", decimal.mark=",")`}
+$$
+
+spot
+
+$$
+S = `r sprintf("%.2f", S)`
+$$
+
+câmbio futuro
+
+$$
+F = `r sprintf("%.3f", Fu)`
+$$
+
+cupom cambial
+
+$$
+c = `r sprintf("%.2f", c*100)`\% \text{ a.a.}
+$$
+
+e $DC = `r DC`$ dias corridos. Use base 360.
+
+Calcule a ponta cambial (você pode utilizar a planilha Swap.xlsx):
+
+$$
+P_{\text{cambial}} =
+N\left[
+\frac{F}{S}
+\left(1+c\frac{DC}{360}\right)-1
+\right].
+$$
+
+Informe o resultado em reais.
+
+Solution
+========
+
+A variação cambial implícita é dada por:
+
+$$
+\frac{F}{S}-1.
+$$
+
+A ponta cambial é calculada por:
+
+$$
+P_{\text{cambial}} =
+N\left[
+\frac{F}{S}
+\left(1+c\frac{DC}{360}\right)-1
+\right].
+$$
+
+Substituindo os valores sorteados, obtemos o resultado em reais.
+
+Utilize dias corridos sobre 360, conforme a convenção do enunciado.
+
+Meta-information
+================
+exname: L4_01_Swap_Ponta_Cambial
+extype: num
+exsolution: `r sprintf("%.6f", resposta)`
+expoints: 1
+extol: 1

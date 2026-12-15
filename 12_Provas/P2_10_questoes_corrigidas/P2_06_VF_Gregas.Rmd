@@ -1,0 +1,61 @@
+```{r data_generation, echo = FALSE, results = "hide"}
+library(exams)
+
+banco_itens <- c(
+  "Delta mede a sensibilidade de primeira ordem do valor da opção ao preço do ativo-objeto.",
+  "Gamma mede a sensibilidade do Delta ao preço do ativo-objeto.",
+  "Vega mede a sensibilidade do prêmio à volatilidade implícita.",
+  "Theta mede a sensibilidade do preço de uma opção à passagem do tempo.",
+  "Uma posição no ativo-objeto pode ajustar Delta sem introduzir Gamma relevante.",
+  "Uma opção adicionada ao hedge pode alterar simultaneamente Delta e Gamma.",
+  "Vega mede a sensibilidade do prêmio à taxa de juros livre de risco.",
+  "Gamma mede diretamente a sensibilidade do prêmio ao tempo até o vencimento.",
+  "O Delta de uma opção permanece constante quando o preço do ativo muda.",
+  "Uma posição no ativo-objeto neutraliza diretamente Vega.",
+  "Neutralizar Delta garante que Gamma e Vega também sejam nulos.",
+  "O hedge Delta-Gamma-Vega exige necessariamente três opções diferentes."
+)
+banco_gabarito <- c(TRUE, TRUE, TRUE, TRUE, TRUE, TRUE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE)
+
+# Sorteia seis afirmações sem reposição; a ordem sorteada é mantida
+idx <- sample(seq_along(banco_itens), size = 6, replace = FALSE)
+itens <- banco_itens[idx]
+gabarito <- banco_gabarito[idx]
+exsolution <- paste(as.integer(gabarito), collapse = "")
+
+# Uma linha de solução para cada uma das seis afirmações apresentadas
+solucao_itens <- ifelse(
+  gabarito,
+  paste0("Verdadeira - ", itens),
+  paste0("Falsa - ", itens)
+)
+```
+
+Question
+========
+
+As Gregas medem sensibilidades parciais do preço da opção em relação a diferentes fatores, mantendo-se constantes as demais variáveis do modelo. 
+
+Julgue as afirmações sobre Gregas e hedge. Assinale todas as verdadeiras.
+
+As opções são selecionadas aleatoriamente de um banco de doze itens (com 6V e 6F). O número de afirmações verdadeiras pode variar entre 0 e 6.
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(itens, markup = "markdown")
+```
+
+Solution
+========
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(solucao_itens, markup = "markdown")
+```
+
+Meta-information
+================
+
+exname: P2_06_VF_Gregas
+extype: mchoice
+exsolution: `r exsolution`
+expoints: 1
+exshuffle: FALSE

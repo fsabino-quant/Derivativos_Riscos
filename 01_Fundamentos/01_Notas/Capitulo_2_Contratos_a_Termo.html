@@ -1,0 +1,1262 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.26">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Fernando A. Boeira Sabino">
+
+<title>Capítulo 2 - Contratos a termo, arbitragem e formação do preço a termo</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="Capitulo_2_Contratos_a_Termo_files/libs/clipboard/clipboard.min.js"></script>
+<script src="Capitulo_2_Contratos_a_Termo_files/libs/quarto-html/quarto.js" type="module"></script>
+<script src="Capitulo_2_Contratos_a_Termo_files/libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="Capitulo_2_Contratos_a_Termo_files/libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="Capitulo_2_Contratos_a_Termo_files/libs/quarto-html/popper.min.js"></script>
+<script src="Capitulo_2_Contratos_a_Termo_files/libs/quarto-html/tippy.umd.min.js"></script>
+<script src="Capitulo_2_Contratos_a_Termo_files/libs/quarto-html/anchor.min.js"></script>
+<link href="Capitulo_2_Contratos_a_Termo_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="Capitulo_2_Contratos_a_Termo_files/libs/quarto-html/quarto-syntax-highlighting-587c61ba64f3a5504c4d52d930310e48.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="Capitulo_2_Contratos_a_Termo_files/libs/bootstrap/bootstrap.min.js"></script>
+<link href="Capitulo_2_Contratos_a_Termo_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="Capitulo_2_Contratos_a_Termo_files/libs/bootstrap/bootstrap-aa0105776fd3927005c22f8dddba4a5d.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<style>html{ scroll-behavior: smooth; }</style>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="quarto-light">
+
+<div id="quarto-content" class="page-columns page-rows-contents page-layout-article">
+<div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+  <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul class="collapse">
+  <li><a href="#por-que-negociar-hoje-algo-que-será-entregue-no-futuro" id="toc-por-que-negociar-hoje-algo-que-será-entregue-no-futuro" class="nav-link active" data-scroll-target="#por-que-negociar-hoje-algo-que-será-entregue-no-futuro"><span class="header-section-number">1</span> Por que negociar hoje algo que será entregue no futuro?</a></li>
+  <li><a href="#um-exemplo-simples" id="toc-um-exemplo-simples" class="nav-link" data-scroll-target="#um-exemplo-simples"><span class="header-section-number">2</span> Um exemplo simples</a></li>
+  <li><a href="#o-que-é-um-contrato-a-termo" id="toc-o-que-é-um-contrato-a-termo" class="nav-link" data-scroll-target="#o-que-é-um-contrato-a-termo"><span class="header-section-number">3</span> O que é um contrato a termo?</a>
+  <ul class="collapse">
+  <li><a href="#a-estrutura-básica" id="toc-a-estrutura-básica" class="nav-link" data-scroll-target="#a-estrutura-básica"><span class="header-section-number">3.1</span> A estrutura básica</a></li>
+  </ul></li>
+  <li><a href="#comprador-e-vendedor" id="toc-comprador-e-vendedor" class="nav-link" data-scroll-target="#comprador-e-vendedor"><span class="header-section-number">4</span> Comprador e vendedor</a></li>
+  <li><a href="#o-preço-é-definido-hoje-mas-a-transação-ocorre-no-futuro" id="toc-o-preço-é-definido-hoje-mas-a-transação-ocorre-no-futuro" class="nav-link" data-scroll-target="#o-preço-é-definido-hoje-mas-a-transação-ocorre-no-futuro"><span class="header-section-number">5</span> O preço é definido hoje, mas a transação ocorre no futuro</a></li>
+  <li><a href="#mas-qual-deveria-ser-o-preço-a-termo" id="toc-mas-qual-deveria-ser-o-preço-a-termo" class="nav-link" data-scroll-target="#mas-qual-deveria-ser-o-preço-a-termo"><span class="header-section-number">6</span> Mas qual deveria ser o preço a termo?</a></li>
+  <li><a href="#o-conceito-de-arbitragem" id="toc-o-conceito-de-arbitragem" class="nav-link" data-scroll-target="#o-conceito-de-arbitragem"><span class="header-section-number">7</span> O conceito de arbitragem</a></li>
+  <li><a href="#um-exemplo-de-arbitragem-na-figura" id="toc-um-exemplo-de-arbitragem-na-figura" class="nav-link" data-scroll-target="#um-exemplo-de-arbitragem-na-figura"><span class="header-section-number">8</span> Um exemplo de arbitragem na figura</a></li>
+  <li><a href="#estratégia-de-cash-and-carry" id="toc-estratégia-de-cash-and-carry" class="nav-link" data-scroll-target="#estratégia-de-cash-and-carry"><span class="header-section-number">9</span> Estratégia de <em>cash-and-carry</em></a>
+  <ul class="collapse">
+  <li><a href="#hoje" id="toc-hoje" class="nav-link" data-scroll-target="#hoje"><span class="header-section-number">9.1</span> Hoje</a></li>
+  <li><a href="#no-vencimento" id="toc-no-vencimento" class="nav-link" data-scroll-target="#no-vencimento"><span class="header-section-number">9.2</span> No vencimento</a></li>
+  </ul></li>
+  <li><a href="#o-preço-a-termo-e-a-condição-de-não-arbitragem" id="toc-o-preço-a-termo-e-a-condição-de-não-arbitragem" class="nav-link" data-scroll-target="#o-preço-a-termo-e-a-condição-de-não-arbitragem"><span class="header-section-number">10</span> O preço a termo e a condição de não arbitragem</a></li>
+  <li><a href="#estratégia-de-reverse-cash-and-carry" id="toc-estratégia-de-reverse-cash-and-carry" class="nav-link" data-scroll-target="#estratégia-de-reverse-cash-and-carry"><span class="header-section-number">11</span> Estratégia de <em>reverse cash-and-carry</em></a>
+  <ul class="collapse">
+  <li><a href="#hoje-1" id="toc-hoje-1" class="nav-link" data-scroll-target="#hoje-1"><span class="header-section-number">11.1</span> Hoje</a></li>
+  <li><a href="#no-vencimento-1" id="toc-no-vencimento-1" class="nav-link" data-scroll-target="#no-vencimento-1"><span class="header-section-number">11.2</span> No vencimento</a></li>
+  </ul></li>
+  <li><a href="#intuição-econômica-da-fórmula" id="toc-intuição-econômica-da-fórmula" class="nav-link" data-scroll-target="#intuição-econômica-da-fórmula"><span class="header-section-number">12</span> Intuição econômica da fórmula</a>
+  <ul class="collapse">
+  <li><a href="#estratégia-a---comprar-o-ativo-hoje" id="toc-estratégia-a---comprar-o-ativo-hoje" class="nav-link" data-scroll-target="#estratégia-a---comprar-o-ativo-hoje"><span class="header-section-number">12.1</span> Estratégia A - comprar o ativo hoje</a></li>
+  <li><a href="#estratégia-b---contratar-hoje-uma-compra-futura" id="toc-estratégia-b---contratar-hoje-uma-compra-futura" class="nav-link" data-scroll-target="#estratégia-b---contratar-hoje-uma-compra-futura"><span class="header-section-number">12.2</span> Estratégia B - contratar hoje uma compra futura</a></li>
+  </ul></li>
+  <li><a href="#um-cuidado-com-a-interpretação" id="toc-um-cuidado-com-a-interpretação" class="nav-link" data-scroll-target="#um-cuidado-com-a-interpretação"><span class="header-section-number">13</span> Um cuidado com a interpretação</a></li>
+  <li><a href="#ativos-que-geram-renda" id="toc-ativos-que-geram-renda" class="nav-link" data-scroll-target="#ativos-que-geram-renda"><span class="header-section-number">14</span> Ativos que geram renda</a>
+  <ul class="collapse">
+  <li><a href="#exemplo-conceitual" id="toc-exemplo-conceitual" class="nav-link" data-scroll-target="#exemplo-conceitual"><span class="header-section-number">14.1</span> Exemplo conceitual</a></li>
+  </ul></li>
+  <li><a href="#preço-a-termo-com-renda-conhecida" id="toc-preço-a-termo-com-renda-conhecida" class="nav-link" data-scroll-target="#preço-a-termo-com-renda-conhecida"><span class="header-section-number">15</span> Preço a termo com renda conhecida</a></li>
+  <li><a href="#o-conceito-de-custo-de-carregamento" id="toc-o-conceito-de-custo-de-carregamento" class="nav-link" data-scroll-target="#o-conceito-de-custo-de-carregamento"><span class="header-section-number">16</span> O conceito de custo de carregamento</a></li>
+  <li><a href="#forward-e-futuro-são-a-mesma-coisa" id="toc-forward-e-futuro-são-a-mesma-coisa" class="nav-link" data-scroll-target="#forward-e-futuro-são-a-mesma-coisa"><span class="header-section-number">17</span> Forward e futuro são a mesma coisa?</a></li>
+  <li><a href="#liquidação-dos-contratos" id="toc-liquidação-dos-contratos" class="nav-link" data-scroll-target="#liquidação-dos-contratos"><span class="header-section-number">18</span> Liquidação dos contratos</a>
+  <ul class="collapse">
+  <li><a href="#liquidação-física" id="toc-liquidação-física" class="nav-link" data-scroll-target="#liquidação-física"><span class="header-section-number">18.1</span> Liquidação física</a></li>
+  <li><a href="#liquidação-financeira" id="toc-liquidação-financeira" class="nav-link" data-scroll-target="#liquidação-financeira"><span class="header-section-number">18.2</span> Liquidação financeira</a></li>
+  </ul></li>
+  <li><a href="#voltando-à-empresa-exportadora" id="toc-voltando-à-empresa-exportadora" class="nav-link" data-scroll-target="#voltando-à-empresa-exportadora"><span class="header-section-number">19</span> Voltando à empresa exportadora</a></li>
+  <li><a href="#visão-geral-da-aula" id="toc-visão-geral-da-aula" class="nav-link" data-scroll-target="#visão-geral-da-aula"><span class="header-section-number">20</span> Visão geral da aula</a></li>
+  <li><a href="#para-pensar" id="toc-para-pensar" class="nav-link" data-scroll-target="#para-pensar"><span class="header-section-number">21</span> Para pensar</a></li>
+  <li><a href="#exercício" id="toc-exercício" class="nav-link" data-scroll-target="#exercício"><span class="header-section-number">22</span> Exercício</a>
+  <ul class="collapse">
+  <li><a href="#a" id="toc-a" class="nav-link" data-scroll-target="#a"><span class="header-section-number">22.1</span> a)</a></li>
+  <li><a href="#b" id="toc-b" class="nav-link" data-scroll-target="#b"><span class="header-section-number">22.2</span> b)</a></li>
+  <li><a href="#c" id="toc-c" class="nav-link" data-scroll-target="#c"><span class="header-section-number">22.3</span> c)</a></li>
+  <li><a href="#d" id="toc-d" class="nav-link" data-scroll-target="#d"><span class="header-section-number">22.4</span> d)</a></li>
+  </ul></li>
+  <li><a href="#resumo" id="toc-resumo" class="nav-link" data-scroll-target="#resumo"><span class="header-section-number">23</span> Resumo</a></li>
+  <li><a href="#próximo-capítulo" id="toc-próximo-capítulo" class="nav-link" data-scroll-target="#próximo-capítulo"><span class="header-section-number">24</span> Próximo capítulo</a></li>
+  </ul>
+<div class="quarto-alternate-formats"><h2>Other Formats</h2><ul><li><a href="Capitulo_2_Contratos_a_Termo.pdf"><i class="bi bi-file-pdf"></i>PDF</a></li></ul></div></nav>
+</div>
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Capítulo 2 - Contratos a termo, arbitragem e formação do preço a termo</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Author</div>
+    <div class="quarto-title-meta-contents">
+             <p>Fernando A. Boeira Sabino </p>
+          </div>
+  </div>
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="por-que-negociar-hoje-algo-que-será-entregue-no-futuro" class="level1" data-number="1">
+<h1 data-number="1"><span class="header-section-number">1</span> Por que negociar hoje algo que será entregue no futuro?</h1>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Pergunta da aula
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>Por que duas empresas assinariam hoje um contrato para comprar ou vender um ativo apenas daqui a alguns meses?</strong></p>
+</div>
+</div>
+<p>Na aula anterior vimos que empresas e investidores estão expostos a diferentes tipos de risco e que os derivativos podem ser utilizados para administrar parte desses riscos.</p>
+<p>Agora vamos estudar um dos contratos derivativos mais simples: o <strong>contrato a termo</strong>, ou <em>forward</em>.</p>
+<p>Duas partes podem concordar <strong>hoje</strong> com uma transação que será realizada <strong>no futuro</strong>, estabelecendo antecipadamente as condições dessa transação.</p>
+</section>
+<section id="um-exemplo-simples" class="level1" data-number="2">
+<h1 data-number="2"><span class="header-section-number">2</span> Um exemplo simples</h1>
+<p>Imagine novamente uma empresa brasileira exportadora.</p>
+<p>Hoje, ela sabe que receberá:</p>
+<p><span class="math display">\[
+US\$50\text{ milhões}
+\]</span></p>
+<p>daqui a seis meses.</p>
+<p>A empresa, porém, não sabe quanto esses dólares valerão em reais naquele momento.</p>
+<p>Se o dólar estiver mais baixo no vencimento, a receita da empresa em reais será menor.</p>
+<p>A empresa poderia simplesmente esperar seis meses e aceitar a cotação que prevalecer no mercado.</p>
+<p>Mas existe outra possibilidade.</p>
+<p>Ela poderia negociar <strong>hoje</strong> um contrato estabelecendo a taxa de câmbio pela qual os dólares serão vendidos no futuro.</p>
+<p>Esse é o princípio de um contrato a termo.</p>
+</section>
+<section id="o-que-é-um-contrato-a-termo" class="level1" data-number="3">
+<h1 data-number="3"><span class="header-section-number">3</span> O que é um contrato a termo?</h1>
+<p>Um <strong>contrato a termo</strong> é um acordo entre duas partes para comprar ou vender determinado ativo em uma data futura, por um preço estabelecido no momento da contratação.</p>
+<p>O contrato especifica, entre outras características:</p>
+<ul>
+<li>o ativo que será negociado;</li>
+<li>a quantidade do ativo;</li>
+<li>a data de vencimento;</li>
+<li>o preço acordado;</li>
+<li>as condições de liquidação.</li>
+</ul>
+<p>As duas partes assumem posições opostas.</p>
+<p>O comprador assume uma posição <strong>comprada (<em>long</em>)</strong>.</p>
+<p>O vendedor assume uma posição <strong>vendida (<em>short</em>)</strong>.</p>
+<section id="a-estrutura-básica" class="level2" data-number="3.1">
+<h2 data-number="3.1" class="anchored" data-anchor-id="a-estrutura-básica"><span class="header-section-number">3.1</span> A estrutura básica</h2>
+<pre><code>     HOJE                              VENCIMENTO
+       │                                    │
+       │                                    │
+       │────── CONTRATO A TERMO ──────────&gt;│
+       │                                    │
+As partes combinam:                  O contrato é liquidado:
+• ativo                              • conforme as condições
+• quantidade                           estabelecidas no contrato
+• preço                              • liquidação física ou financeira
+• vencimento</code></pre>
+<p>Hoje, as partes estabelecem as condições da transação.</p>
+<p>No vencimento, a operação é liquidada de acordo com o contrato.</p>
+<pre><code>COMPRADOR (LONG)                  VENDEDOR (SHORT)
+obrigação de comprar              obrigação de vender</code></pre>
+</section>
+</section>
+<section id="comprador-e-vendedor" class="level1" data-number="4">
+<h1 data-number="4"><span class="header-section-number">4</span> Comprador e vendedor</h1>
+<p>Considere um contrato a termo sobre uma ação.</p>
+<p>O comprador concorda hoje em <strong>comprar</strong> a ação no vencimento pelo preço estabelecido no contrato.</p>
+<p>O vendedor concorda hoje em <strong>vender</strong> a ação no vencimento pelo mesmo preço.</p>
+<p>Se o preço acordado for:</p>
+<p><span class="math inline">\(F_0=R\$40\)</span></p>
+<p>o comprador assume a obrigação de comprar o ativo por R$ 40 no vencimento.</p>
+<p>O vendedor assume a obrigação de vender o ativo pelo mesmo preço.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Uma diferença importante em relação às opções
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>No contrato a termo, <strong>as duas partes assumem uma obrigação</strong>.</p>
+<p>Nas opções, que estudaremos posteriormente, uma das partes adquire um <strong>direito</strong>, enquanto a outra assume uma obrigação.</p>
+</div>
+</div>
+</section>
+<section id="o-preço-é-definido-hoje-mas-a-transação-ocorre-no-futuro" class="level1" data-number="5">
+<h1 data-number="5"><span class="header-section-number">5</span> O preço é definido hoje, mas a transação ocorre no futuro</h1>
+<p>Essa é uma característica fundamental do contrato.</p>
+<p>Imagine:</p>
+<p><span class="math display">\[
+t=0
+\]</span></p>
+<p>como o momento atual e</p>
+<p><span class="math display">\[
+t=T
+\]</span></p>
+<p>como a data de vencimento.</p>
+<pre class="text"><code>Hoje (t = 0)                         Vencimento (t = T)
+     |                                       |
+     |---- negociação do contrato ----------&gt;|
+     |                                       |
+     |                               liquidação
+     |                               da operação</code></pre>
+<p>O preço acordado hoje é chamado de <strong>preço a termo</strong> (<em>forward price</em>).</p>
+<p>Vamos representá-lo por:</p>
+<p><span class="math inline">\(F_0.\)</span></p>
+<p>O índice (0) indica que estamos avaliando o contrato hoje.</p>
+</section>
+<section id="mas-qual-deveria-ser-o-preço-a-termo" class="level1" data-number="6">
+<h1 data-number="6"><span class="header-section-number">6</span> Mas qual deveria ser o preço a termo?</h1>
+<p>Suponha que uma ação esteja sendo negociada hoje por:</p>
+<p><span class="math inline">\(S_0=R\$40.\)</span></p>
+<p>Queremos negociar um contrato a termo com vencimento daqui a três meses.</p>
+<p>Qual deveria ser o preço a termo <span class="math inline">\(F_0\)</span>?</p>
+<p>Uma resposta possível seria:</p>
+<blockquote class="blockquote">
+<p>“O preço a termo deve refletir aquilo que o mercado espera que a ação valha daqui a três meses.”</p>
+</blockquote>
+<p>Essa interpretação, porém, não explica como o preço a termo é determinado.</p>
+<p>Em condições de <strong>não arbitragem</strong>, podemos determinar o preço a termo a partir do preço à vista do ativo e do custo de carregá-lo até o vencimento.</p>
+<p>No caso mais simples, em que o ativo não gera renda durante o período e podemos financiar a compra à taxa <span class="math inline">\(r\)</span>:</p>
+<p><span class="math inline">\(F_0=S_0(1+r)^T.\)</span></p>
+<p>A ideia central desta aula será entender <strong>por que essa relação deve prevalecer em um mercado sem oportunidades de arbitragem</strong>.</p>
+</section>
+<section id="o-conceito-de-arbitragem" class="level1" data-number="7">
+<h1 data-number="7"><span class="header-section-number">7</span> O conceito de arbitragem</h1>
+<p>Antes de determinar o preço a termo, precisamos entender o conceito de <strong>arbitragem</strong>.</p>
+<p>Arbitragem consiste em explorar uma inconsistência de preços para obter um ganho sem assumir risco de mercado, dadas as hipóteses do modelo.</p>
+<p>A ideia básica é simples:</p>
+<blockquote class="blockquote">
+<p><strong>Se duas estratégias produzem exatamente o mesmo resultado futuro, elas não podem ter custos diferentes hoje.</strong></p>
+</blockquote>
+<p>Se tivessem, seria possível comprar a estratégia mais barata e vender a mais cara.</p>
+<p>Essa diferença de preços criaria uma oportunidade de arbitragem.</p>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Princípio da não arbitragem
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>Dois investimentos que geram os mesmos fluxos de caixa futuros devem ter o mesmo preço hoje.</strong></p>
+<p>Caso contrário, existe uma oportunidade de arbitragem.</p>
+</div>
+</div>
+<p>Essa ideia será importante ao longo da disciplina.</p>
+<p>Ela aparecerá novamente quando estudarmos:</p>
+<ul>
+<li>contratos futuros;</li>
+<li>opções;</li>
+<li>swaps;</li>
+<li>estrutura a termo das taxas de juros;</li>
+<li>modelos de precificação.</li>
+</ul>
+<div id="fig-arbitragem" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-arbitragem-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="imagens/arbitragem_cenarios_preco_termo.png" class="img-fluid figure-img" style="width:90.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-arbitragem-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: Arbitragem: cenários de preço a termo
+</figcaption>
+</figure>
+</div>
+</section>
+<section id="um-exemplo-de-arbitragem-na-figura" class="level1" data-number="8">
+<h1 data-number="8"><span class="header-section-number">8</span> Um exemplo de arbitragem na figura</h1>
+<p>Considere novamente uma ação cujo preço à vista seja:</p>
+<p><span class="math inline">\(S_0=R\$40.\)</span></p>
+<p>Suponha:</p>
+<p><span class="math inline">\(r=5\%\)</span> a.a.</p>
+<p>e</p>
+<p><span class="math inline">\(T=3\)</span> meses = 0,25 ano.</p>
+<p>Suponha ainda que o mercado esteja oferecendo um contrato a termo para comprar a ação por:</p>
+<p><span class="math inline">\(F_0=R\$43.\)</span></p>
+<p>A pergunta é:</p>
+<blockquote class="blockquote">
+<p><strong>Existe uma oportunidade de arbitragem?</strong></p>
+</blockquote>
+<p>Sim.</p>
+</section>
+<section id="estratégia-de-cash-and-carry" class="level1" data-number="9">
+<h1 data-number="9"><span class="header-section-number">9</span> Estratégia de <em>cash-and-carry</em></h1>
+<p>Se o preço a termo estiver excessivamente alto, podemos construir uma estratégia de <strong>cash-and-carry</strong>.</p>
+<p>A ideia é:</p>
+<ol type="1">
+<li>tomar dinheiro emprestado hoje;</li>
+<li>comprar o ativo à vista;</li>
+<li>vender o ativo a termo;</li>
+<li>manter o ativo até o vencimento;</li>
+<li>entregar o ativo pelo preço estabelecido no contrato;</li>
+<li>quitar o empréstimo.</li>
+</ol>
+<p>O ponto fundamental é que a estratégia transforma uma diferença de preços em um lucro sem risco de mercado, sob as hipóteses do modelo.</p>
+<section id="hoje" class="level2" data-number="9.1">
+<h2 data-number="9.1" class="anchored" data-anchor-id="hoje"><span class="header-section-number">9.1</span> Hoje</h2>
+<p>Precisamos de <span class="math inline">\(R\$40\)</span> para comprar a ação.</p>
+<p>Tomamos esse valor emprestado à taxa livre de risco.</p>
+<p>Então:</p>
+<p>Empréstimo=<span class="math inline">\(R\$40\)</span>.</p>
+<p>Compramos a ação por:</p>
+<p><span class="math inline">\(R\$40.\)</span></p>
+<p>Simultaneamente, vendemos um contrato a termo com preço:</p>
+<p><span class="math inline">\(F_0=43.\)</span></p>
+</section>
+<section id="no-vencimento" class="level2" data-number="9.2">
+<h2 data-number="9.2" class="anchored" data-anchor-id="no-vencimento"><span class="header-section-number">9.2</span> No vencimento</h2>
+<p>Depois de três meses, entregamos a ação ao comprador do contrato a termo e recebemos:</p>
+<p>R$43.</p>
+<p>O empréstimo, entretanto, terá crescido para:</p>
+<p><span class="math inline">\(40(1+0,05)^{0,25}\approx 40,49.\)</span></p>
+<p>O lucro da estratégia será aproximadamente:</p>
+<p><span class="math inline">\(43-40,49=2,51.\)</span></p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>O que aconteceu?
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Não precisamos prever o preço da ação no vencimento.</p>
+<p>Compramos a ação hoje e já estabelecemos o preço pelo qual ela será vendida no futuro.</p>
+<p>O lucro decorre da diferença entre o preço a termo observado e o custo de carregar o ativo até o vencimento.</p>
+</div>
+</div>
+</section>
+</section>
+<section id="o-preço-a-termo-e-a-condição-de-não-arbitragem" class="level1" data-number="10">
+<h1 data-number="10"><span class="header-section-number">10</span> O preço a termo e a condição de não arbitragem</h1>
+<p>Considere novamente o preço a termo de um ativo que não gera renda durante o período.</p>
+<p>Se</p>
+<p><span class="math display">\[
+F_0&gt;S_0(1+r)^T,
+\]</span></p>
+<p>o contrato a termo está relativamente caro. Nesse caso, podemos comprar o ativo hoje e financiar a sua aquisição até o vencimento, enquanto vendemos o contrato a termo. Essa estratégia, conhecida como <em>cash-and-carry</em>, gera um lucro certo, sob as hipóteses do modelo.</p>
+<p>Portanto, em um mercado sem oportunidades de arbitragem, não podemos ter:</p>
+<p><span class="math display">\[
+F_0&gt;S_0(1+r)^T.
+\]</span></p>
+<p>Isso implica:</p>
+<p><span class="math display">\[
+F_0\leq S_0(1+r)^T.
+\]</span></p>
+<p>A desigualdade também não pode ser estrita.</p>
+<p>Se</p>
+<p><span class="math display">\[
+F_0&lt;S_0(1+r)^T,
+\]</span></p>
+<p>o contrato a termo está relativamente barato. Nesse caso, a estratégia inversa, conhecida como <em>reverse cash-and-carry</em>, pode gerar uma oportunidade de arbitragem. Ela será apresentada em seguida.</p>
+<p>Assim, em um mercado sem oportunidades de arbitragem, o preço a termo não pode ser nem maior nem menor que o custo de adquirir e carregar o ativo até o vencimento.</p>
+<p>Em condições ideais, sem custos de transação e sem outras fricções, temos:</p>
+<p><span class="math display">\[
+\boxed{F_0=S_0(1+r)^T}
+\]</span></p>
+<p>Essa é a <strong>relação de não arbitragem</strong> para o caso de um ativo que não gera renda durante o período.</p>
+<div id="fig-preco-termo" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-preco-termo-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="imagens/formacao_preco_termo.png" class="img-fluid figure-img" style="width:90.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-preco-termo-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2: Formação do preço a termo
+</figcaption>
+</figure>
+</div>
+</section>
+<section id="estratégia-de-reverse-cash-and-carry" class="level1" data-number="11">
+<h1 data-number="11"><span class="header-section-number">11</span> Estratégia de <em>reverse cash-and-carry</em></h1>
+<p>Quando o preço a termo está abaixo do preço de não arbitragem, podemos realizar a estratégia inversa.</p>
+<p>A estratégia consiste em:</p>
+<ol type="1">
+<li>vender o ativo a descoberto;</li>
+<li>aplicar o dinheiro recebido;</li>
+<li>comprar o ativo no vencimento pelo preço a termo;</li>
+<li>devolver o ativo tomado emprestado.</li>
+</ol>
+<section id="hoje-1" class="level2" data-number="11.1">
+<h2 data-number="11.1" class="anchored" data-anchor-id="hoje-1"><span class="header-section-number">11.1</span> Hoje</h2>
+<p><span class="math display">\[
+\text{Venda da ação}=R\$40.
+\]</span></p>
+<p>Aplicamos os R$40 à taxa livre de risco.</p>
+</section>
+<section id="no-vencimento-1" class="level2" data-number="11.2">
+<h2 data-number="11.2" class="anchored" data-anchor-id="no-vencimento-1"><span class="header-section-number">11.2</span> No vencimento</h2>
+<p>A aplicação terá valor de aproximadamente:</p>
+<p><span class="math display">\[
+40(1,05)^{0,25}\approx R\$40,49.
+\]</span></p>
+<p>Compramos a ação pelo preço contratado de:</p>
+<p><span class="math display">\[
+R\$38.
+\]</span></p>
+<p>Devolvemos a ação ao proprietário original.</p>
+<p>O resultado, antes de custos de transação e outras fricções, é aproximadamente:</p>
+<p><span class="math display">\[
+40,49-38=2,49.
+\]</span></p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Uma ressalva importante
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>A estratégia de <em>reverse cash-and-carry</em> pressupõe que seja possível vender o ativo a descoberto e que os custos associados a essa operação sejam suficientemente baixos.</p>
+<p>Na prática, custos de financiamento, aluguel do ativo, impostos e outras fricções podem alterar a relação de arbitragem.</p>
+</div>
+</div>
+</section>
+</section>
+<section id="intuição-econômica-da-fórmula" class="level1" data-number="12">
+<h1 data-number="12"><span class="header-section-number">12</span> Intuição econômica da fórmula</h1>
+<p>A relação</p>
+<p><span class="math display">\[
+F_0=S_0(1+r)^T
+\]</span></p>
+<p>pode ser entendida de forma simples.</p>
+<p>Para possuir o ativo daqui a (T) anos, temos duas alternativas.</p>
+<section id="estratégia-a---comprar-o-ativo-hoje" class="level2" data-number="12.1">
+<h2 data-number="12.1" class="anchored" data-anchor-id="estratégia-a---comprar-o-ativo-hoje"><span class="header-section-number">12.1</span> Estratégia A - comprar o ativo hoje</h2>
+<p>Pagamos:</p>
+<p><span class="math display">\[
+S_0
+\]</span></p>
+<p>hoje e carregamos o ativo até o vencimento.</p>
+<p>O custo de financiar essa compra será:</p>
+<p><span class="math display">\[
+S_0(1+r)^T.
+\]</span></p>
+</section>
+<section id="estratégia-b---contratar-hoje-uma-compra-futura" class="level2" data-number="12.2">
+<h2 data-number="12.2" class="anchored" data-anchor-id="estratégia-b---contratar-hoje-uma-compra-futura"><span class="header-section-number">12.2</span> Estratégia B - contratar hoje uma compra futura</h2>
+<p>Em vez de comprar o ativo hoje, podemos contratar a sua compra para o vencimento por:</p>
+<p><span class="math display">\[
+F_0.
+\]</span></p>
+<p>Se as duas estratégias produzem o mesmo resultado no vencimento, os seus custos devem ser iguais.</p>
+<p>Logo:</p>
+<p><span class="math display">\[
+F_0=S_0(1+r)^T.
+\]</span></p>
+</section>
+</section>
+<section id="um-cuidado-com-a-interpretação" class="level1" data-number="13">
+<h1 data-number="13"><span class="header-section-number">13</span> Um cuidado com a interpretação</h1>
+<p>É tentador pensar:</p>
+<blockquote class="blockquote">
+<p>“Se o preço a termo é R$ 40,49, o mercado está dizendo que a ação valerá R$ 40,49 daqui a três meses.”</p>
+</blockquote>
+<p>Não necessariamente.</p>
+<p>O valor:</p>
+<p><span class="math display">\[
+R\$40,49
+\]</span></p>
+<p>é o custo de adquirir hoje o ativo e carregá-lo até o vencimento, nas condições consideradas.</p>
+<p>O preço efetivamente observado da ação daqui a três meses poderá ser:</p>
+<ul>
+<li>maior;</li>
+<li>menor;</li>
+<li>ou exatamente igual a esse valor.</li>
+</ul>
+<p>O preço a termo e o preço efetivamente observado no futuro são conceitos diferentes.</p>
+</section>
+<section id="ativos-que-geram-renda" class="level1" data-number="14">
+<h1 data-number="14"><span class="header-section-number">14</span> Ativos que geram renda</h1>
+<p>Até agora fizemos uma hipótese simplificadora:</p>
+<blockquote class="blockquote">
+<p><strong>o ativo não gera renda durante o período.</strong></p>
+</blockquote>
+<p>Mas algumas aplicações financeiras geram fluxos de caixa.</p>
+<p>Uma ação, por exemplo, pode pagar dividendos.</p>
+<p>Nesse caso, quem compra a ação hoje recebe esses dividendos durante o período.</p>
+<p>Quem compra o contrato a termo não recebe o dividendo antes do vencimento.</p>
+<p>Portanto, as duas estratégias não são mais economicamente equivalentes sem algum ajuste.</p>
+<section id="exemplo-conceitual" class="level2" data-number="14.1">
+<h2 data-number="14.1" class="anchored" data-anchor-id="exemplo-conceitual"><span class="header-section-number">14.1</span> Exemplo conceitual</h2>
+<p>Suponha que uma ação custe:</p>
+<p><span class="math display">\[
+S_0=R\$40
+\]</span></p>
+<p>e que o proprietário receba um dividendo de R$ 1 antes do vencimento.</p>
+<p>Quem compra a ação hoje recebe esse R$ 1.</p>
+<p>Quem compra o contrato a termo não recebe o dividendo antes do vencimento.</p>
+<p>Portanto, a renda do ativo reduz o custo líquido de carregá-lo.</p>
+</section>
+</section>
+<section id="preço-a-termo-com-renda-conhecida" class="level1" data-number="15">
+<h1 data-number="15"><span class="header-section-number">15</span> Preço a termo com renda conhecida</h1>
+<p>Se <span class="math inline">\(I_0\)</span> representa o valor presente da renda recebida durante o período, a relação de não arbitragem pode ser escrita como:</p>
+<p><span class="math display">\[
+\boxed{
+F_0=(S_0-I_0)(1+r)^T
+}
+\]</span></p>
+<p>A lógica permanece exatamente a mesma.</p>
+<p>O que muda é o custo líquido de carregar o ativo.</p>
+</section>
+<section id="o-conceito-de-custo-de-carregamento" class="level1" data-number="16">
+<h1 data-number="16"><span class="header-section-number">16</span> O conceito de custo de carregamento</h1>
+<p>A relação entre preço à vista e preço a termo pode ser entendida por meio do <strong>custo de carregamento</strong> (<em>cost of carry</em>).</p>
+<p>Para manter um ativo até o vencimento, podemos incorrer em custos como:</p>
+<ul>
+<li>financiamento;</li>
+<li>armazenamento;</li>
+<li>seguro;</li>
+<li>outros custos associados à posse do ativo.</li>
+</ul>
+<p>Também podemos receber benefícios ou rendimentos:</p>
+<ul>
+<li>dividendos;</li>
+<li>juros;</li>
+<li>outras receitas.</li>
+</ul>
+<p>Assim, de maneira geral:</p>
+<blockquote class="blockquote">
+<p><strong>O preço a termo reflete o custo líquido de carregar o ativo até o vencimento.</strong></p>
+</blockquote>
+<p>Essa ideia será aprofundada quando estudarmos diferentes classes de ativos.</p>
+</section>
+<section id="forward-e-futuro-são-a-mesma-coisa" class="level1" data-number="17">
+<h1 data-number="17"><span class="header-section-number">17</span> Forward e futuro são a mesma coisa?</h1>
+<p>Não exatamente.</p>
+<p>Os contratos a termo e os contratos futuros possuem uma característica econômica fundamental em comum:</p>
+<blockquote class="blockquote">
+<p>ambos estabelecem condições para uma transação que será liquidada no futuro.</p>
+</blockquote>
+<p>Mas existem diferenças importantes na forma como são negociados e organizados.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Característica</th>
+<th style="text-align: left;">Contrato a termo (<em>forward</em>)</th>
+<th style="text-align: left;">Contrato futuro</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Mercado</td>
+<td style="text-align: left;">Balcão (OTC)</td>
+<td style="text-align: left;">Bolsa</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Padronização</td>
+<td style="text-align: left;">Customizado</td>
+<td style="text-align: left;">Padronizado</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Quantidade</td>
+<td style="text-align: left;">Definida pelas partes</td>
+<td style="text-align: left;">Padronizada</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Vencimento</td>
+<td style="text-align: left;">Definido pelas partes</td>
+<td style="text-align: left;">Padronizado</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Contraparte</td>
+<td style="text-align: left;">A outra parte do contrato</td>
+<td style="text-align: left;">Câmara de compensação</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Garantias</td>
+<td style="text-align: left;">Definidas contratualmente</td>
+<td style="text-align: left;">Margem e mecanismos da bolsa</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Ajuste</td>
+<td style="text-align: left;">Normalmente no vencimento</td>
+<td style="text-align: left;">Ajustes diários</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Liquidação</td>
+<td style="text-align: left;">Física ou financeira</td>
+<td style="text-align: left;">Física ou financeira, conforme o contrato</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Flexibilidade</td>
+<td style="text-align: left;">Maior</td>
+<td style="text-align: left;">Menor</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Risco de contraparte</td>
+<td style="text-align: left;">Mais relevante</td>
+<td style="text-align: left;">Reduzido pela câmara de compensação</td>
+</tr>
+</tbody>
+</table>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Uma distinção importante
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>Forward e futuro têm a mesma lógica econômica básica, mas são instrumentos institucionalmente diferentes.</strong></p>
+<p>O <em>forward</em> é normalmente um contrato privado, negociado no mercado de balcão e customizado de acordo com as necessidades das partes.</p>
+<p>O contrato futuro é padronizado e negociado em bolsa, com mecanismos de margem, ajustes e uma câmara de compensação que reduz o risco de contraparte.</p>
+</div>
+</div>
+<p>Os contratos futuros serão estudados com mais profundidade em uma aula posterior.</p>
+</section>
+<section id="liquidação-dos-contratos" class="level1" data-number="18">
+<h1 data-number="18"><span class="header-section-number">18</span> Liquidação dos contratos</h1>
+<p>Um contrato derivativo pode ser liquidado de diferentes formas.</p>
+<section id="liquidação-física" class="level2" data-number="18.1">
+<h2 data-number="18.1" class="anchored" data-anchor-id="liquidação-física"><span class="header-section-number">18.1</span> Liquidação física</h2>
+<p>Na liquidação física, o ativo objeto do contrato é efetivamente entregue.</p>
+<p>Por exemplo, em um contrato sobre uma commodity, o vendedor entrega a quantidade especificada no contrato e o comprador realiza o pagamento correspondente.</p>
+</section>
+<section id="liquidação-financeira" class="level2" data-number="18.2">
+<h2 data-number="18.2" class="anchored" data-anchor-id="liquidação-financeira"><span class="header-section-number">18.2</span> Liquidação financeira</h2>
+<p>Na liquidação financeira, não ocorre a entrega do ativo.</p>
+<p>As partes liquidam financeiramente a diferença entre o preço estabelecido no contrato e o preço de referência observado no vencimento.</p>
+<p>Por exemplo, se o preço contratado for R$ 40 e o preço de referência no vencimento for R$ 43, a diferença será de:</p>
+<p><span class="math display">\[
+43-40=R\$3
+\]</span></p>
+<p>por unidade do ativo, conforme a posição assumida no contrato.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Atenção
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>A forma de liquidação não é o que distingue um contrato a termo de um contrato futuro.</p>
+<p>Tanto contratos a termo quanto contratos futuros podem prever liquidação física ou financeira, dependendo das características do contrato.</p>
+</div>
+</div>
+</section>
+</section>
+<section id="voltando-à-empresa-exportadora" class="level1" data-number="19">
+<h1 data-number="19"><span class="header-section-number">19</span> Voltando à empresa exportadora</h1>
+<p>Podemos agora retornar ao problema apresentado no início da aula.</p>
+<p>A empresa brasileira sabe que receberá:</p>
+<p><span class="math display">\[
+US\$50\text{ milhões}
+\]</span></p>
+<p>daqui a seis meses.</p>
+<p>O seu problema é a incerteza quanto ao valor em reais desse recebimento.</p>
+<p>Uma possibilidade é celebrar um contrato a termo de câmbio.</p>
+<p>Nesse caso, a empresa pode estabelecer hoje uma taxa para a conversão futura dos dólares em reais.</p>
+<p>Ela abre mão de parte do potencial de ganho caso o dólar suba, mas reduz a sua exposição caso o dólar caia.</p>
+<p>Essa é a lógica econômica do <strong>hedge cambial</strong>.</p>
+<p>Na próxima etapa do curso veremos como contratos futuros podem ser utilizados para realizar esse tipo de proteção em mercados organizados.</p>
+</section>
+<section id="visão-geral-da-aula" class="level1" data-number="20">
+<h1 data-number="20"><span class="header-section-number">20</span> Visão geral da aula</h1>
+<pre class="text"><code>Problema econômico
+        ↓
+Existe uma transação futura
+        ↓
+As partes podem contratar hoje
+        ↓
+Contrato a termo
+        ↓
+Qual deveria ser o preço?
+        ↓
+Princípio da não arbitragem
+        ↓
+Cash-and-carry / Reverse cash-and-carry
+        ↓
+Preço de não arbitragem
+        ↓
+F₀ = S₀(1+r)ᵀ
+        ↓
+Aplicações com renda e custos de carregamento</code></pre>
+</section>
+<section id="para-pensar" class="level1" data-number="21">
+<h1 data-number="21"><span class="header-section-number">21</span> Para pensar</h1>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Pergunta
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Uma ação custa R$ 100 hoje.</p>
+<p>A taxa livre de risco é de 10% ao ano e o vencimento do contrato a termo ocorre daqui a um ano.</p>
+<p>Não há dividendos.</p>
+<p><strong>Qual deveria ser, aproximadamente, o preço a termo?</strong></p>
+<p>Antes de fazer a conta, tente explicar economicamente por que esse deveria ser o preço.</p>
+</div>
+</div>
+</section>
+<section id="exercício" class="level1" data-number="22">
+<h1 data-number="22"><span class="header-section-number">22</span> Exercício</h1>
+<p>Considere:</p>
+<p><span class="math display">\[
+S_0=R\$100
+\]</span></p>
+<p><span class="math display">\[
+r=10\%\text{ a.a.}
+\]</span></p>
+<p><span class="math display">\[
+T=1.
+\]</span></p>
+<p>Suponha que o ativo não pague renda.</p>
+<section id="a" class="level2" data-number="22.1">
+<h2 data-number="22.1" class="anchored" data-anchor-id="a"><span class="header-section-number">22.1</span> a)</h2>
+<p>Calcule o preço a termo de não arbitragem.</p>
+</section>
+<section id="b" class="level2" data-number="22.2">
+<h2 data-number="22.2" class="anchored" data-anchor-id="b"><span class="header-section-number">22.2</span> b)</h2>
+<p>Suponha que o mercado esteja negociando o contrato a termo por R$ 120.</p>
+<p>Existe uma oportunidade de arbitragem?</p>
+</section>
+<section id="c" class="level2" data-number="22.3">
+<h2 data-number="22.3" class="anchored" data-anchor-id="c"><span class="header-section-number">22.3</span> c)</h2>
+<p>Descreva, sem utilizar fórmulas, a estratégia que poderia ser utilizada para explorar essa oportunidade.</p>
+</section>
+<section id="d" class="level2" data-number="22.4">
+<h2 data-number="22.4" class="anchored" data-anchor-id="d"><span class="header-section-number">22.4</span> d)</h2>
+<p>Agora suponha que o contrato esteja sendo negociado por R$ 90.</p>
+<p>Qual seria a estratégia de arbitragem?</p>
+</section>
+</section>
+<section id="resumo" class="level1" data-number="23">
+<h1 data-number="23"><span class="header-section-number">23</span> Resumo</h1>
+<p>Neste capítulo aprendemos que:</p>
+<ul>
+<li>um contrato a termo estabelece hoje as condições para uma transação futura;</li>
+<li>o comprador assume uma posição <em>long</em> e o vendedor uma posição <em>short</em>;</li>
+<li>arbitragem consiste em explorar inconsistências de preços para obter ganhos sem exposição ao risco de mercado, nas condições do modelo;</li>
+<li>a estratégia <em>cash-and-carry</em> pode ser utilizada quando o preço a termo está excessivamente alto;</li>
+<li>a estratégia <em>reverse cash-and-carry</em> pode ser utilizada quando o preço a termo está excessivamente baixo;</li>
+<li>para um ativo sem renda, em um mercado sem oportunidade de arbitragem,</li>
+</ul>
+<p><span class="math display">\[
+\boxed{F_0=S_0(1+r)^T};
+\]</span></p>
+<ul>
+<li>quando o ativo gera renda, a relação precisa ser ajustada;</li>
+<li>o preço a termo não deve ser confundido com uma previsão do preço futuro do ativo;</li>
+<li>a relação entre preço à vista, custo de carregamento e preço a termo é uma das aplicações fundamentais do princípio de não arbitragem;</li>
+<li>contratos a termo e contratos futuros possuem a mesma lógica econômica básica, mas diferem em sua organização institucional, padronização e mecanismos de liquidação.</li>
+</ul>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Ideia central
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>O preço a termo não precisa ser previsto. Ele pode ser determinado pela lógica de não arbitragem.</strong></p>
+<p>Essa ideia será fundamental para o estudo dos demais derivativos.</p>
+</div>
+</div>
+</section>
+<section id="próximo-capítulo" class="level1" data-number="24">
+<h1 data-number="24"><span class="header-section-number">24</span> Próximo capítulo</h1>
+<p>No próximo capítulo responderemos à seguinte pergunta:</p>
+<blockquote class="blockquote">
+<p><strong>Como uma empresa ou investidor pode utilizar contratos futuros para reduzir a sua exposição a riscos de mercado?</strong></p>
+</blockquote>
+<p>Isso nos levará ao estudo dos <strong>mercados futuros e das estratégias de hedge</strong>.</p>
+</section>
+
+</main>
+<!-- /main column -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+<script src="Capitulo_2_Contratos_a_Termo_files/libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

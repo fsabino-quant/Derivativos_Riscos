@@ -1,0 +1,1964 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.26">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Opções</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="Opcoes_Derivativos_Riscos_final_files/libs/clipboard/clipboard.min.js"></script>
+<script src="Opcoes_Derivativos_Riscos_final_files/libs/quarto-html/quarto.js" type="module"></script>
+<script src="Opcoes_Derivativos_Riscos_final_files/libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="Opcoes_Derivativos_Riscos_final_files/libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="Opcoes_Derivativos_Riscos_final_files/libs/quarto-html/popper.min.js"></script>
+<script src="Opcoes_Derivativos_Riscos_final_files/libs/quarto-html/tippy.umd.min.js"></script>
+<script src="Opcoes_Derivativos_Riscos_final_files/libs/quarto-html/anchor.min.js"></script>
+<link href="Opcoes_Derivativos_Riscos_final_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="Opcoes_Derivativos_Riscos_final_files/libs/quarto-html/quarto-syntax-highlighting-587c61ba64f3a5504c4d52d930310e48.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="Opcoes_Derivativos_Riscos_final_files/libs/bootstrap/bootstrap.min.js"></script>
+<link href="Opcoes_Derivativos_Riscos_final_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="Opcoes_Derivativos_Riscos_final_files/libs/bootstrap/bootstrap-9e3ffae467580fdb927a41352e75a2e0.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="quarto-light">
+
+<div id="quarto-content" class="page-columns page-rows-contents page-layout-article">
+<div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+  <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#objetivos-da-aula" id="toc-objetivos-da-aula" class="nav-link active" data-scroll-target="#objetivos-da-aula"><span class="header-section-number">1</span> Objetivos da aula</a></li>
+  <li><a href="#opções" id="toc-opções" class="nav-link" data-scroll-target="#opções"><span class="header-section-number">2</span> Opções</a>
+  <ul class="collapse">
+  <li><a href="#introdução-às-opções" id="toc-introdução-às-opções" class="nav-link" data-scroll-target="#introdução-às-opções"><span class="header-section-number">2.1</span> Introdução às opções</a>
+  <ul class="collapse">
+  <li><a href="#titular-e-lançador" id="toc-titular-e-lançador" class="nav-link" data-scroll-target="#titular-e-lançador"><span class="header-section-number">2.1.1</span> Titular e lançador</a></li>
+  <li><a href="#exemplo-intuitivo-seguro" id="toc-exemplo-intuitivo-seguro" class="nav-link" data-scroll-target="#exemplo-intuitivo-seguro"><span class="header-section-number">2.1.2</span> Exemplo intuitivo: seguro</a></li>
+  </ul></li>
+  <li><a href="#opções-europeias-e-americanas" id="toc-opções-europeias-e-americanas" class="nav-link" data-scroll-target="#opções-europeias-e-americanas"><span class="header-section-number">2.2</span> Opções europeias e americanas</a>
+  <ul class="collapse">
+  <li><a href="#opção-europeia" id="toc-opção-europeia" class="nav-link" data-scroll-target="#opção-europeia"><span class="header-section-number">2.2.1</span> Opção europeia</a></li>
+  <li><a href="#opção-americana" id="toc-opção-americana" class="nav-link" data-scroll-target="#opção-americana"><span class="header-section-number">2.2.2</span> Opção americana</a></li>
+  <li><a href="#por-que-isso-importa" id="toc-por-que-isso-importa" class="nav-link" data-scroll-target="#por-que-isso-importa"><span class="header-section-number">2.2.3</span> Por que isso importa?</a></li>
+  </ul></li>
+  <li><a href="#call" id="toc-call" class="nav-link" data-scroll-target="#call"><span class="header-section-number">2.3</span> Call</a>
+  <ul class="collapse">
+  <li><a href="#exemplo" id="toc-exemplo" class="nav-link" data-scroll-target="#exemplo"><span class="header-section-number">2.3.1</span> Exemplo</a></li>
+  </ul></li>
+  <li><a href="#put" id="toc-put" class="nav-link" data-scroll-target="#put"><span class="header-section-number">2.4</span> Put</a>
+  <ul class="collapse">
+  <li><a href="#exemplo-1" id="toc-exemplo-1" class="nav-link" data-scroll-target="#exemplo-1"><span class="header-section-number">2.4.1</span> Exemplo</a></li>
+  </ul></li>
+  <li><a href="#variáveis-que-afetam-o-preço-das-opções-antes-do-vencimento" id="toc-variáveis-que-afetam-o-preço-das-opções-antes-do-vencimento" class="nav-link" data-scroll-target="#variáveis-que-afetam-o-preço-das-opções-antes-do-vencimento"><span class="header-section-number">2.5</span> Variáveis que afetam o preço das opções antes do vencimento</a></li>
+  <li><a href="#payoffs-e-resultados" id="toc-payoffs-e-resultados" class="nav-link" data-scroll-target="#payoffs-e-resultados"><span class="header-section-number">2.6</span> Payoffs e resultados</a>
+  <ul class="collapse">
+  <li><a href="#payoff" id="toc-payoff" class="nav-link" data-scroll-target="#payoff"><span class="header-section-number">2.6.1</span> Payoff</a></li>
+  <li><a href="#resultado-lucroprejuízo" id="toc-resultado-lucroprejuízo" class="nav-link" data-scroll-target="#resultado-lucroprejuízo"><span class="header-section-number">2.6.2</span> Resultado (lucro/prejuízo)</a></li>
+  <li><a href="#comprador-e-vendedor" id="toc-comprador-e-vendedor" class="nav-link" data-scroll-target="#comprador-e-vendedor"><span class="header-section-number">2.6.3</span> Comprador e vendedor</a></li>
+  <li><a href="#ponto-de-equilíbrio" id="toc-ponto-de-equilíbrio" class="nav-link" data-scroll-target="#ponto-de-equilíbrio"><span class="header-section-number">2.6.4</span> Ponto de equilíbrio</a></li>
+  <li><a href="#exemplo-2" id="toc-exemplo-2" class="nav-link" data-scroll-target="#exemplo-2"><span class="header-section-number">2.6.5</span> Exemplo</a></li>
+  <li><a href="#itm-atm-e-otm" id="toc-itm-atm-e-otm" class="nav-link" data-scroll-target="#itm-atm-e-otm"><span class="header-section-number">2.6.6</span> ITM, ATM e OTM</a></li>
+  <li><a href="#resumo" id="toc-resumo" class="nav-link" data-scroll-target="#resumo"><span class="header-section-number">2.6.7</span> Resumo</a></li>
+  <li><a href="#o-que-significa-atm" id="toc-o-que-significa-atm" class="nav-link" data-scroll-target="#o-que-significa-atm"><span class="header-section-number">2.6.8</span> O que significa ATM?</a></li>
+  </ul></li>
+  <li><a href="#paridade-put-call" id="toc-paridade-put-call" class="nav-link" data-scroll-target="#paridade-put-call"><span class="header-section-number">2.7</span> Paridade put-call</a></li>
+  <li><a href="#a-lógica-da-paridade" id="toc-a-lógica-da-paridade" class="nav-link" data-scroll-target="#a-lógica-da-paridade"><span class="header-section-number">2.8</span> A lógica da paridade</a>
+  <ul class="collapse">
+  <li><a href="#carteira-a" id="toc-carteira-a" class="nav-link" data-scroll-target="#carteira-a"><span class="header-section-number">2.8.1</span> Carteira A</a></li>
+  <li><a href="#carteira-b" id="toc-carteira-b" class="nav-link" data-scroll-target="#carteira-b"><span class="header-section-number">2.8.2</span> Carteira B</a></li>
+  <li><a href="#comparando-os-dois-payoffs" id="toc-comparando-os-dois-payoffs" class="nav-link" data-scroll-target="#comparando-os-dois-payoffs"><span class="header-section-number">2.8.3</span> Comparando os dois payoffs</a></li>
+  </ul></li>
+  <li><a href="#uma-forma-intuitiva-de-lembrar" id="toc-uma-forma-intuitiva-de-lembrar" class="nav-link" data-scroll-target="#uma-forma-intuitiva-de-lembrar"><span class="header-section-number">2.9</span> Uma forma intuitiva de lembrar</a></li>
+  <li><a href="#o-que-acontece-se-a-paridade-não-for-satisfeita" id="toc-o-que-acontece-se-a-paridade-não-for-satisfeita" class="nav-link" data-scroll-target="#o-que-acontece-se-a-paridade-não-for-satisfeita"><span class="header-section-number">2.10</span> O que acontece se a paridade não for satisfeita?</a></li>
+  <li><a href="#exemplo-de-arbitragem" id="toc-exemplo-de-arbitragem" class="nav-link" data-scroll-target="#exemplo-de-arbitragem"><span class="header-section-number">2.11</span> Exemplo de arbitragem</a>
+  <ul class="collapse">
+  <li><a href="#estratégia-do-arbitrador" id="toc-estratégia-do-arbitrador" class="nav-link" data-scroll-target="#estratégia-do-arbitrador"><span class="header-section-number">2.11.1</span> Estratégia do arbitrador</a></li>
+  <li><a href="#e-no-vencimento" id="toc-e-no-vencimento" class="nav-link" data-scroll-target="#e-no-vencimento"><span class="header-section-number">2.11.2</span> E no vencimento?</a></li>
+  </ul></li>
+  <li><a href="#e-se-a-desigualdade-fosse-no-sentido-contrário" id="toc-e-se-a-desigualdade-fosse-no-sentido-contrário" class="nav-link" data-scroll-target="#e-se-a-desigualdade-fosse-no-sentido-contrário"><span class="header-section-number">2.12</span> E se a desigualdade fosse no sentido contrário?</a></li>
+  <li><a href="#exemplo-de-código-de-negociação-de-uma-opção" id="toc-exemplo-de-código-de-negociação-de-uma-opção" class="nav-link" data-scroll-target="#exemplo-de-código-de-negociação-de-uma-opção"><span class="header-section-number">2.13</span> Exemplo de código de negociação de uma opção</a>
+  <ul class="collapse">
+  <li><a href="#como-interpretar-valej730" id="toc-como-interpretar-valej730" class="nav-link" data-scroll-target="#como-interpretar-valej730"><span class="header-section-number">2.13.1</span> Como interpretar <code>VALEJ730</code>?</a></li>
+  </ul></li>
+  <li><a href="#como-obter-os-dados-para-a-planilha-de-paridade-put-call" id="toc-como-obter-os-dados-para-a-planilha-de-paridade-put-call" class="nav-link" data-scroll-target="#como-obter-os-dados-para-a-planilha-de-paridade-put-call"><span class="header-section-number">2.14</span> Como obter os dados para a planilha de paridade put-call</a>
+  <ul class="collapse">
+  <li><a href="#preço-de-ajuste-do-di1" id="toc-preço-de-ajuste-do-di1" class="nav-link" data-scroll-target="#preço-de-ajuste-do-di1"><span class="header-section-number">2.14.1</span> Preço de ajuste do DI1</a></li>
+  <li><a href="#converter-o-pu-do-di1-em-taxa" id="toc-converter-o-pu-do-di1-em-taxa" class="nav-link" data-scroll-target="#converter-o-pu-do-di1-em-taxa"><span class="header-section-number">2.14.2</span> Converter o PU do DI1 em taxa</a></li>
+  <li><a href="#outros-dados-da-planilha" id="toc-outros-dados-da-planilha" class="nav-link" data-scroll-target="#outros-dados-da-planilha"><span class="header-section-number">2.14.3</span> Outros dados da planilha</a></li>
+  </ul></li>
+  <li><a href="#relação-com-black-scholes" id="toc-relação-com-black-scholes" class="nav-link" data-scroll-target="#relação-com-black-scholes"><span class="header-section-number">2.15</span> Relação com Black-Scholes</a></li>
+  </ul></li>
+  </ul>
+<div class="quarto-alternate-formats"><h2>Other Formats</h2><ul><li><a href="Opcoes_Derivativos_Riscos_final.pdf"><i class="bi bi-file-pdf"></i>PDF</a></li></ul></div></nav>
+</div>
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Opções</h1>
+<p class="subtitle lead">Derivativos e Riscos</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="objetivos-da-aula" class="level1" data-number="1">
+<h1 data-number="1"><span class="header-section-number">1</span> Objetivos da aula</h1>
+<p>Ao final desta aula, o aluno deverá ser capaz de:</p>
+<ul>
+<li>distinguir <strong>call</strong> e <strong>put</strong>;</li>
+<li>distinguir <strong>titular</strong> e <strong>lançador</strong>;</li>
+<li>interpretar o <strong>preço de exercício (strike)</strong> e o <strong>prêmio</strong>;</li>
+<li>calcular e interpretar os <strong>payoffs</strong> de calls e puts;</li>
+<li>distinguir <strong>payoff</strong> de <strong>resultado (lucro/prejuízo)</strong>;</li>
+<li>diferenciar opções <strong>europeias</strong> e <strong>americanas</strong>;</li>
+<li>utilizar a <strong>paridade put-call</strong>;</li>
+<li>interpretar estratégias básicas com opções;</li>
+<li>entender a lógica da árvore binomial;</li>
+<li>compreender a ideia central do modelo Black-Scholes.</li>
+</ul>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Note
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Nesta aula, o foco é a <strong>estrutura econômica das opções</strong>. A precificação por Black-Scholes, as Greeks e a volatilidade implícita serão tratadas posteriormente.</p>
+</div>
+</div>
+</section>
+<section id="opções" class="level1" data-number="2">
+<h1 data-number="2"><span class="header-section-number">2</span> Opções</h1>
+<section id="introdução-às-opções" class="level2" data-number="2.1">
+<h2 data-number="2.1" class="anchored" data-anchor-id="introdução-às-opções"><span class="header-section-number">2.1</span> Introdução às opções</h2>
+<p>Uma <strong>opção</strong> é um contrato derivativo que dá ao comprador (titular) um <strong>direito</strong>, mas não uma obrigação, de realizar uma operação (comprar ou vender) sobre um ativo-objeto segundo condições previamente definidas (em determinada data por um preço (exercício) previamente especificado).</p>
+<p>As duas formas básicas são:</p>
+<ul>
+<li><strong>call (opção de compra):</strong> direito de comprar o ativo-objeto;</li>
+<li><strong>put (opção de venda):</strong> direito de vender o ativo-objeto.</li>
+</ul>
+<p>O contrato especifica, entre outras coisas:</p>
+<ul>
+<li>o <strong>ativo-objeto</strong>;</li>
+<li>o <strong>preço de exercício</strong>, ou <em>strike</em> <span class="math inline">\(K\)</span>;</li>
+<li>a <strong>data de vencimento</strong>;</li>
+<li>a quantidade do ativo coberta pelo contrato.</li>
+</ul>
+<section id="titular-e-lançador" class="level3" data-number="2.1.1">
+<h3 data-number="2.1.1" class="anchored" data-anchor-id="titular-e-lançador"><span class="header-section-number">2.1.1</span> Titular e lançador</h3>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Posição</th>
+<th>O que possui/assume?</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Titular (comprador)</strong></td>
+<td>possui um direito</td>
+</tr>
+<tr class="even">
+<td><strong>Lançador (vendedor)</strong></td>
+<td>assume uma obrigação</td>
+</tr>
+</tbody>
+</table>
+<p>O titular <strong>paga o prêmio</strong> para adquirir o direito.</p>
+<p>O lançador vende o contrato de opção para o titular por um <strong>prêmio</strong> e assume a obrigação de atender ao exercício, caso o titular exerça a opção.</p>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Important
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>Comprador:</strong> direito, sem obrigação de exercer.</p>
+<p><strong>Vendedor:</strong> obrigação caso o comprador exerça.</p>
+</div>
+</div>
+</section>
+<section id="exemplo-intuitivo-seguro" class="level3" data-number="2.1.2">
+<h3 data-number="2.1.2" class="anchored" data-anchor-id="exemplo-intuitivo-seguro"><span class="header-section-number">2.1.2</span> Exemplo intuitivo: seguro</h3>
+<p>Uma opção pode ser entendida inicialmente como uma forma de <strong>seguro</strong>.</p>
+<p>Ao comprar uma proteção, pagamos um prêmio para obter o direito de utilizá-la caso um evento adverso ocorra.</p>
+<p>Por exemplo, um investidor que possui uma ação pode comprar uma <strong>put</strong> para limitar sua perda caso o preço da ação caia.</p>
+<p>A analogia não é perfeita, mas ajuda a entender a ideia econômica: <strong>paga-se antecipadamente por uma proteção contingente</strong>.</p>
+</section>
+</section>
+<section id="opções-europeias-e-americanas" class="level2" data-number="2.2">
+<h2 data-number="2.2" class="anchored" data-anchor-id="opções-europeias-e-americanas"><span class="header-section-number">2.2</span> Opções europeias e americanas</h2>
+<p>A diferença está no <strong>momento em que o exercício pode ocorrer</strong>.</p>
+<section id="opção-europeia" class="level3" data-number="2.2.1">
+<h3 data-number="2.2.1" class="anchored" data-anchor-id="opção-europeia"><span class="header-section-number">2.2.1</span> Opção europeia</h3>
+<p>Só pode ser exercida <strong>na data de vencimento</strong>.</p>
+</section>
+<section id="opção-americana" class="level3" data-number="2.2.2">
+<h3 data-number="2.2.2" class="anchored" data-anchor-id="opção-americana"><span class="header-section-number">2.2.2</span> Opção americana</h3>
+<p>Pode ser exercida <strong>a qualquer momento até o vencimento</strong>.</p>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Important
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>“Europeia” e “americana” descrevem o <strong>estilo de exercício</strong>, e não o local onde a opção é negociada.</p>
+</div>
+</div>
+</section>
+<section id="por-que-isso-importa" class="level3" data-number="2.2.3">
+<h3 data-number="2.2.3" class="anchored" data-anchor-id="por-que-isso-importa"><span class="header-section-number">2.2.3</span> Por que isso importa?</h3>
+<p>Uma opção americana oferece ao titular uma possibilidade adicional: <strong>exercer antes do vencimento</strong>.</p>
+<p>Para opções europeias, o payoff é determinado exclusivamente na data <span class="math inline">\(T\)</span>.</p>
+<p>Para opções americanas, existe também a decisão de <strong>quando exercer</strong>.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Note
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>A possibilidade de exercício antecipado torna a precificação de opções americanas mais complexa. A precificação detalhada será tratada posteriormente.</p>
+</div>
+</div>
+</section>
+</section>
+<section id="call" class="level2" data-number="2.3">
+<h2 data-number="2.3" class="anchored" data-anchor-id="call"><span class="header-section-number">2.3</span> Call</h2>
+<p>Uma <strong>call</strong> dá ao titular o direito de comprar o ativo-objeto por <span class="math inline">\(K\)</span> (preço de exercício).</p>
+<p>Na data de vencimento, se o preço à vista for <span class="math inline">\(S_T\)</span>:</p>
+<p><span class="math display">\[
+\text{Payoff da call}=\max(S_T-K,0)
+\]</span></p>
+<p>Se <span class="math inline">\(S_T&gt;K\)</span>, vale a pena exercer. Isto é, exerce se a cotação à vista do ativo &gt; preço do exercício.</p>
+<p>Se <span class="math inline">\(S_T\leq K\)</span>, não vale a pena exercer: é possível comprar o ativo no mercado por um preço menor ou igual.</p>
+<section id="exemplo" class="level3" data-number="2.3.1">
+<h3 data-number="2.3.1" class="anchored" data-anchor-id="exemplo"><span class="header-section-number">2.3.1</span> Exemplo</h3>
+<p>Considere:</p>
+<p><span class="math display">\[K=100\]</span></p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: right;"><span class="math inline">\(S_T\)</span></th>
+<th style="text-align: center;">Exercício?</th>
+<th style="text-align: right;">Payoff</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">80</td>
+<td style="text-align: center;">Não</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">90</td>
+<td style="text-align: center;">Não</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">100</td>
+<td style="text-align: center;">Indiferente</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">110</td>
+<td style="text-align: center;">Sim</td>
+<td style="text-align: right;">10</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">130</td>
+<td style="text-align: center;">Sim</td>
+<td style="text-align: right;">30</td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="put" class="level2" data-number="2.4">
+<h2 data-number="2.4" class="anchored" data-anchor-id="put"><span class="header-section-number">2.4</span> Put</h2>
+<p>Uma <strong>put</strong> dá ao titular o direito de vender o ativo-objeto por <span class="math inline">\(K\)</span>.</p>
+<p>Na data de vencimento:</p>
+<p><span class="math display">\[
+\text{Payoff da put}=\max(K-S_T,0)
+\]</span></p>
+<p>Se <span class="math inline">\(S_T&lt;K\)</span>, vale a pena exercer.</p>
+<p>Se <span class="math inline">\(S_T\geq K\)</span>, não vale a pena exercer: é possível vender o ativo no mercado por um preço maior ou igual.</p>
+<section id="exemplo-1" class="level3" data-number="2.4.1">
+<h3 data-number="2.4.1" class="anchored" data-anchor-id="exemplo-1"><span class="header-section-number">2.4.1</span> Exemplo</h3>
+<p>Considere novamente:</p>
+<p><span class="math display">\[K=100\]</span></p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: right;"><span class="math inline">\(S_T\)</span></th>
+<th style="text-align: center;">Exercício?</th>
+<th style="text-align: right;">Payoff</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">70</td>
+<td style="text-align: center;">Sim</td>
+<td style="text-align: right;">30</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">80</td>
+<td style="text-align: center;">Sim</td>
+<td style="text-align: right;">20</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">100</td>
+<td style="text-align: center;">Indiferente</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">110</td>
+<td style="text-align: center;">Não</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">130</td>
+<td style="text-align: center;">Não</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table>
+<p><img src="imagens/premio_opcao.png" class="img-fluid"></p>
+<p>Desenho correto.</p>
+<p><img src="imagens/premio_opcao2.png" class="img-fluid"></p>
+<p>Quanto maior a volatilidade de um ativo subjacente, mais possíveis caminhos de preço ele pode seguir. Isso ocorre porque a volatilidade afeta diretamente a probabilidade de o ativo atingir preços mais distantes do nível atual em um determinado período.</p>
+</section>
+</section>
+<section id="variáveis-que-afetam-o-preço-das-opções-antes-do-vencimento" class="level2" data-number="2.5">
+<h2 data-number="2.5" class="anchored" data-anchor-id="variáveis-que-afetam-o-preço-das-opções-antes-do-vencimento"><span class="header-section-number">2.5</span> Variáveis que afetam o preço das opções antes do vencimento</h2>
+<p>As principais variáveis que afetam o preço de uma opção são:</p>
+<ul>
+<li><span class="math inline">\(S\)</span>: preço à vista do ativo-objeto;</li>
+<li><span class="math inline">\(K\)</span> ou <span class="math inline">\(E\)</span>: preço de exercício (<em>strike</em>);</li>
+<li><span class="math inline">\(r\)</span>: taxa de juros livre de risco (por exemplo, o futuro de DI1);</li>
+<li><span class="math inline">\(T\)</span>: tempo até o vencimento;</li>
+<li><span class="math inline">\(\sigma\)</span>: volatilidade do ativo-objeto (precisa ser estimada).</li>
+</ul>
+<p>Todas essas variáveis são fundamentais para calcular o valor de uma opção e entender como o seu prêmio pode se valorizar ou desvalorizar ao longo do tempo.</p>
+<p>Modelos matemáticos de precificação, como o <strong>Black-Scholes</strong>, utilizam essas variáveis para determinar o preço teórico das opções.</p>
+</section>
+<section id="payoffs-e-resultados" class="level2" data-number="2.6">
+<h2 data-number="2.6" class="anchored" data-anchor-id="payoffs-e-resultados"><span class="header-section-number">2.6</span> Payoffs e resultados</h2>
+<p>É importante separar duas ideias.</p>
+<section id="payoff" class="level3" data-number="2.6.1">
+<h3 data-number="2.6.1" class="anchored" data-anchor-id="payoff"><span class="header-section-number">2.6.1</span> Payoff</h3>
+<p>O <strong>payoff</strong> mede o valor gerado pelo exercício da opção no vencimento.</p>
+<p>Para uma call:</p>
+<p><span class="math display">\[
+\boxed{C_T=\max(S_T-K,0)}
+\]</span></p>
+<p>Para uma put:</p>
+<p><span class="math display">\[
+\boxed{P_T=\max(K-S_T,0)}
+\]</span></p>
+</section>
+<section id="resultado-lucroprejuízo" class="level3" data-number="2.6.2">
+<h3 data-number="2.6.2" class="anchored" data-anchor-id="resultado-lucroprejuízo"><span class="header-section-number">2.6.2</span> Resultado (lucro/prejuízo)</h3>
+<p>O comprador pagou um prêmio no início.</p>
+<p>Se o prêmio da call for <span class="math inline">\(c_0\)</span>, o resultado de uma call comprada é:</p>
+<p><span class="math display">\[
+\boxed{\Pi_C=\max(S_T-K,0)-c_0}
+\]</span></p>
+<p>Se o prêmio da put for <span class="math inline">\(p_0\)</span>:</p>
+<p><span class="math display">\[
+\boxed{\Pi_P=\max(K-S_T,0)-p_0}
+\]</span></p>
+<p>Portanto:</p>
+<p><span class="math display">\[
+\text{Resultado}=\text{Payoff}-\text{prêmio pago}
+\]</span></p>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Warning
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Não confunda <strong>payoff</strong> com <strong>lucro</strong>.</p>
+<p>Uma call pode ter payoff positivo e ainda assim gerar prejuízo se o payoff for menor que o prêmio pago.</p>
+</div>
+</div>
+</section>
+<section id="comprador-e-vendedor" class="level3" data-number="2.6.3">
+<h3 data-number="2.6.3" class="anchored" data-anchor-id="comprador-e-vendedor"><span class="header-section-number">2.6.3</span> Comprador e vendedor</h3>
+<p>Para o lançador, o sinal é invertido.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Posição</th>
+<th>Payoff</th>
+<th>Resultado</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Long call</td>
+<td><span class="math inline">\(\max(S_T-K,0)\)</span></td>
+<td>payoff <span class="math inline">\(-c_0\)</span></td>
+</tr>
+<tr class="even">
+<td>Short call</td>
+<td><span class="math inline">\(-\max(S_T-K,0)\)</span></td>
+<td><span class="math inline">\(c_0-\)</span> payoff</td>
+</tr>
+<tr class="odd">
+<td>Long put</td>
+<td><span class="math inline">\(\max(K-S_T,0)\)</span></td>
+<td>payoff <span class="math inline">\(-p_0\)</span></td>
+</tr>
+<tr class="even">
+<td>Short put</td>
+<td><span class="math inline">\(-\max(K-S_T,0)\)</span></td>
+<td><span class="math inline">\(p_0-\)</span> payoff</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="ponto-de-equilíbrio" class="level3" data-number="2.6.4">
+<h3 data-number="2.6.4" class="anchored" data-anchor-id="ponto-de-equilíbrio"><span class="header-section-number">2.6.4</span> Ponto de equilíbrio</h3>
+<p>O <strong>break-even</strong> é o preço do ativo no vencimento que faz o resultado ser zero.</p>
+<section id="call-comprada" class="level4" data-number="2.6.4.1">
+<h4 data-number="2.6.4.1" class="anchored" data-anchor-id="call-comprada"><span class="header-section-number">2.6.4.1</span> Call comprada</h4>
+<p><span class="math display">\[
+\max(S_T-K,0)-c_0=0
+\]</span></p>
+<p>Logo:</p>
+<p><span class="math display">\[
+\boxed{S_T=K+c_0}
+\]</span></p>
+</section>
+<section id="put-comprada" class="level4" data-number="2.6.4.2">
+<h4 data-number="2.6.4.2" class="anchored" data-anchor-id="put-comprada"><span class="header-section-number">2.6.4.2</span> Put comprada</h4>
+<p><span class="math display">\[
+\max(K-S_T,0)-p_0=0
+\]</span></p>
+<p>Logo:</p>
+<p><span class="math display">\[
+\boxed{S_T=K-p_0}
+\]</span></p>
+</section>
+</section>
+<section id="exemplo-2" class="level3" data-number="2.6.5">
+<h3 data-number="2.6.5" class="anchored" data-anchor-id="exemplo-2"><span class="header-section-number">2.6.5</span> Exemplo</h3>
+<p>Considere uma call com:</p>
+<p><span class="math display">\[K=100,\qquad c_0=5\]</span></p>
+<p>O break-even é:</p>
+<p><span class="math display">\[100+5=105\]</span></p>
+<p>Abaixo de 105, o comprador da call tem prejuízo. Acima de 105, começa a obter lucro.</p>
+</section>
+<section id="itm-atm-e-otm" class="level3" data-number="2.6.6">
+<h3 data-number="2.6.6" class="anchored" data-anchor-id="itm-atm-e-otm"><span class="header-section-number">2.6.6</span> ITM, ATM e OTM</h3>
+<p>As opções também podem ser classificadas de acordo com a sua <strong>moneyness</strong>, isto é, pela relação entre o preço do ativo-objeto (<span class="math inline">\(S\)</span>) e o preço de exercício (<span class="math inline">\(K\)</span>).</p>
+<ul>
+<li><strong>ITM (In the Money):</strong> opção <strong>dentro do dinheiro</strong>;</li>
+<li><strong>ATM (At the Money):</strong> opção <strong>no dinheiro</strong>;</li>
+<li><strong>OTM (Out of the Money):</strong> opção <strong>fora do dinheiro</strong>.</li>
+</ul>
+<p><strong>Call:</strong></p>
+<ul>
+<li><strong>ITM:</strong> <span class="math inline">\(S&gt;K\)</span>;</li>
+<li><strong>ATM:</strong> <span class="math inline">\(S\approx K\)</span>;</li>
+<li><strong>OTM:</strong> <span class="math inline">\(S&lt;K\)</span>.</li>
+</ul>
+<p><strong>Put:</strong></p>
+<ul>
+<li><strong>ITM:</strong> <span class="math inline">\(S&lt;K\)</span>;</li>
+<li><strong>ATM:</strong> <span class="math inline">\(S\approx K\)</span>;</li>
+<li><strong>OTM:</strong> <span class="math inline">\(S&gt;K\)</span>.</li>
+</ul>
+<p>Essa classificação determina a situação econômica do exercício da opção.</p>
+<p>Quando <span class="math inline">\(S&gt;K\)</span>, o exercício da call seria economicamente favorável, pois o titular pode comprar o ativo por <span class="math inline">\(K\)</span>, enquanto o seu valor de mercado é <span class="math inline">\(S&gt;K\)</span>.</p>
+<p>Quando <span class="math inline">\(S&lt;K\)</span>, o exercício da put seria economicamente favorável, pois o titular pode vender o ativo por <span class="math inline">\(K\)</span>, enquanto o seu valor de mercado é apenas <span class="math inline">\(S&lt;K\)</span>.</p>
+</section>
+<section id="resumo" class="level3" data-number="2.6.7">
+<h3 data-number="2.6.7" class="anchored" data-anchor-id="resumo"><span class="header-section-number">2.6.7</span> Resumo</h3>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Situação</th>
+<th>Call</th>
+<th>Put</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>ITM</strong></td>
+<td><span class="math inline">\(S&gt;K\)</span></td>
+<td><span class="math inline">\(S&lt;K\)</span></td>
+</tr>
+<tr class="even">
+<td><strong>ATM</strong></td>
+<td><span class="math inline">\(S\approx K\)</span></td>
+<td><span class="math inline">\(S\approx K\)</span></td>
+</tr>
+<tr class="odd">
+<td><strong>OTM</strong></td>
+<td><span class="math inline">\(S&lt;K\)</span></td>
+<td><span class="math inline">\(S&gt;K\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>A lógica econômica pode ser resumida assim:</p>
+<blockquote class="blockquote">
+<p><strong>Call:</strong> quanto maior <span class="math inline">\(S\)</span> em relação a <span class="math inline">\(K\)</span>, mais favorável é o exercício.</p>
+<p><strong>Put:</strong> quanto menor <span class="math inline">\(S\)</span> em relação a <span class="math inline">\(K\)</span>, mais favorável é o exercício.</p>
+</blockquote>
+</section>
+<section id="o-que-significa-atm" class="level3" data-number="2.6.8">
+<h3 data-number="2.6.8" class="anchored" data-anchor-id="o-que-significa-atm"><span class="header-section-number">2.6.8</span> O que significa ATM?</h3>
+<p>No sentido estrito:</p>
+<p><span class="math display">\[
+\boxed{S=K}
+\]</span></p>
+<p>é o ponto de transição entre ITM e OTM.</p>
+<p>Na prática, entretanto, os strikes disponíveis no mercado são discretos. Por isso, uma opção pode ser considerada <strong>ATM quando seu strike está suficientemente próximo do preço do ativo</strong>.</p>
+<p>Não existe um intervalo percentual universal que determine os limites de ATM. A convenção pode variar de acordo com o mercado e com o objetivo da análise.</p>
+<p>Por exemplo, se:</p>
+<p><span class="math display">\[
+S=103
+\]</span></p>
+<p>e os strikes disponíveis são:</p>
+<p><span class="math display">\[
+100,\quad105,
+\]</span></p>
+<p>uma classificação simples baseada na proximidade pode considerar o strike mais próximo de <span class="math inline">\(S\)</span>, neste caso <span class="math inline">\(K=105\)</span>, como ATM. Trata-se, porém, de uma <strong>convenção</strong>, e não de uma regra universal.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Note
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>ATM não significa que a opção tenha preço zero. Quando <span class="math inline">\(S\approx K\)</span>, o seu <strong>valor intrínseco</strong> é aproximadamente zero, mas ela pode apresentar <strong>valor temporal</strong> (a possibilidade futura em valor) e, portanto, ter prêmio positivo.</p>
+<p>Em contextos mais avançados de precificação e volatilidade, também podem ser utilizadas definições de ATM baseadas no <strong>preço forward</strong> ou no <strong>delta</strong>. Essas convenções serão tratadas separadamente.</p>
+</div>
+</div>
+</section>
+</section>
+<section id="paridade-put-call" class="level2" data-number="2.7">
+<h2 data-number="2.7" class="anchored" data-anchor-id="paridade-put-call"><span class="header-section-number">2.7</span> Paridade put-call</h2>
+<p>A <strong>paridade put-call</strong> relaciona os preços de uma <strong>call</strong> e de uma <strong>put europeias</strong> que possuem:</p>
+<ul>
+<li>o mesmo ativo-objeto;</li>
+<li>o mesmo preço de exercício <span class="math inline">\(K\)</span>;</li>
+<li>o mesmo vencimento <span class="math inline">\(T\)</span>.</li>
+</ul>
+<p>No caso de um ativo que <strong>não paga dividendos</strong>:</p>
+<p><span class="math display">\[
+\boxed{C_0+Ke^{-rT}=P_0+S_0}
+\]</span></p>
+<p>ou, isolando o preço da put:</p>
+<p><span class="math display">\[
+\boxed{P_0=C_0+Ke^{-rT}-S_0}
+\]</span></p>
+<p>onde:</p>
+<ul>
+<li><span class="math inline">\(C_0\)</span> = preço da call;</li>
+<li><span class="math inline">\(P_0\)</span> = preço da put;</li>
+<li><span class="math inline">\(S_0\)</span> = preço à vista do ativo-objeto;</li>
+<li><span class="math inline">\(K\)</span> = preço de exercício;</li>
+<li><span class="math inline">\(r\)</span> = taxa livre de risco em capitalização contínua;</li>
+<li><span class="math inline">\(T\)</span> = tempo até o vencimento.</li>
+</ul>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Important
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>A paridade put-call é uma <strong>relação de não arbitragem</strong>. Se duas carteiras têm os mesmos fluxos de caixa em todos os estados possíveis no vencimento, elas devem ter o mesmo valor hoje.</p>
+</div>
+</div>
+</section>
+<section id="a-lógica-da-paridade" class="level2" data-number="2.8">
+<h2 data-number="2.8" class="anchored" data-anchor-id="a-lógica-da-paridade"><span class="header-section-number">2.8</span> A lógica da paridade</h2>
+<p>A relação fica mais intuitiva quando comparamos duas carteiras.</p>
+<section id="carteira-a" class="level3" data-number="2.8.1">
+<h3 data-number="2.8.1" class="anchored" data-anchor-id="carteira-a"><span class="header-section-number">2.8.1</span> Carteira A</h3>
+<p>A primeira carteira é formada por:</p>
+<ul>
+<li>compra de uma <strong>call europeia</strong>;</li>
+<li>aplicação de <span class="math inline">\(Ke^{-rT}\)</span> à taxa livre de risco.</li>
+</ul>
+<p>Seu valor hoje é:</p>
+<p><span class="math display">\[
+C_0+Ke^{-rT}.
+\]</span></p>
+<p>No vencimento, a aplicação terá valor <span class="math inline">\(K\)</span>. A call terá payoff:</p>
+<p><span class="math display">\[
+\max(S_T-K,0).
+\]</span></p>
+<p>Portanto, o payoff da carteira será:</p>
+<p><span class="math display">\[
+\max(S_T-K,0)+K.
+\]</span> <strong>Exemplo:</strong> suponha <span class="math inline">\(S_T=120\)</span> e <span class="math inline">\(K=100\)</span>.</p>
+<ul>
+<li><strong>Call:</strong> <span class="math display">\[
+\max(120-100,0)=20.
+\]</span></li>
+<li><strong>Aplicação:</strong> no vencimento, valerá <span class="math display">\[
+K=100.
+\]</span></li>
+<li><strong>Carteira:</strong> <span class="math display">\[
+20+100=120.
+\]</span></li>
+</ul>
+<p>Agora suponha <span class="math inline">\(S_T=80\)</span>.</p>
+<ul>
+<li><strong>Call:</strong> <span class="math display">\[
+\max(80-100,0)=0.
+\]</span></li>
+<li><strong>Aplicação:</strong> <span class="math display">\[
+K=100.
+\]</span></li>
+<li><strong>Carteira:</strong> <span class="math display">\[
+0+100=100.
+\]</span></li>
+</ul>
+<p>Assim, em ambos os casos:</p>
+<p><span class="math display">\[
+\boxed{\max(S_T-K,0)+K=\max(S_T,K)}
+\]</span></p>
+<p>A carteira terá, portanto, no vencimento, o maior valor entre <span class="math inline">\(S_T\)</span> e <span class="math inline">\(K\)</span>.</p>
+</section>
+<section id="carteira-b" class="level3" data-number="2.8.2">
+<h3 data-number="2.8.2" class="anchored" data-anchor-id="carteira-b"><span class="header-section-number">2.8.2</span> Carteira B</h3>
+<p>A segunda carteira é formada por:</p>
+<ul>
+<li>compra do <strong>ativo-objeto</strong>;</li>
+<li>compra de uma <strong>put europeia</strong> com o mesmo preço de exercício <span class="math inline">\(K\)</span> da call e mesma data de vencimento <span class="math inline">\(T\)</span>.</li>
+</ul>
+<p>O seu valor hoje é:</p>
+<p><span class="math display">\[
+S_0+P_0.
+\]</span></p>
+<p>No vencimento, o seu payoff será:</p>
+<p><span class="math display">\[
+S_T+\max(K-S_T,0).
+\]</span></p>
+<p><strong>Exemplo:</strong> suponha <span class="math inline">\(S_T=80\)</span> e <span class="math inline">\(K=100\)</span>.</p>
+<ul>
+<li><p><strong>Ativo-objeto:</strong> <span class="math display">\[
+S_T=80.
+\]</span></p></li>
+<li><p><strong>Put:</strong> como <span class="math inline">\(S_T&lt;K\)</span>, a put é exercida: <span class="math display">\[
+\max(100-80,0)=20.
+\]</span></p></li>
+<li><p><strong>Carteira:</strong> <span class="math display">\[
+80+20=100.
+\]</span></p></li>
+</ul>
+<p>Agora suponha <span class="math inline">\(S_T=120\)</span>.</p>
+<ul>
+<li><p><strong>Ativo-objeto:</strong> <span class="math display">\[
+S_T=120.
+\]</span></p></li>
+<li><p><strong>Put:</strong> como <span class="math inline">\(S_T&gt;K\)</span>, a put não é exercida: <span class="math display">\[
+\max(100-120,0)=0.
+\]</span></p></li>
+<li><p><strong>Carteira:</strong> <span class="math display">\[
+120+0=120.
+\]</span></p></li>
+</ul>
+<p>Assim:</p>
+<p><span class="math display">\[
+\boxed{
+S_T+\max(K-S_T,0)=\max(S_T,K)
+}
+\]</span></p>
+</section>
+<section id="comparando-os-dois-payoffs" class="level3" data-number="2.8.3">
+<h3 data-number="2.8.3" class="anchored" data-anchor-id="comparando-os-dois-payoffs"><span class="header-section-number">2.8.3</span> Comparando os dois payoffs</h3>
+<p>Há dois cenários possíveis.</p>
+<section id="se-s_tk" class="level4" data-number="2.8.3.1">
+<h4 data-number="2.8.3.1" class="anchored" data-anchor-id="se-s_tk"><span class="header-section-number">2.8.3.1</span> Se <span class="math inline">\(S_T&gt;K\)</span></h4>
+<p>A call é exercida e a put não tem valor:</p>
+<p><span class="math display">\[
+\text{Carteira A}
+=
+(S_T-K)+K
+=
+S_T
+\]</span></p>
+<p>e</p>
+<p><span class="math display">\[
+\text{Carteira B}
+=
+S_T+0
+=
+S_T.
+\]</span></p>
+</section>
+<section id="se-s_tk-1" class="level4" data-number="2.8.3.2">
+<h4 data-number="2.8.3.2" class="anchored" data-anchor-id="se-s_tk-1"><span class="header-section-number">2.8.3.2</span> Se <span class="math inline">\(S_T&lt;K\)</span></h4>
+<p>A call não é exercida e a put é exercida:</p>
+<p><span class="math display">\[
+\text{Carteira A}
+=
+0+K
+=
+K
+\]</span></p>
+<p>e</p>
+<p><span class="math display">\[
+\text{Carteira B}
+=
+S_T+(K-S_T)
+=
+K.
+\]</span></p>
+<p>Assim, nos dois cenários:</p>
+<p><span class="math display">\[
+\boxed{
+\text{Payoff da Carteira A}
+=
+\text{Payoff da Carteira B}
+=
+\max(S_T,K)
+}
+\]</span></p>
+<p>Portanto, pela ausência de arbitragem:</p>
+<p><span class="math display">\[
+\boxed{C_0+Ke^{-rT}=S_0+P_0}
+\]</span></p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="imagens/paridade_put_call_carteiras.png" class="img-fluid figure-img"></p>
+<figcaption>Duas carteiras e os payoffs no vencimento</figcaption>
+</figure>
+</div>
+</section>
+</section>
+</section>
+<section id="uma-forma-intuitiva-de-lembrar" class="level2" data-number="2.9">
+<h2 data-number="2.9" class="anchored" data-anchor-id="uma-forma-intuitiva-de-lembrar"><span class="header-section-number">2.9</span> Uma forma intuitiva de lembrar</h2>
+<p>A combinação</p>
+<p><span class="math display">\[
+\boxed{\text{call}+\text{aplicação de }Ke^{-rT}}
+\]</span></p>
+<p>permite obter, no vencimento, o maior entre <span class="math inline">\(S_T\)</span> e <span class="math inline">\(K\)</span>.</p>
+<p>A combinação</p>
+<p><span class="math display">\[
+\boxed{\text{ativo}+\text{put}}
+\]</span></p>
+<p>faz exatamente a mesma coisa.</p>
+<p>Por isso, as duas carteiras devem custar o mesmo hoje.</p>
+</section>
+<section id="o-que-acontece-se-a-paridade-não-for-satisfeita" class="level2" data-number="2.10">
+<h2 data-number="2.10" class="anchored" data-anchor-id="o-que-acontece-se-a-paridade-não-for-satisfeita"><span class="header-section-number">2.10</span> O que acontece se a paridade não for satisfeita?</h2>
+<p>Se:</p>
+<p><span class="math display">\[
+C_0+Ke^{-rT}\neq P_0+S_0,
+\]</span></p>
+<p>as duas carteiras, que produzem o mesmo payoff no vencimento, teriam preços diferentes hoje.</p>
+<p>Em um mercado ideal, sem custos de transação, impostos, restrições de financiamento ou outras fricções, essa diferença criaria uma <strong>oportunidade de arbitragem</strong>.</p>
+<p>A ideia é simples:</p>
+<blockquote class="blockquote">
+<p><strong>vender a carteira relativamente cara e comprar a carteira relativamente barata.</strong></p>
+</blockquote>
+<p>O fluxo inicial é positivo e, no vencimento, os fluxos das duas posições se compensam.</p>
+</section>
+<section id="exemplo-de-arbitragem" class="level2" data-number="2.11">
+<h2 data-number="2.11" class="anchored" data-anchor-id="exemplo-de-arbitragem"><span class="header-section-number">2.11</span> Exemplo de arbitragem</h2>
+<p>Considere:</p>
+<p><span class="math display">\[
+S_0=100,\qquad K=100,\qquad r=5\%,\qquad T=1.
+\]</span></p>
+<p>O valor presente do preço de exercício é:</p>
+<p><span class="math display">\[
+Ke^{-rT}
+=
+100e^{-0,05}
+\approx95,12.
+\]</span></p>
+<p>Suponha que os preços de mercado sejam:</p>
+<p><span class="math display">\[
+C_0=10,\qquad P_0=4.
+\]</span></p>
+<p>Então:</p>
+<p><span class="math display">\[
+C_0+Ke^{-rT}
+=
+10+95,12
+=
+105,12
+\]</span></p>
+<p>enquanto:</p>
+<p><span class="math display">\[
+P_0+S_0
+=
+4+100
+=
+104.
+\]</span></p>
+<p>A Carteira A está <strong>R$ 1,12 mais cara</strong> que a Carteira B.</p>
+<section id="estratégia-do-arbitrador" class="level3" data-number="2.11.1">
+<h3 data-number="2.11.1" class="anchored" data-anchor-id="estratégia-do-arbitrador"><span class="header-section-number">2.11.1</span> Estratégia do arbitrador</h3>
+<p>O arbitrador:</p>
+<ol type="1">
+<li><strong>vende a Carteira A</strong>;</li>
+<li><strong>compra a Carteira B</strong>.</li>
+</ol>
+<p>Isso significa:</p>
+<ul>
+<li>vender a call;</li>
+<li>tomar emprestado <span class="math inline">\(Ke^{-rT}=95,12\)</span>;</li>
+<li>comprar o ativo por R$ 100;</li>
+<li>comprar a put por R$ 4.</li>
+</ul>
+<p>O fluxo inicial é:</p>
+<p><span class="math display">\[
++10+95,12-100-4
+=
+\boxed{+1,12}.
+\]</span></p>
+<p>O arbitrador recebe R$ 1,12 imediatamente.</p>
+</section>
+<section id="e-no-vencimento" class="level3" data-number="2.11.2">
+<h3 data-number="2.11.2" class="anchored" data-anchor-id="e-no-vencimento"><span class="header-section-number">2.11.2</span> E no vencimento?</h3>
+<section id="cenário-1-s_tk" class="level4" data-number="2.11.2.1">
+<h4 data-number="2.11.2.1" class="anchored" data-anchor-id="cenário-1-s_tk"><span class="header-section-number">2.11.2.1</span> Cenário 1: <span class="math inline">\(S_T&gt;K\)</span></h4>
+<p>A call vendida gera:</p>
+<p><span class="math display">\[
+-(S_T-K).
+\]</span></p>
+<p>O empréstimo precisa ser pago:</p>
+<p><span class="math display">\[
+-K.
+\]</span></p>
+<p>O ativo comprado vale:</p>
+<p><span class="math display">\[
++S_T.
+\]</span></p>
+<p>A put não é exercida:</p>
+<p><span class="math display">\[
+0.
+\]</span></p>
+<p>Logo:</p>
+<p><span class="math display">\[
+-(S_T-K)-K+S_T=0.
+\]</span></p>
+</section>
+<section id="cenário-2-s_tk" class="level4" data-number="2.11.2.2">
+<h4 data-number="2.11.2.2" class="anchored" data-anchor-id="cenário-2-s_tk"><span class="header-section-number">2.11.2.2</span> Cenário 2: <span class="math inline">\(S_T&lt;K\)</span></h4>
+<p>A call vendida não gera pagamento:</p>
+<p><span class="math display">\[
+0.
+\]</span></p>
+<p>O empréstimo continua gerando:</p>
+<p><span class="math display">\[
+-K.
+\]</span></p>
+<p>O ativo vale:</p>
+<p><span class="math display">\[
++S_T.
+\]</span></p>
+<p>A put comprada gera:</p>
+<p><span class="math display">\[
++(K-S_T).
+\]</span></p>
+<p>Logo:</p>
+<p><span class="math display">\[
+0-K+S_T+(K-S_T)=0.
+\]</span></p>
+<p>Em ambos os cenários:</p>
+<p><span class="math display">\[
+\boxed{\text{Fluxo no vencimento}=0}
+\]</span></p>
+<p>mas o arbitrador recebeu R$ 1,12 no início.</p>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Important
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Esse é o ponto central da arbitragem: <strong>um fluxo inicial positivo, sem exposição ao resultado futuro</strong>, porque as posições foram construídas para produzir fluxos que se compensam em todos os estados possíveis.</p>
+</div>
+</div>
+</section>
+</section>
+</section>
+<section id="e-se-a-desigualdade-fosse-no-sentido-contrário" class="level2" data-number="2.12">
+<h2 data-number="2.12" class="anchored" data-anchor-id="e-se-a-desigualdade-fosse-no-sentido-contrário"><span class="header-section-number">2.12</span> E se a desigualdade fosse no sentido contrário?</h2>
+<p>Se:</p>
+<p><span class="math display">\[
+C_0+Ke^{-rT}&lt;P_0+S_0,
+\]</span></p>
+<p>a Carteira A estaria relativamente barata e a Carteira B relativamente cara.</p>
+<p>A operação seria invertida:</p>
+<ul>
+<li>comprar a Carteira A;</li>
+<li>vender a Carteira B.</li>
+</ul>
+<p>Novamente, o arbitrador obteria um fluxo inicial positivo e teria fluxos futuros que se compensam.</p>
+</section>
+<section id="exemplo-de-código-de-negociação-de-uma-opção" class="level2" data-number="2.13">
+<h2 data-number="2.13" class="anchored" data-anchor-id="exemplo-de-código-de-negociação-de-uma-opção"><span class="header-section-number">2.13</span> Exemplo de código de negociação de uma opção</h2>
+<p>No mercado brasileiro, o código de negociação de opções sobre ações contém informações sobre o ativo, o mês de vencimento, o tipo da opção e a série. A B3 apresenta a estrutura:</p>
+<p><span class="math display">\[
+\text{AAAA B CCC}
+\]</span></p>
+<p>em que:</p>
+<ul>
+<li><strong>AAAA</strong> = código do ativo;</li>
+<li><strong>B</strong> = mês de vencimento e tipo da opção;</li>
+<li><strong>CCC</strong> = série da opção.</li>
+</ul>
+<p>Para opções mensais sobre ações, a B3 usa letras diferentes para calls e puts em cada mês. Para <strong>outubro</strong>:</p>
+<ul>
+<li><code>J</code> = call;</li>
+<li><code>V</code> = put.</li>
+</ul>
+<p>Assim, podemos encontrar códigos como:</p>
+<pre class="text"><code>VALEJ730
+VALEJ740
+VALEJ749
+VALEV730
+VALEV740</code></pre>
+<section id="como-interpretar-valej730" class="level3" data-number="2.13.1">
+<h3 data-number="2.13.1" class="anchored" data-anchor-id="como-interpretar-valej730"><span class="header-section-number">2.13.1</span> Como interpretar <code>VALEJ730</code>?</h3>
+<p>De acordo com a convenção da B3:</p>
+<ul>
+<li><code>VALE</code> → ativo de referência;</li>
+<li><code>J</code> → call com vencimento em <strong>outubro</strong>;</li>
+<li><code>730</code> → <strong>série da opção</strong>.</li>
+</ul>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Warning
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>O número <code>730</code> <strong>não deve ser interpretado automaticamente como um strike de R$ 73,00</strong>. A própria B3 destaca que os caracteres da série não representam necessariamente o preço de exercício.</p>
+<p>O strike deve ser obtido na especificação ou na cotação da opção.</p>
+</div>
+</div>
+<p>Na consulta de mercado usada como exemplo, <code>VALEJ730</code> aparece como <strong>CALL</strong>, com vencimento em 16/10/2026 e strike de R$ 71,14. Isso ilustra por que o código da série não deve ser confundido com o strike.</p>
+<p>A B3 também destaca que, no código de opções sobre ações, o caractere referente ao mês informa o mês de vencimento, mas não o ano; e que a série não pode ser necessariamente interpretada como o preço de exercício.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Note
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>O objetivo aqui não é memorizar todos os códigos, mas aprender a identificar as informações necessárias para analisar uma opção: <strong>ativo-objeto, tipo, vencimento, strike e prêmio</strong>.</p>
+</div>
+</div>
+</section>
+</section>
+<section id="como-obter-os-dados-para-a-planilha-de-paridade-put-call" class="level2" data-number="2.14">
+<h2 data-number="2.14" class="anchored" data-anchor-id="como-obter-os-dados-para-a-planilha-de-paridade-put-call"><span class="header-section-number">2.14</span> Como obter os dados para a planilha de paridade put-call</h2>
+<p>Para preencher a planilha de <strong>Black-Scholes e paridade put-call</strong>, precisamos dos dados necessários para calcular o preço teórico da opção.</p>
+<p>No exemplo da planilha, são utilizados:</p>
+<ul>
+<li>preço à vista do ativo-objeto <span class="math inline">\(S_0\)</span>;</li>
+<li>preço de exercício <span class="math inline">\(K\)</span>;</li>
+<li>prazo até o vencimento <span class="math inline">\(T\)</span>;</li>
+<li>taxa livre de risco <span class="math inline">\(r\)</span>;</li>
+<li>volatilidade <span class="math inline">\(\sigma\)</span>.</li>
+</ul>
+<p>A taxa livre de risco pode ser obtida a partir do <strong>Contrato Futuro de DI1</strong>.</p>
+<section id="preço-de-ajuste-do-di1" class="level3" data-number="2.14.1">
+<h3 data-number="2.14.1" class="anchored" data-anchor-id="preço-de-ajuste-do-di1"><span class="header-section-number">2.14.1</span> Preço de ajuste do DI1</h3>
+<p>Para obter o dado utilizado na planilha, consulte o <strong>Boletim Diário do Mercado da B3</strong>:</p>
+<p><a href="https://www.b3.com.br/pt_br/market-data-e-indices/servicos-de-dados/market-data/consultas/boletim-diario/boletim-diario-do-mercado/">Boletim Diário do Mercado - B3</a></p>
+<p>Para uma data histórica, selecione a <strong>data do boletim</strong> correspondente à data da análise.</p>
+<p>Na consulta:</p>
+<ol type="1">
+<li>informe a <strong>data inicial</strong> e a <strong>data final</strong>;</li>
+<li>selecione, por exemplo, a tabela <strong>“Negócios consolidados do pregão”</strong>;</li>
+<li>pesquise pelo contrato <strong>DI1</strong>;</li>
+<li>localize o contrato com o <strong>vencimento correspondente ao período da opção</strong>;</li>
+<li>obtenha o <strong>preço de ajuste (PU)</strong> utilizado na planilha.</li>
+</ol>
+<p>Por exemplo, para a planilha de demonstração:</p>
+<ul>
+<li>data da análise: <strong>21/09/2026</strong>;</li>
+<li>vencimento da opção: <strong>16/10/2026</strong>;</li>
+<li>contrato DI utilizado como referência: <strong>DI1V26</strong>.</li>
+</ul>
+<p>O objetivo é obter o <strong>preço de ajuste (PU)</strong> do contrato DI1 correspondente.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Note
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>O DI1 é negociado em <strong>taxa de juros</strong>, mas o contrato possui também um <strong>Preço Unitário (PU)</strong>. Na planilha, utilizamos o PU para obter a taxa anualizada implícita no contrato.</p>
+</div>
+</div>
+</section>
+<section id="converter-o-pu-do-di1-em-taxa" class="level3" data-number="2.14.2">
+<h3 data-number="2.14.2" class="anchored" data-anchor-id="converter-o-pu-do-di1-em-taxa"><span class="header-section-number">2.14.2</span> Converter o PU do DI1 em taxa</h3>
+<p>Para um DI1 com <span class="math inline">\(n\)</span> dias úteis até o vencimento, a relação entre PU e taxa anual é:</p>
+<p><span class="math display">\[
+PU=\frac{100000}{(1+i)^{n/252}}
+\]</span></p>
+<p>Isolando a taxa:</p>
+<p><span class="math display">\[
+\boxed{
+i=
+\left(\frac{100000}{PU}\right)^{252/n}-1
+}
+\]</span></p>
+<p>Essa é a taxa efetiva anual implícita no PU.</p>
+<p>A planilha utiliza então a taxa em <strong>capitalização contínua</strong>, necessária na formulação de Black-Scholes:</p>
+<p><span class="math display">\[
+\boxed{
+r=\ln(1+i)
+}
+\]</span></p>
+<p>Por exemplo, se a taxa efetiva anual obtida do DI1 for <span class="math inline">\(13,66\%\)</span>:</p>
+<p><span class="math display">\[
+r=\ln(1+0,1366).
+\]</span></p>
+</section>
+<section id="outros-dados-da-planilha" class="level3" data-number="2.14.3">
+<h3 data-number="2.14.3" class="anchored" data-anchor-id="outros-dados-da-planilha"><span class="header-section-number">2.14.3</span> Outros dados da planilha</h3>
+<p>Além do DI1, a planilha requer:</p>
+<ul>
+<li><strong><span class="math inline">\(S_0\)</span></strong>: preço à vista do ativo-objeto;</li>
+<li><strong><span class="math inline">\(K\)</span></strong>: preço de exercício da opção;</li>
+<li><strong><span class="math inline">\(T\)</span></strong>: tempo até o vencimento;</li>
+<li><strong><span class="math inline">\(\sigma\)</span></strong>: volatilidade do ativo-objeto.</li>
+</ul>
+<p>No exemplo da planilha:</p>
+<ul>
+<li><span class="math inline">\(S_0\)</span> é o preço da ação;</li>
+<li><span class="math inline">\(K\)</span> é o strike da opção;</li>
+<li><span class="math inline">\(T\)</span> é calculado em anos a partir dos dias úteis até o vencimento;</li>
+<li><span class="math inline">\(\sigma\)</span> é obtida a partir da volatilidade utilizada no exemplo.</li>
+</ul>
+</section>
+</section>
+<section id="relação-com-black-scholes" class="level2" data-number="2.15">
+<h2 data-number="2.15" class="anchored" data-anchor-id="relação-com-black-scholes"><span class="header-section-number">2.15</span> Relação com Black-Scholes</h2>
+<p>A paridade put-call é uma relação de <strong>não arbitragem</strong>. Ela não é, por si só, um modelo de precificação.</p>
+<p>Posteriormente, no modelo de <strong>Black-Scholes</strong>, podemos calcular o preço teórico de uma call europeia e, usando a paridade, obter o preço correspondente da put:</p>
+<p><span class="math display">\[
+P_0=C_0+Ke^{-rT}-S_0.
+\]</span></p>
+<p>Assim, a sequência lógica é:</p>
+<ol type="1">
+<li>entender o <strong>payoff</strong> das opções;</li>
+<li>entender a <strong>paridade put-call</strong>;</li>
+<li>compreender a condição de <strong>não arbitragem</strong>;</li>
+<li>utilizar o <strong>Black-Scholes</strong> para obter os preços teóricos.</li>
+</ol>
+<!-- ## Árvore binomial -->
+<!-- A árvore binomial fornece uma forma intuitiva de precificar opções por **ausência de arbitragem e replicação**. -->
+<!-- A ideia é simples: em cada período, admitimos que o preço do ativo pode assumir dois valores possíveis. -->
+<!-- Se hoje: -->
+<!-- \[ -->
+<!-- S_0 -->
+<!-- \] -->
+<!-- ao final de um período podemos ter: -->
+<!-- \[ -->
+<!-- S_u=S_0u -->
+<!-- \] -->
+<!-- ou -->
+<!-- \[ -->
+<!-- S_d=S_0d -->
+<!-- \] -->
+<!-- onde: -->
+<!-- - $u$ = fator de alta; -->
+<!-- - $d$ = fator de queda. -->
+<!-- A árvore pode ser estendida para vários períodos. -->
+<!-- ### Exemplo de uma árvore de um período -->
+<!-- Considere: -->
+<!-- \[ -->
+<!-- S_0=100 -->
+<!-- \] -->
+<!-- e suponha que, ao final do período: -->
+<!-- \[ -->
+<!-- S_u=120 -->
+<!-- \] -->
+<!-- e -->
+<!-- \[ -->
+<!-- S_d=80. -->
+<!-- \] -->
+<!-- Para uma call com: -->
+<!-- \[ -->
+<!-- K=100, -->
+<!-- \] -->
+<!-- os payoffs no vencimento são: -->
+<!-- \[ -->
+<!-- C_u=\max(120-100,0)=20 -->
+<!-- \] -->
+<!-- e -->
+<!-- \[ -->
+<!-- C_d=\max(80-100,0)=0. -->
+<!-- \] -->
+<!-- A árvore do ativo é: -->
+<!-- ```text -->
+<!--                  120 -->
+<!--                 / -->
+<!--       100 -----< -->
+<!--                 \ -->
+<!--                  80 -->
+<!-- ``` -->
+<!-- E a árvore da call é: -->
+<!-- ```text -->
+<!--                   20 -->
+<!--                  / -->
+<!--        C_0 -----< -->
+<!--                  \ -->
+<!--                    0 -->
+<!-- ``` -->
+<!-- O objetivo agora é descobrir quanto vale $C_0$. -->
+<!-- ### Probabilidade neutra ao risco -->
+<!-- Considere uma taxa livre de risco $r$ para o período. -->
+<!-- A probabilidade neutra ao risco é: -->
+<!-- \[ -->
+<!-- q=\frac{(1+r)-d}{u-d} -->
+<!-- \] -->
+<!-- e o preço da opção pode ser obtido descontando o payoff esperado sob essa probabilidade: -->
+<!-- \[ -->
+<!-- \boxed{ -->
+<!-- C_0= -->
+<!-- \frac{qC_u+(1-q)C_d}{1+r} -->
+<!-- } -->
+<!-- \] -->
+<!-- A probabilidade $q$ não precisa ser interpretada como a probabilidade real de o ativo subir. -->
+<!-- Ela é uma **probabilidade neutra ao risco**, construída para que a precificação seja consistente com a ausência de arbitragem. -->
+<!-- ### Replicação -->
+<!-- Outra forma de entender a árvore é por meio de uma carteira que replica o payoff da opção. -->
+<!-- Podemos combinar: -->
+<!-- - uma quantidade $\Delta$ do ativo; -->
+<!-- - uma posição em um ativo livre de risco. -->
+<!-- A carteira deve gerar exatamente o mesmo payoff da opção nos dois estados: -->
+<!-- \[ -->
+<!-- \Delta S_u+B(1+r)=C_u -->
+<!-- \] -->
+<!-- \[ -->
+<!-- \Delta S_d+B(1+r)=C_d. -->
+<!-- \] -->
+<!-- Resolvendo o sistema, obtemos a carteira replicante. -->
+<!-- O valor dessa carteira hoje deve ser igual ao preço da opção: -->
+<!-- \[ -->
+<!-- \boxed{C_0=\Delta S_0+B} -->
+<!-- \] -->
+<!-- Caso contrário, existiria uma oportunidade de arbitragem. -->
+<!-- ::: {.callout-important} -->
+<!-- A árvore binomial conecta diretamente os conceitos vistos até aqui: -->
+<!-- \[ -->
+<!-- \boxed{ -->
+<!-- \text{payoff} -->
+<!-- \rightarrow -->
+<!-- \text{replicação} -->
+<!-- \rightarrow -->
+<!-- \text{não arbitragem} -->
+<!-- \rightarrow -->
+<!-- \text{preço da opção} -->
+<!-- } -->
+<!-- \] -->
+<!-- ::: -->
+<!-- ### Vários períodos -->
+<!-- Com vários períodos, a lógica é repetida em cada nó da árvore. -->
+<!-- Primeiro calculamos os payoffs na data de vencimento. -->
+<!-- Depois voltamos pela árvore, descontando os valores esperados sob a probabilidade neutra ao risco. -->
+<!-- O procedimento é conhecido como **backward induction**. -->
+<!-- A grande vantagem pedagógica da árvore binomial é permitir visualizar como o valor da opção hoje depende dos diferentes estados possíveis do ativo no futuro. -->
+<!-- ### Opções americanas na árvore -->
+<!-- A árvore binomial também permite tratar opções americanas de maneira natural. -->
+<!-- Em cada nó anterior ao vencimento, comparamos: -->
+<!-- \[ -->
+<!-- \text{valor de continuar com a opção} -->
+<!-- \] -->
+<!-- com -->
+<!-- \[ -->
+<!-- \text{valor do exercício imediato}. -->
+<!-- \] -->
+<!-- Para uma call: -->
+<!-- \[ -->
+<!-- \max\left( -->
+<!-- S_t-K,\, -->
+<!-- \text{valor de continuação} -->
+<!-- \right) -->
+<!-- \] -->
+<!-- Para uma put: -->
+<!-- \[ -->
+<!-- \max\left( -->
+<!-- K-S_t,\, -->
+<!-- \text{valor de continuação} -->
+<!-- \right). -->
+<!-- \] -->
+<!-- Assim, a árvore permite incorporar diretamente a possibilidade de **exercício antecipado**. -->
+<!-- --- -->
+<!-- ## Introdução ao modelo Black-Scholes -->
+<!-- A árvore binomial trabalha com um número discreto de períodos e estados possíveis. -->
+<!-- O modelo **Black-Scholes** leva essa ideia para um ambiente contínuo e fornece uma fórmula fechada para o preço de opções europeias sob determinadas hipóteses. -->
+<!-- Para uma call europeia sobre um ativo que não paga dividendos: -->
+<!-- \[ -->
+<!-- \boxed{ -->
+<!-- C_0=S_0N(d_1)-Ke^{-rT}N(d_2) -->
+<!-- } -->
+<!-- \] -->
+<!-- e: -->
+<!-- \[ -->
+<!-- \boxed{ -->
+<!-- P_0=Ke^{-rT}N(-d_2)-S_0N(-d_1) -->
+<!-- } -->
+<!-- \] -->
+<!-- onde: -->
+<!-- \[ -->
+<!-- d_1= -->
+<!-- \frac{ -->
+<!-- \ln(S_0/K)+(r+\sigma^2/2)T -->
+<!-- }{ -->
+<!-- \sigma\sqrt{T} -->
+<!-- } -->
+<!-- \] -->
+<!-- e -->
+<!-- \[ -->
+<!-- d_2=d_1-\sigma\sqrt{T}. -->
+<!-- \] -->
+<!-- Aqui: -->
+<!-- - $S_0$ = preço à vista do ativo; -->
+<!-- - $K$ = preço de exercício; -->
+<!-- - $r$ = taxa livre de risco; -->
+<!-- - $T$ = tempo até o vencimento; -->
+<!-- - $\sigma$ = volatilidade do ativo; -->
+<!-- - $N(\cdot)$ = função de distribuição acumulada da normal padrão. -->
+<!-- ::: {.callout-note} -->
+<!-- Nesta aula, o objetivo é **entender a estrutura do modelo**, e não desenvolver toda a derivação matemática do Black-Scholes. A interpretação das variáveis e o uso da fórmula serão aprofundados posteriormente. -->
+<!-- ::: -->
+<!-- ::: {.callout-note} -->
+<!-- As **Greeks** serão tratadas em uma aula posterior, juntamente com o **delta hedge** e outras estratégias de hedge com opções. -->
+<!-- ::: -->
+<!-- ### O que determina o preço de uma opção? -->
+<!-- A fórmula mostra que o valor da opção depende principalmente de: -->
+<!-- \[ -->
+<!-- \boxed{ -->
+<!-- S_0,\ K,\ r,\ T,\ \sigma -->
+<!-- } -->
+<!-- \] -->
+<!-- A volatilidade merece atenção especial. -->
+<!-- Quanto maior a volatilidade, maior a dispersão dos possíveis preços futuros do ativo. -->
+<!-- Para o comprador de uma opção, isso é particularmente importante porque o payoff é assimétrico: -->
+<!-- - em um cenário muito favorável, o ganho pode aumentar; -->
+<!-- - em um cenário desfavorável, a perda do comprador continua limitada ao prêmio. -->
+<!-- Por isso, mantendo os demais fatores constantes, **maior volatilidade tende a aumentar o valor tanto de calls quanto de puts**. -->
+<!-- ### Black-Scholes e a árvore binomial -->
+<!-- Os dois modelos partem da mesma ideia econômica fundamental: -->
+<!-- \[ -->
+<!-- \boxed{\text{ausência de arbitragem}} -->
+<!-- \] -->
+<!-- A diferença está na forma de representar a dinâmica do ativo. -->
+<!-- | Árvore binomial | Black-Scholes | -->
+<!-- |---|---| -->
+<!-- | Tempo discreto | Tempo contínuo | -->
+<!-- | Estados discretos | Evolução contínua | -->
+<!-- | Precificação por indução para trás | Fórmula fechada | -->
+<!-- | Trata opções americanas naturalmente | Fórmula básica para opções europeias | -->
+<!-- | Muito intuitiva | Mais compacta e analítica | -->
+<!-- A árvore binomial é especialmente útil para entender **como** a precificação funciona. -->
+<!-- O Black-Scholes é especialmente útil para obter rapidamente o preço teórico de uma opção europeia. -->
+<!-- ### Paridade put-call e Black-Scholes -->
+<!-- A paridade put-call continua válida para as opções europeias sob as mesmas condições de ausência de arbitragem: -->
+<!-- \[ -->
+<!-- \boxed{ -->
+<!-- C_0+Ke^{-rT}=P_0+S_0 -->
+<!-- } -->
+<!-- \] -->
+<!-- As fórmulas de Black-Scholes para call e put são consistentes com essa relação. -->
+<!-- Portanto, a paridade não é uma alternativa ao Black-Scholes. -->
+<!-- Ela é uma **restrição de não arbitragem** que deve ser respeitada pelos preços das opções europeias. -->
+<!-- ## Estratégias com opções -->
+<!-- As opções podem ser combinadas para construir diferentes perfis de risco e retorno. -->
+<!-- As estratégias podem ser usadas para: -->
+<!-- - proteção (*hedge*); -->
+<!-- - geração de renda; -->
+<!-- - especulação; -->
+<!-- - exposição à volatilidade; -->
+<!-- - limitar ganhos e perdas. -->
+<!-- ## Protective put -->
+<!-- Um investidor que possui uma ação e teme uma queda pode: -->
+<!-- 1. comprar a ação; -->
+<!-- 2. comprar uma put. -->
+<!-- A put funciona como um **seguro contra a queda**. -->
+<!-- A carteira é: -->
+<!-- $$ -->
+<!-- \text{Ação}+\text{Put comprada} -->
+<!-- $$ -->
+<!-- No vencimento: -->
+<!-- $$ -->
+<!-- \Pi=S_T+\max(K-S_T,0)-p_0 -->
+<!-- $$ -->
+<!-- Se o preço cair muito, a put compensa parte da perda da ação. -->
+<!-- A proteção não é gratuita: o investidor paga o prêmio da put. -->
+<!-- ## Covered call -->
+<!-- Um investidor que possui a ação pode vender uma call sobre essa ação. -->
+<!-- A estratégia é: -->
+<!-- $$ -->
+<!-- \text{Ação}+\text{Call vendida} -->
+<!-- $$ -->
+<!-- O investidor recebe o prêmio da call. Em troca, se o preço subir muito, poderá ser obrigado a entregar a ação pelo preço $K$. -->
+<!-- A estratégia: -->
+<!-- - gera receita com o prêmio; -->
+<!-- - reduz parcialmente o custo da posição; -->
+<!-- - limita o ganho da ação acima do strike. -->
+<!-- ## Protective put × covered call -->
+<!-- | Estratégia | Posição | Objetivo | -->
+<!-- |---|---|---| -->
+<!-- | Protective put | compra ação + compra put | proteção contra queda | -->
+<!-- | Covered call | compra ação + vende call | gerar prêmio/renda | -->
+<!-- A diferença econômica é importante: -->
+<!-- - a **protective put** compra proteção; -->
+<!-- - a **covered call** vende parte do potencial de valorização em troca do prêmio. -->
+<!-- ## Trava de alta com calls -->
+<!-- Uma **trava de alta** (*bull call spread*) combina: -->
+<!-- - compra de uma call com strike menor $K_1$; -->
+<!-- - venda de uma call com strike maior $K_2$; -->
+<!-- com: -->
+<!-- $$K_1<K_2$$ -->
+<!-- A estrutura é: -->
+<!-- $$ -->
+<!-- +\text{Call}(K_1)-\text{Call}(K_2) -->
+<!-- $$ -->
+<!-- A estratégia aposta em uma alta do ativo, mas limita o ganho e o custo inicial. -->
+<!-- O ganho máximo ocorre quando: -->
+<!-- $$S_T\geq K_2$$ -->
+<!-- ## Trava de baixa -->
+<!-- Uma estratégia de baixa pode ser construída invertendo as posições da trava de alta: -->
+<!-- $$ -->
+<!-- -\text{Call}(K_1)+\text{Call}(K_2),\qquad K_1<K_2 -->
+<!-- $$ -->
+<!-- O ganho e a perda são limitados. -->
+<!-- ## Straddle -->
+<!-- O **straddle** combina uma call e uma put com o mesmo strike e vencimento. -->
+<!-- ### Compra de straddle -->
+<!-- $$ -->
+<!-- +\text{Call}(K)+\text{Put}(K) -->
+<!-- $$ -->
+<!-- O investidor aposta que o ativo terá uma **grande movimentação**, para cima ou para baixo. -->
+<!-- Se o ativo permanecer próximo de $K$, as opções podem perder grande parte do valor pago. -->
+<!-- ### Venda de straddle -->
+<!-- $$ -->
+<!-- -\text{Call}(K)-\text{Put}(K) -->
+<!-- $$ -->
+<!-- É uma posição que se beneficia de uma baixa movimentação do ativo, mas assume risco elevado caso ocorra uma grande oscilação. -->
+<!-- ::: {.callout-note} -->
+<!-- É útil pensar no straddle como uma estratégia de **compra ou venda de volatilidade**. A direção do ativo é menos importante do que o tamanho da movimentação. -->
+<!-- ::: -->
+<!-- ## Strangle -->
+<!-- O **strangle** também combina uma call e uma put, mas com strikes diferentes. -->
+<!-- Na compra: -->
+<!-- $$ -->
+<!-- +\text{Call}(K_2)+\text{Put}(K_1),\qquad K_1<K_2 -->
+<!-- $$ -->
+<!-- Normalmente, ambas as opções são OTM. -->
+<!-- Em comparação com um straddle: -->
+<!-- - o custo inicial tende a ser menor; -->
+<!-- - é necessário um movimento maior para gerar lucro; -->
+<!-- - a estratégia continua apostando em uma grande movimentação, para qualquer direção. -->
+<!-- ## Borboleta -->
+<!-- Uma **borboleta** combina opções com três preços de exercício e produz um perfil de payoff concentrado em torno de uma determinada região. -->
+<!-- Uma forma clássica com calls é: -->
+<!-- $$ -->
+<!-- +\text{Call}(K_1)-2\text{Call}(K_2)+\text{Call}(K_3) -->
+<!-- $$ -->
+<!-- com: -->
+<!-- $$K_1<K_2<K_3$$ -->
+<!-- A estratégia representa uma aposta em **baixa volatilidade**, com ganho concentrado próximo ao strike intermediário. -->
+<!-- ::: {.callout-note} -->
+<!-- Não é necessário memorizar todas as estratégias neste momento. O mais importante é aprender a **construir o payoff somando os payoffs das posições individuais**. -->
+<!-- ::: -->
+<!-- ## Uma regra geral para analisar estratégias -->
+<!-- Qualquer estratégia com opções pode ser decomposta em suas posições. -->
+<!-- ### Passo 1 — identifique cada posição -->
+<!-- Exemplo: -->
+<!-- $$ -->
+<!-- +\text{Ação}+\text{Put} -->
+<!-- $$ -->
+<!-- ### Passo 2 — escreva o payoff de cada componente -->
+<!-- $$ -->
+<!-- S_T -->
+<!-- $$ -->
+<!-- e -->
+<!-- $$ -->
+<!-- \max(K-S_T,0) -->
+<!-- $$ -->
+<!-- ### Passo 3 — some os payoffs -->
+<!-- $$ -->
+<!-- S_T+\max(K-S_T,0) -->
+<!-- $$ -->
+<!-- ### Passo 4 — considere os prêmios pagos ou recebidos -->
+<!-- ### Passo 5 — analise os diferentes valores possíveis de $S_T$ -->
+<!-- Essa metodologia funciona para praticamente qualquer estratégia. -->
+<!-- # Exercício de fixação -->
+<!-- Considere uma ação com: -->
+<!-- $$S_0=100$$ -->
+<!-- Uma call e uma put possuem: -->
+<!-- $$K=100$$ -->
+<!-- Suponha: -->
+<!-- $$c_0=8,\qquad p_0=7$$ -->
+<!-- 1. Qual é o payoff da call se $S_T=120$? -->
+<!-- 2. Qual é o resultado da call comprada? -->
+<!-- 3. Qual é o payoff da put se $S_T=80$? -->
+<!-- 4. Qual é o resultado da put comprada? -->
+<!-- 5. Qual é o break-even da call? -->
+<!-- 6. Qual é o break-even da put? -->
+<!-- 7. Qual posição apresenta ganho quando o ativo cai? -->
+<!-- 8. O que acontece com o payoff de uma call quando $S_T$ aumenta? -->
+<!-- 9. Qual é a diferença entre uma opção europeia e uma americana? -->
+<!-- 10. Qual é a relação de não arbitragem estabelecida pela paridade put-call? -->
+<!-- # Exemplo integrado -->
+<!-- Considere: -->
+<!-- $$S_0=100,\qquad K=100$$ -->
+<!-- e uma put com prêmio: -->
+<!-- $$p_0=6$$ -->
+<!-- Um investidor compra a ação e a put. -->
+<!-- O payoff da carteira no vencimento é: -->
+<!-- $$ -->
+<!-- S_T+\max(100-S_T,0) -->
+<!-- $$ -->
+<!-- | $S_T$ | Ação | Put | Payoff da carteira | -->
+<!-- |---:|---:|---:|---:| -->
+<!-- | 60 | 60 | 40 | 100 | -->
+<!-- | 100 | 100 | 0 | 100 | -->
+<!-- | 140 | 140 | 0 | 140 | -->
+<!-- A put estabelece um **piso econômico** para o valor da carteira no vencimento. -->
+<!-- Considerando o prêmio pago, o resultado líquido será: -->
+<!-- $$ -->
+<!-- S_T+\max(100-S_T,0)-6 -->
+<!-- $$ -->
+<!-- A proteção não é gratuita: o investidor paga o prêmio da put. -->
+<!-- # Fechamento -->
+<!-- As opções introduzem uma característica fundamental: -->
+<!-- $$ -->
+<!-- \boxed{\text{direito sem obrigação}} -->
+<!-- $$ -->
+<!-- Essa assimetria permite construir posições com diferentes perfis de risco. -->
+<!-- Os conceitos centrais desta aula são: -->
+<!-- 1. **Call:** direito de comprar. -->
+<!-- 2. **Put:** direito de vender. -->
+<!-- 3. **Titular:** compra o direito e paga o prêmio. -->
+<!-- 4. **Lançador:** vende o direito e recebe o prêmio. -->
+<!-- 5. **Payoff:** valor gerado pelo exercício. -->
+<!-- 6. **Resultado:** payoff menos/mais o prêmio, conforme a posição. -->
+<!-- 7. **Europeia:** exercício apenas no vencimento. -->
+<!-- 8. **Americana:** exercício até o vencimento. -->
+<!-- 9. **Paridade put-call:** relação de não arbitragem entre call, put, ativo e valor presente do strike. -->
+<!-- 10. **Estratégias:** combinações de posições que permitem modificar o perfil de risco e retorno. -->
+<!-- ::: {.callout-important} -->
+<!-- Na próxima etapa, podemos transformar a ideia de payoff em **preço da opção**. A pergunta deixa de ser apenas “quanto a opção paga no vencimento?” e passa a ser: -->
+<!-- > **quanto vale hoje o direito de receber esse payoff incerto no futuro?** -->
+<!-- Essa é a ponte para a precificação de opções. -->
+<!-- ::: -->
+</section>
+</section>
+
+</main>
+<!-- /main column -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

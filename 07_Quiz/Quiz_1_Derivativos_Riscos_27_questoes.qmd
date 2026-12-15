@@ -1,0 +1,212 @@
+# Quiz 1 - Derivativos e Riscos
+
+**Banco:** 27 questões | **Blocos:** 9 | **Questões respondidas por aluno:** 9
+
+No Moodle, a proposta é criar 9 blocos/categorias com 3 questões cada e configurar o quiz para sortear 1 questão de cada bloco.
+
+## Bloco 1 - Derivativos, hedge e posições
+
+### 1.1. Qual é a principal função econômica de um hedge com derivativos?
+
+- a) Eliminar qualquer possibilidade de perda da carteira.
+- **b) Reduzir a exposição a uma fonte específica de risco.**
+- c) Garantir retorno positivo independentemente do mercado.
+- d) Substituir completamente o ativo objeto.
+
+### 1.2. Uma empresa possui uma dívida pós-fixada ao DI. Se o DI aumentar, o custo da dívida aumentará. Qual posição em DI1 tende a gerar um ganho que compense esse aumento?
+
+- a) Comprar DI1.
+- **b) Vender DI1.**
+- c) Comprar dólar futuro.
+- d) Vender ações.
+
+### 1.3. Em uma posição comprada em um contrato futuro, o investidor tende a ganhar quando:
+
+- **a) O preço do futuro sobe.**
+- b) O preço do futuro cai.
+- c) A margem inicial é reduzida.
+- d) O volume negociado diminui.
+
+## Bloco 2 - Futuros, ajuste diário e encerramento
+
+### 2.1. Uma característica importante dos contratos futuros negociados em bolsa é:
+
+- a) Cada contrato é negociado com condições totalmente personalizadas.
+- b) A liquidação financeira ocorre apenas no vencimento, sem ajustes intermediários.
+- **c) Há padronização das características contratuais e ajuste diário.**
+- d) Não existe exigência de margem.
+
+### 2.2. Para uma posição vendida em um futuro, mantendo a convenção usual de ajuste, uma queda do preço de ajuste tende a produzir:
+
+- a) Perda no ajuste diário.
+- **b) Ganho no ajuste diário.**
+- c) Nenhum efeito financeiro.
+- d) Apenas aumento da margem inicial.
+
+### 2.3. Para encerrar uma posição comprada em um futuro antes do vencimento, o procedimento usual é:
+
+- **a) Abrir uma posição vendida no mesmo contrato.**
+- b) Comprar outro contrato com vencimento diferente.
+- c) Cancelar unilateralmente o contrato com a bolsa.
+- d) Transferir o contrato para outro investidor sem nova operação.
+
+## Bloco 3 - DI1, PU e taxa de juros
+
+### 3.1. No DI1, considerando a relação inversa entre taxa e PU, uma elevação da taxa implícita corresponde, em geral, a:
+
+- a) Elevação do PU.
+- **b) Queda do PU.**
+- c) PU constante.
+- d) Mudança apenas do número de contratos.
+
+### 3.2. Se o PU de um DI1 é 99.500 e o valor de referência no vencimento é 100.000, o que esse PU representa, conceitualmente?
+
+- **a) Um valor presente inferior ao valor de referência no vencimento.**
+- b) Uma taxa de juros negativa obrigatoriamente.
+- c) O preço à vista do dólar.
+- d) O valor da margem de garantia.
+
+### 3.3. Uma posição vendida em DI1 é, em termos de exposição à taxa, mais adequada para quem deseja se proteger contra:
+
+- a) Queda das taxas de juros.
+- **b) Alta das taxas de juros.**
+- c) Queda do dólar exclusivamente.
+- d) Alta das ações exclusivamente.
+
+## Bloco 4 - Hedge de taxa de juros com DI1
+
+### 4.1. Uma empresa possui uma dívida pós-fixada ao DI. Se o DI subir, sem hedge, o custo financeiro da dívida tende a:
+
+- a) Cair.
+- **b) Aumentar.**
+- c) Permanecer necessariamente igual.
+- d) Tornar-se negativo.
+
+### 4.2. Por que uma empresa com dívida indexada ao DI pode usar uma posição vendida em DI1?
+
+- **a) Porque o ganho no futuro quando o PU cai tende a compensar o aumento do custo da dívida.**
+- b) Porque o futuro vendido aumenta diretamente o valor da dívida.
+- c) Porque uma posição vendida sempre gera lucro.
+- d) Porque o DI1 elimina todos os riscos financeiros.
+
+### 4.3. No hedge de uma dívida, aumentar o número de contratos de DI1 tende a:
+
+- **a) Reduzir a exposição ao aumento do DI, até o limite do dimensionamento escolhido.**
+- b) Aumentar necessariamente o risco da dívida.
+- c) Alterar o valor nominal da dívida.
+- d) Eliminar a necessidade de ajuste diário.
+
+## Bloco 5 - Câmbio futuro e cupom cambial
+
+### 5.1. Na relação simplificada do preço futuro do dólar, mantendo os demais fatores constantes, uma elevação do DI tende a:
+
+- a) Reduzir o preço futuro do dólar.
+- **b) Aumentar o preço futuro do dólar.**
+- c) Não produzir qualquer efeito.
+- d) Tornar o DDI necessariamente negativo.
+
+### 5.2. Na relação simplificada do preço futuro do dólar, mantendo os demais fatores constantes, uma elevação do cupom cambial (DDI) tende a:
+
+- a) Aumentar o preço futuro do dólar.
+- **b) Reduzir o preço futuro do dólar.**
+- c) Não alterar o preço futuro.
+- d) Duplicar a PTAX.
+
+### 5.3. O cupom cambial pode ser entendido, de forma simplificada, como uma remuneração em dólar obtida a partir da relação entre:
+
+- a) Apenas inflação e PIB.
+- **b) Taxa de juros em reais e variação cambial.**
+- c) Apenas preço das ações e Ibovespa.
+- d) Apenas Selic e volume negociado.
+
+## Bloco 6 - CAPM, beta e hedge com WIN
+
+### 6.1. No CAPM, o beta de uma carteira mede principalmente:
+
+- **a) A exposição da carteira ao fator de mercado.**
+- b) O risco idiossincrático de cada ação.
+- c) A liquidez diária da carteira.
+- d) A taxa livre de risco.
+
+### 6.2. Uma carteira com beta 1,20 tende, em relação ao fator de mercado, a:
+
+- a) Variar menos que o mercado em qualquer situação.
+- **b) Ter exposição sistemática maior que uma carteira com beta 1.**
+- c) Não possuir risco sistemático.
+- d) Ser perfeitamente descorrelacionada do mercado.
+
+### 6.3. Para reduzir o beta de uma carteira de ações usando futuro de Ibovespa/WIN, a posição mais adequada é, em geral:
+
+- a) Comprada em WIN.
+- **b) Vendida em WIN.**
+- c) Comprada em DI1.
+- d) Vendida em dólar à vista.
+
+## Bloco 7 - Hedge de mínima variância
+
+### 7.1. O hedge de mínima variância procura escolher a posição que:
+
+- a) Maximiza o retorno esperado.
+- **b) Minimiza a variância do retorno da posição protegida mais o hedge.**
+- c) Faz o beta da carteira ser sempre exatamente zero.
+- d) Maximiza a correlação entre ativo e hedge.
+
+### 7.2. Na expressão $h^{*} = Cov(R_P, R_F) / Var(R_F)$, o termo $Var(R_F)$ representa:
+
+- a) A covariância entre carteira e futuro.
+- **b) A variância do retorno do futuro usado no hedge.**
+- c) A variância da carteira.
+- d) A média do retorno do futuro.
+
+### 7.3. Uma diferença importante entre beta hedge e hedge de mínima variância é que:
+
+- **a) O beta hedge se concentra na exposição ao fator mercado, enquanto o hedge de mínima variância usa a relação estatística entre os retornos.**
+- b) O beta hedge só pode ser feito com opções.
+- c) O hedge de mínima variância ignora a covariância.
+- d) Os dois métodos são sempre numericamente idênticos.
+
+## Bloco 8 - Pairs trading
+
+### 8.1. No pairs trading, a ideia central é:
+
+- a) Prever a direção absoluta do mercado.
+- **b) Explorar uma divergência relativa entre dois ativos que se espera que voltem a convergir.**
+- c) Comprar sempre o ativo de maior retorno histórico.
+- d) Eliminar qualquer risco de mercado.
+
+### 8.2. Na construção básica de um spread por distância, normalizar os preços para começar em 1 serve principalmente para:
+
+- **a) Colocar as séries em uma escala comparável.**
+- b) Garantir que elas sejam cointegradas.
+- c) Eliminar o risco de liquidez.
+- d) Calcular diretamente o beta do mercado.
+
+### 8.3. Se o spread $S_t = P_X^N - P_Y^N$ está muito acima de sua média, uma regra simples de pairs trading pode indicar:
+
+- a) Long X e short Y.
+- **b) Short X e long Y.**
+- c) Long X e long Y.
+- d) Short X e short Y.
+
+## Bloco 9 - Cointegração, copulas e riscos do pairs trading
+
+### 9.1. Uma limitação importante de selecionar pares apenas pela proximidade histórica das trajetórias é que:
+
+- **a) Proximidade não garante que exista uma relação de equilíbrio de longo prazo.**
+- b) Preços próximos necessariamente têm correlação zero.
+- c) A distância SSD sempre identifica a relação causal.
+- d) A proximidade elimina custos de transação.
+
+### 9.2. A principal contribuição da cointegração para pairs trading é verificar se:
+
+- **a) Uma combinação dos preços pode apresentar comportamento estacionário, associado a uma relação de longo prazo.**
+- b) Os dois ativos têm exatamente o mesmo preço.
+- c) Os retornos dos ativos são sempre positivos.
+- d) A correlação contemporânea é igual a 1.
+
+### 9.3. Uma copula é útil no estudo de pares porque permite modelar:
+
+- a) Somente as médias dos preços.
+- **b) A estrutura de dependência entre variáveis, inclusive características não lineares e de cauda.**
+- c) Apenas o risco específico de cada empresa.
+- d) Somente a taxa livre de risco.

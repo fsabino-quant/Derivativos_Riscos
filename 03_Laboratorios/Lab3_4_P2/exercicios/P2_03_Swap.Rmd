@@ -1,0 +1,67 @@
+```{r data_generation, echo = FALSE, results = "hide"}
+library(exams)
+
+N <- sample(c(5000000, 7500000, 10000000, 12500000), 1)
+pc <- sample(c(0.032, 0.036, 0.041, 0.045), 1)
+pdi <- sample(c(0.029, 0.034, 0.037, 0.040), 1)
+
+res <- N * (pc - pdi)
+opts <- round(c(res, res + N*0.005, res - N*0.005, -res), 2)
+
+fmt <- function(z, d = 2) {
+  format(round(z, d), big.mark = ".", decimal.mark = ",",
+         nsmall = d, scientific = FALSE, trim = TRUE)
+}
+```
+
+Question
+========
+
+Uma empresa recebe a ponta cambial e paga a ponta DI em um swap
+com nocional de R$ `r fmt(N, 0)`.
+
+No período, a ponta cambial acumulou `r fmt(100*pc, 2)`% e a ponta
+DI acumulou `r fmt(100*pdi, 2)`%.
+
+Qual é o resultado líquido da empresa, considerando os retornos
+informados sobre o mesmo nocional?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(paste0("R$ ", fmt(opts, 2)), markup = "markdown")
+```
+
+Solution
+========
+
+Como a empresa recebe a ponta cambial e paga a ponta DI, o resultado
+é a diferença entre os retornos multiplicada pelo nocional:
+
+$$
+\text{Resultado}=N(R_{cambial}-R_{DI}).
+$$
+
+Substituindo os valores:
+
+$$
+=
+\texttt{`r fmt(N,0)`}
+\times
+\left(
+\texttt{`r fmt(pc*100,2)`}\%
+-
+\texttt{`r fmt(pdi*100,2)`}\%
+\right)
+=
+\text{R\$ }\texttt{`r fmt(res,2)`}.
+$$
+
+A resposta correta é **R$ `r fmt(res, 2)`**.
+
+Meta-information
+================
+
+exname: P2_03_Swap
+extype: schoice
+exsolution: 1000
+expoints: 1
+exshuffle: TRUE

@@ -1,0 +1,201 @@
+
+```{r data_generation, echo = FALSE, results = "hide"}
+library(exams)
+
+# Quantidade de calls vendidas na carteira
+nc <- sample(c(100, 125, 150, 175), 1)
+
+# Gregas da call vendida
+deltaC <- 0.55
+gammaC <- 0.15
+vegaC  <- 0.50
+
+# Gregas das opções utilizadas no hedge
+deltaA <- 0.60
+gammaA <- 0.25
+vegaA  <- 0.40
+
+deltaB <- 0.35
+gammaB <- 0.10
+vegaB  <- 0.70
+
+# Sistema para neutralização de Gamma e Vega
+A <- rbind(
+  c(gammaA, gammaB),
+  c(vegaA, vegaB)
+)
+
+b <- c(nc * gammaC, nc * vegaC)
+
+sol <- solve(A, b)
+
+nA <- sol[1]
+nB <- sol[2]
+
+# Delta residual da carteira após as opções A e B
+delta_res <- -nc * deltaC + nA * deltaA + nB * deltaB
+
+# Quantidade de ativo-objeto necessária
+nS <- -delta_res
+
+# Alternativas
+opts <- c(nS, nS + 25, nS - 25, nS + 50)
+
+fmt <- function(z, d = 2) {
+  format(
+    round(z, d),
+    big.mark = ".",
+    decimal.mark = ",",
+    nsmall = d,
+    scientific = FALSE,
+    trim = TRUE
+  )
+}
+```
+
+Question
+========
+
+Uma carteira possui uma posição vendida de `r fmt(nc,0)` calls europeias.
+
+As Gregas unitárias da call são:
+
+| Grega | Valor |
+|:--|--:|
+| Delta | `r fmt(deltaC,2)` |
+| Gamma | `r fmt(gammaC,2)` |
+| Vega | `r fmt(vegaC,2)` |
+
+Para realizar o hedge, estão disponíveis duas opções:
+
+| Grega | Opção A | Opção B |
+|:--|--:|--:|
+| Delta | `r fmt(deltaA,2)` | `r fmt(deltaB,2)` |
+| Gamma | `r fmt(gammaA,2)` | `r fmt(gammaB,2)` |
+| Vega | `r fmt(vegaA,2)` | `r fmt(vegaB,2)` |
+
+Considere que:
+
+- A posição inicial é vendida nas calls.
+- As quantidades das opções A e B podem ser positivas ou negativas.
+- O ativo-objeto apresenta Delta igual a 1, Gamma igual a zero e Vega igual a zero.
+- As quantidades são contínuas (a resposta não precisa ser um número inteiro).
+
+**Determine a quantidade de ativo-objeto que deve ser comprada ou vendida para construir uma carteira Delta-Gamma-Vega neutra.**
+
+Informe a quantidade de unidades do ativo-objeto, considerando o sinal da posição.
+
+**Orientação para a resolução:**
+
+Para determinar as quantidades das opções A e B necessárias à neutralização simultânea de Gamma e Vega, você pode utilizar o R para resolver um sistema linear. Segue um exemplo:
+
+```r
+# Sistema para neutralização de Gamma e Vega
+A <- rbind(
+  c(gammaA, gammaB),
+  c(vegaA, vegaB)
+)
+
+b <- c(nc * gammaC, nc * vegaC)
+
+sol <- solve(A, b)
+```
+
+O comando `solve(A, b)` retorna as quantidades necessárias das opções A e B, respectivamente.
+
+**Atenção à convenção de sinais**
+
+Em todas as questões que envolvam posições em ativos, opções ou derivativos, observe a convenção de sinais:
+
+- Posições compradas devem ser representadas por quantidades positivas. E vendidas por quantidades negativas.
+
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(
+  paste0(fmt(nS, 2), " unidades"),
+  paste0(fmt(nS + 25, 2), " unidades"),
+  paste0(fmt(nS - 25, 2), " unidades"),
+  paste0(fmt(nS + 50, 2), " unidades"),
+  markup = "markdown"
+)
+```
+
+
+Solution
+========
+
+**1. Neutralização de Gamma e Vega**
+
+A carteira inicial está vendida em $n_c=`r fmt(nc,0)`$ calls. Portanto, suas exposições iniciais são negativas.
+
+Para neutralizar Gamma e Vega, precisamos resolver:
+
+$$
+\begin{cases}
+-n_c\Gamma_C+n_A\Gamma_A+n_B\Gamma_B=0,\\
+-n_c\nu_C+n_A\nu_A+n_B\nu_B=0.
+\end{cases}
+$$
+
+Substituindo os valores:
+
+$$
+\begin{cases}
+-`r fmt(nc,0)`\times `r fmt(gammaC,2)`
++0,25n_A+0,10n_B=0,\\
+-`r fmt(nc,0)`\times `r fmt(vegaC,2)`
++0,40n_A+0,70n_B=0.
+\end{cases}
+$$
+
+Resolvendo o sistema:
+
+- Opção A: `r fmt(nA,2)` contratos;
+- Opção B: `r fmt(nB,2)` contratos.
+
+**2. Neutralização do Delta**
+
+Após determinar as quantidades das opções A e B, a neutralização do Delta exige:
+
+$$
+-n_c\Delta_C+n_s+n_A\Delta_A+n_B\Delta_B=0.
+$$
+
+Isolando a quantidade do ativo-objeto:
+
+$$
+n_s=n_c\Delta_C-n_A\Delta_A-n_B\Delta_B.
+$$
+
+Substituindo os valores:
+
+$$
+\begin{aligned}
+n_s={}&`r fmt(nc,0)`\times 0,55\\
+&-`r fmt(nA,2)`\times 0,60\\
+&-`r fmt(nB,2)`\times 0,35\\
+={}&`r fmt(nS,2)`.
+\end{aligned}
+$$
+**Resposta:** a carteira deve assumir uma posição de `r fmt(nS,2)` unidades do ativo-objeto.
+
+Como o resultado é positivo, trata-se de uma **posição comprada**.
+
+**3. Interpretação**
+
+O hedge foi construído em duas etapas:
+
+- As opções A e B neutralizam simultaneamente Gamma e Vega.
+- O ativo-objeto neutraliza o Delta residual.
+
+Dessa forma, a carteira fica neutra em relação às três Gregas consideradas.
+
+Meta-information
+================
+
+exname: P2_01_Delta_Gamma_Vega_Hedge
+extype: schoice
+exsolution: 1000
+expoints: 1
+exshuffle: TRUE
+```
